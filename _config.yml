@@ -25,7 +25,7 @@ author:
   # Biographic information
   avatar           : "profile.png"
   name             : "Shanjidul Islam Sadhin"
-  pronouns         : "(he/him)"  
+  pronouns         : "(his/him)"  
   # bio              : "Applied AI Engineer focused on building and deploying real-world AI systems. My work centers on large language models, vision-language models, and retrieval-augmented generation, with hands-on experience in model serving, multimodal retrieval, and scalable ML infrastructure. I enjoy turning complex research ideas into reliable, production-ready systems and am especially interested in AI that is useful, trustworthy, and human-aligned."
   bio              : "Applied AI Engineer with interests in large language models, vision-language models, and multimodal retrieval."
   location         : "Dhaka, Bangladesh"
