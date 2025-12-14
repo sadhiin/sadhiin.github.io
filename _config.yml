@@ -25,7 +25,7 @@ author:
   # Biographic information
   avatar           : "profile.png"
   name             : "Shanjidul Islam Sadhin"
-  pronouns         : "he"  
+  pronouns         : "(he/him)"  
   bio              : "Short biography for the left-hand sidebar"
   location         : "Dhaka, Bangladesh"
   employer         : "American International University-Bangladesh"
@@ -36,15 +36,15 @@ author:
   academia         : # URL
   arxiv            : # URL - Update with the correct link to your profile
   googlescholar    : "https://scholar.google.com/citations?user=u8gTAlQAAAAJ"
-  inspire-hep      : "#"
-  impactstory      : "#"
+  # inspire-hep      : "#"
+  # impactstory      : "#"
   orcid            : "https://orcid.org/yourorcidurl"
-  semantic         : "#"
-  ssrn             : "#"
+  # semantic         : "#"
+  # ssrn             : "#"
   pubmed           : "https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
   researchgate     : "https://www.researchgate.net/profile/Md-Shanjidul-Sadhin"
-  scopus           : "#"
-  zotero           : "#"
+  # scopus           : "#"
+  # zotero           : "#"
 
 
   # Repositories and software development
