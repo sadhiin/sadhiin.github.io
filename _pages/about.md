@@ -1,14 +1,15 @@
 ---
 permalink: /
-title: "Academic Pages is a ready-to-fork GitHub Pages template for academic personal websites"
+title: ""
 author_profile: true
 redirect_from: 
   - /about/
   - /about.html
 ---
 
+
 👋 Hello 🇺🇸 | স্বাগতম 🇧🇩
-Hello!
+
 I’m Sadhin, an AI Engineer and applied research practitioner working at the intersection of machine learning, computer vision, large language models, and scalable AI systems.
 
 I completed my B.Sc. in Computer Science & Engineering from American International University–Bangladesh, where I was a Dean’s Award recipient for academic excellence. My academic and professional journey has been driven by a strong interest in building intelligent systems that are both technically rigorous and practically impactful.
