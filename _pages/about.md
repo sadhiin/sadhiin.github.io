@@ -8,7 +8,7 @@ redirect_from:
 ---
 
 
-👋 Hello 🇺🇸 | স্বাগতম 🇧🇩
+👋 Hello 🇺🇸|স্বাগতম 🇧🇩
 
 I’m Sadhin, an AI Engineer and applied research practitioner working at the intersection of machine learning, computer vision, large language models, and scalable AI systems.
 
