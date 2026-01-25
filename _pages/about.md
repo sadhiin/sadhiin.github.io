@@ -13,7 +13,7 @@ My professional experience has centered on taking complex AI research from conce
 - Developed full-stack AI applications at **Neurolingo**, where I fine-tuned language models for conversational AI and built custom speech-to-text and emotion recognition pipelines.
 - Designed LLM-powered agentic systems to analyze and classify digital narratives at **Blackbird.AI**.
 
-I’m Sadhin, an AI Engineer and applied research practitioner working at the intersection of machine learning, computer vision, large language models, and scalable AI systems.
+My technical foundation is rooted in academic research. I graduated from **AIUB**, receiving the Dean's List Award seven times. My research contributions include developing semantic segmentation architectures for medical imaging and hybrid CNN-LSTM models for real-time sign language detection.
 
 I completed my B.Sc. in Computer Science & Engineering from American International University–Bangladesh, where I was a Dean’s Award recipient for academic excellence. My academic and professional journey has been driven by a strong interest in building intelligent systems that are both technically rigorous and practically impactful.
 My work spans vision-language models, retrieval-augmented generation (RAG), speech and emotion understanding, and full-stack AI system design. I have experience taking ideas from research and experimentation to production-ready deployments, with a strong focus on efficiency, scalability, and cost-aware model serving.
