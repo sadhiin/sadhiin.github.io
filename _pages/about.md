@@ -6,9 +6,12 @@ redirect_from:
   - /about/
   - /about.html
 ---
-Shanjidul Islam Sadhin
+I'm Sadhin, an AI Engineer who builds and deploys production-ready AI systems, with a focus on large-scale multimodal models. My work spans large language and vision models, retrieval-augmented generation (RAG), and the MLOps infrastructure required to serve them effectively.
 
-👋 Hello 🇺🇸|স্বাগতম 🇧🇩
+My professional experience has centered on taking complex AI research from concept to reality. I have:
+- Engineered and served multimodal RAG systems for e-commerce and virtual try-on using diffusion models at **Kneron**, with a focus on high-throughput deployment using NVIDIA Triton and TorchServe.
+- Developed full-stack AI applications at **Neurolingo**, where I fine-tuned language models for conversational AI and built custom speech-to-text and emotion recognition pipelines.
+- Designed LLM-powered agentic systems to analyze and classify digital narratives at **Blackbird.AI**.
 
 I’m Sadhin, an AI Engineer and applied research practitioner working at the intersection of machine learning, computer vision, large language models, and scalable AI systems.
 
