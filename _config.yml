@@ -165,7 +165,6 @@ analytics:
 include:
   - .htaccess
   - _pages
-  - files
 exclude:
   - "*.sublime-project"
   - "*.sublime-workspace"
@@ -199,6 +198,7 @@ exclude:
   - talkmap.ipynb
   - talkmap_out.ipynb
   - talkmap.py
+  - talkmap
 keep_files:
   - .git
   - .svn
@@ -317,7 +317,6 @@ plugins:
   - jekyll-feed
   - jekyll-gist
   - jekyll-paginate
-  - jekyll-sitemap
   - jekyll-redirect-from
   - jemoji
 
@@ -326,7 +325,6 @@ whitelist:
   - jekyll-feed
   - jekyll-gist
   - jekyll-paginate
-  - jekyll-sitemap
   - jekyll-redirect-from
   - jemoji
 

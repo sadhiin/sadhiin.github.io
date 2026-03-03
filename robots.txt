@@ -1,4 +1,7 @@
 User-agent: *
+Allow: /
+Sitemap: https://sadhiin.github.io/sitemap.xml
+
 Disallow: /cv-json/
 Disallow: /page-archive/
 Disallow: /collection-archive/
@@ -10,4 +13,4 @@ Disallow: /CLAUDE/
 Disallow: /GEMINI/
 Disallow: /markdown_generator/
 
-Sitemap: https://sadhiin.github.io/sitemap.xml
+
