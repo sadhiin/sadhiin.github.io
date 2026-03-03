@@ -193,6 +193,12 @@ exclude:
   - README
   - tmp
   - vendor
+  - CLAUDE.md
+  - GEMINI.md
+  - markdown_generator
+  - talkmap.ipynb
+  - talkmap_out.ipynb
+  - talkmap.py
 keep_files:
   - .git
   - .svn

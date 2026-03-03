@@ -1,4 +1,13 @@
 User-agent: *
-Disallow:
+Disallow: /cv-json/
+Disallow: /page-archive/
+Disallow: /collection-archive/
+Disallow: /year-archive/
+Disallow: /talkmap.html
+Disallow: /tags/
+Disallow: /categories/
+Disallow: /CLAUDE/
+Disallow: /GEMINI/
+Disallow: /markdown_generator/
 
 Sitemap: https://sadhiin.github.io/sitemap.xml
