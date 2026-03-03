@@ -1,6 +1,8 @@
 ---
 layout: archive
 title: "Portfolio"
+excerpt: "AI and machine learning projects by Shanjidul Islam Sadhin, including RAG systems, computer vision, NLP, and
+production-ready AI applications."
 permalink: /portfolio/
 author_profile: true
 ---
@@ -10,6 +12,5 @@ author_profile: true
 
 {% assign portfolio = site.portfolio | sort: 'date' | reverse %}
 {% for post in portfolio %}
-  {% include archive-single.html %}
+{% include archive-single.html %}
 {% endfor %}
-

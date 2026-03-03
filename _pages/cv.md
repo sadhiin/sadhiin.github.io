@@ -1,6 +1,7 @@
 ---
 layout: archive
-title: "CV"
+title: "CV – Shanjidul Islam Sadhin"
+excerpt: "Curriculum vitae of Shanjidul Islam Sadhin – AI Engineer with experience in LLMs, computer vision, RAG systems, and scalable ML infrastructure."
 permalink: /cv/
 author_profile: true
 redirect_from:
