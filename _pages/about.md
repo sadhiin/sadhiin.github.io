@@ -3,6 +3,7 @@ permalink: /
 title: "Shanjidul Islam Sadhin – AI Engineer"
 excerpt: "AI Engineer specializing in multimodal AI, LLMs, RAG systems, and MLOps. Portfolio of production-ready AI systems, research, and open-source projects."
 author_profile: true
+last_modified_at: 2026-03-03
 redirect_from:
   - /about/
   - /about.html
