@@ -2,10 +2,11 @@
 
 Planning set for moving `sadhiin.github.io` from its current Academic Pages
 look-and-feel to a redesigned, multi-page personal portfolio + blog, while
-keeping the current site safe in an archive branch. This is a **planning
-package only** — no site code is changed by these docs. Each doc below is a
-phase of the plan; read them in order the first time, then use them
-independently as a reference while implementing.
+keeping the current site safe in an archive branch. Docs 01–08 are the
+**stable plan** (no site code, reference material); implementation has since
+started on the branches/PRs tracked live in
+**[09-migration-tracker.md](09-migration-tracker.md) — check that file
+first for current status.**
 
 | # | Doc | Covers |
 |---|-----|--------|
@@ -17,6 +18,7 @@ independently as a reference while implementing.
 | 6 | [06-blogging-workflow.md](06-blogging-workflow.md) | How new posts/learning notes get authored going forward |
 | 7 | [07-seo-and-search-console-plan.md](07-seo-and-search-console-plan.md) | On-page SEO, structured data, sitemap/robots, GSC + Bing setup |
 | 8 | [08-implementation-roadmap.md](08-implementation-roadmap.md) | Phased checklist tying all of the above together |
+| 9 | [09-migration-tracker.md](09-migration-tracker.md) | **Live status**: what's decided, done, and left — update as work lands |
 
 ## Ground rules used throughout this plan
 
