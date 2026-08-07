@@ -1,0 +1,81 @@
+/* ==========================================================================
+   EDITORIAL THEME — LIGHT MODE
+
+   See docs/03-design-system.md for the token rationale. This file follows
+   the same $variable / --global-* contract as _default_light.scss and
+   _air_light.scss so every existing layout partial (which reads
+   var(--global-*)) keeps working unmodified. It also exposes the new
+   --bg / --ink / --accent-style tokens directly, which Phase 2 layouts
+   will consume going forward.
+   ========================================================================== */
+
+/* Typeface overrides — replaces _themes.scss's system-font defaults with
+   the self-hosted editorial stack from _sass/include/_fonts.scss. Only
+   needs to happen once (not repeated in _editorial_dark.scss) since these
+   don't vary between light/dark. */
+$serif                      : $editorial-font-display;
+$sans-serif                 : $editorial-font-body;
+$monospace                  : $editorial-font-mono;
+$global-font-family         : $sans-serif;
+$header-font-family         : $serif;
+$caption-font-family        : $monospace;
+
+/* Editorial palette */
+$ink                        : #1A1810;
+$ink-muted                  : #5B5748;
+$bg                         : #F7F4EE;
+$bg-raised                  : #FFFFFF;
+$line                       : #DEDACC;
+$line-strong                : #BFB9A0;
+$accent                     : #C4571F;
+$accent-hover               : mix(#000, $accent, 20%);
+$accent-visited             : mix(#fff, $accent, 20%);
+$accent-2                   : #1F6E5C;
+$focus-ring                 : #1A1810;
+
+/* Color codes used for the site (semantic, unchanged from the default theme) */
+$danger-color               : #ee5f5b;
+$info-color                 : #2f7f93;
+$notice-color               : #7a8288;
+$success-color              : #62c462;
+$warning-color              : #f89406;
+
+/* Other basic settings for the template */
+$border-radius              : 2px;
+$box-shadow                 : none;
+$global-transition          : all 0.15s ease-out;
+$masthead-height             : 70px;
+$navicon-width               : 28px;
+$navicon-height              : 4px;
+$sidebar-link-max-width      : 250px;
+$sidebar-screen-min-width    : 1024px;
+
+/* Editorial light theme for the site */
+:root {
+    --global-base-color                 : #{$ink-muted};
+    --global-bg-color                   : #{$bg};
+    --global-footer-bg-color            : #{$bg-raised};
+    --global-border-color               : #{$line};
+    --global-dark-border-color          : #{$line-strong};
+    --global-code-background-color      : #{$bg-raised};
+    --global-code-text-color            : #{$ink};
+    --global-fig-caption-color          : #{$ink-muted};
+    --global-link-color                 : #{$accent};
+    --global-link-color-hover           : #{$accent-hover};
+    --global-link-color-visited         : #{$accent-visited};
+    --global-masthead-link-color        : #{$ink};
+    --global-masthead-link-color-hover  : #{$accent};
+    --global-text-color                 : #{$ink};
+    --global-text-color-light           : #{$ink-muted};
+    --global-thead-color                : #{$line};
+
+    /* New editorial tokens (see docs/03-design-system.md) */
+    --bg                                : #{$bg};
+    --bg-raised                         : #{$bg-raised};
+    --ink                               : #{$ink};
+    --ink-muted                         : #{$ink-muted};
+    --line                              : #{$line};
+    --accent                            : #{$accent};
+    --accent-2                          : #{$accent-2};
+    --focus-ring                        : #{$focus-ring};
+}

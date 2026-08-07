@@ -1,0 +1,67 @@
+/* ==========================================================================
+   EDITORIAL THEME — DARK MODE
+
+   Applied via html[data-theme="dark"], same mechanism _default_dark.scss
+   and _air_dark.scss already use (toggled by assets/js's theme switcher).
+   See docs/03-design-system.md for the token rationale.
+   ========================================================================== */
+
+/* Editorial palette (dark) */
+$ink                        : #F3EFE6;
+$ink-muted                  : #B8B29E;
+$bg                         : #14130F;
+$bg-raised                  : #1D1B15;
+$line                       : #332F24;
+$line-strong                : #4A4433;
+$accent                     : #E88A4C;
+$accent-hover               : mix(#fff, $accent, 20%);
+$accent-visited             : mix(#000, $accent, 15%);
+$accent-2                   : #4FBFA3;
+$focus-ring                 : #F3EFE6;
+
+/* Color codes used for the site (semantic, unchanged from the default theme) */
+$danger-color               : #ee5f5b;
+$info-color                 : #2f7f93;
+$notice-color               : #7a8288;
+$success-color              : #62c462;
+$warning-color              : #f89406;
+
+/* Other basic settings for the template */
+$border-radius              : 2px;
+$box-shadow                 : none;
+$global-transition          : all 0.15s ease-out;
+$masthead-height             : 70px;
+$navicon-width               : 28px;
+$navicon-height              : 4px;
+$sidebar-link-max-width      : 250px;
+$sidebar-screen-min-width    : 1024px;
+
+/* Editorial dark theme for the site */
+html[data-theme="dark"] {
+    --global-base-color                 : #{$ink-muted};
+    --global-bg-color                   : #{$bg};
+    --global-footer-bg-color            : #{$bg-raised};
+    --global-border-color               : #{$line};
+    --global-dark-border-color          : #{$line-strong};
+    --global-code-background-color      : #{$bg-raised};
+    --global-code-text-color            : #{$ink};
+    --global-fig-caption-color          : #{$ink-muted};
+    --global-link-color                 : #{$accent};
+    --global-link-color-hover           : #{$accent-hover};
+    --global-link-color-visited         : #{$accent-visited};
+    --global-masthead-link-color        : #{$ink};
+    --global-masthead-link-color-hover  : #{$accent};
+    --global-text-color                 : #{$ink};
+    --global-text-color-light           : #{$ink-muted};
+    --global-thead-color                : #{$line};
+
+    /* New editorial tokens (see docs/03-design-system.md) */
+    --bg                                : #{$bg};
+    --bg-raised                         : #{$bg-raised};
+    --ink                               : #{$ink};
+    --ink-muted                         : #{$ink-muted};
+    --line                              : #{$line};
+    --accent                            : #{$accent};
+    --accent-2                          : #{$accent-2};
+    --focus-ring                        : #{$focus-ring};
+}
