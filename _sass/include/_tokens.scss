@@ -1,0 +1,48 @@
+/* ==========================================================================
+   EDITORIAL THEME — DESIGN TOKENS (mode-independent)
+
+   Color tokens live in _sass/theme/_editorial_light.scss and
+   _editorial_dark.scss (they differ per mode). Spacing, type scale, and
+   motion don't change between light/dark, so they're defined once here.
+   See docs/03-design-system.md for the source token table.
+   ========================================================================== */
+
+:root {
+  /* 8px spacing scale */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 2.5rem;
+  --space-6: 3rem;
+  --space-7: 3.5rem;
+  --space-8: 4rem;
+
+  /* Type scale */
+  --text-display: clamp(2.75rem, 6vw, 5.5rem);
+  --text-h1: clamp(2rem, 4vw, 3rem);
+  --text-h2: 1.5rem;
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --text-label-tracking: 0.08em;
+
+  /* Layout */
+  --content-measure: 65ch;
+  --page-max-width: 1200px;
+  --hairline-radius: 2px;
+
+  /* Motion */
+  --motion-fast: 150ms ease-out;
+
+  /* Font stacks (values come from _sass/include/_fonts.scss) */
+  --font-display: #{$editorial-font-display};
+  --font-body: #{$editorial-font-body};
+  --font-mono: #{$editorial-font-mono};
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+  }
+}

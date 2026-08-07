@@ -8,7 +8,7 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-site_theme               : "default" # Currently available options are "default", "air"
+site_theme               : "editorial" # Currently available options are "default", "air", "editorial"
 title                    : "Shanjidul Islam Sadhin"
 title_separator          : "-"
 name                     : &name "Shanjidul Islam Sadhin"

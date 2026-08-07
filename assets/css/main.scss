@@ -11,6 +11,9 @@
 @import
     "vendor/breakpoint/breakpoint",
 
+    "include/fonts",
+    "include/tokens",
+
     "themes",
     "theme/{{ site.site_theme | default: 'default' | append: '_light' }}",
     "theme/{{ site.site_theme | default: 'default' | append: '_dark' }}",

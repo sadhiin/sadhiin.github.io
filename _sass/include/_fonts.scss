@@ -1,0 +1,48 @@
+/* ==========================================================================
+   EDITORIAL THEME — SELF-HOSTED FONTS
+
+   Latin-subset woff2 files under /assets/fonts/editorial/, fetched from
+   Google Fonts and self-hosted so the page doesn't make a render-blocking
+   third-party request. See docs/03-design-system.md and
+   docs/07-seo-and-search-console-plan.md for rationale.
+
+   Fraunces and Inter are served here as variable-font files (single file
+   covering the 400-600 weight range); IBM Plex Mono is shipped as two
+   static weights since it has no variable build on Google Fonts.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/editorial/fraunces-variable.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/editorial/inter-variable.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/assets/fonts/editorial/ibmplexmono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/assets/fonts/editorial/ibmplexmono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+$editorial-font-display : "Fraunces", Georgia, "Times New Roman", serif;
+$editorial-font-body    : "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+$editorial-font-mono    : "IBM Plex Mono", Menlo, Consolas, "Liberation Mono", monospace;
