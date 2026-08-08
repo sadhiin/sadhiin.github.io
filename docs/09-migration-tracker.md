@@ -42,7 +42,7 @@ the stable plan; this file is the moving part.
 | 3 | Information architecture & homepage (nav, `/`, `/about/`, `/contact/`, `/blog/`) | ✅ Merged to `main` | `redesign/information-architecture` | [#16](https://github.com/sadhiin/sadhiin.github.io/pull/16) |
 | 4 | Content template restyle (portfolio/publications/CV) | ✅ Merged to `main` | `redesign/content-migration` | [#17](https://github.com/sadhiin/sadhiin.github.io/pull/17) |
 | 5 | Blogging workflow verification (real post through new pipeline) | ✅ Merged to `main` | `redesign/blogging-workflow` | [#18](https://github.com/sadhiin/sadhiin.github.io/pull/18) |
-| 6 | SEO hardening & launch QA | ✅ Done, in review | `redesign/seo-and-launch` | (this PR) |
+| 6 | SEO hardening & launch QA | ✅ Done, in review | `redesign/seo-and-launch` | [#19](https://github.com/sadhiin/sadhiin.github.io/pull/19) (draft) |
 | 7 | Post-launch (GSC/Bing submission, monitoring, branch cleanup) | ⬜ Not started | — (ongoing) | — |
 
 Full definition of each phase: [08-implementation-roadmap.md](08-implementation-roadmap.md).
@@ -405,7 +405,7 @@ but "nobody has ever seen it" is no longer true.
 - [x] ~~`_pages/home.md`, repoint `_pages/about.md` to `/about/`, new `_pages/contact.md`, new `/blog/` index, updated `_data/navigation.yml`~~ (Phase 3 — merged, PR #16)
 - [x] ~~Restyle Portfolio/Publications/CV templates, add `featured: true` to chosen projects, update `scripts/update_site_from_resume.py`'s embedded CV template~~ (Phase 4 — merged, PR #17)
 - [x] ~~Publish one real post through the new workflow end-to-end~~ (Phase 5 — merged, PR #18)
-- [x] ~~SEO gap-fixes: populate `site.social`, default `og_image`, `BlogPosting` JSON-LD, turn on breadcrumbs~~ (Phase 6 — done, in this PR). `bing_site_verification` needs a token that doesn't exist yet, and the Lighthouse pass is met on desktop but not mobile — both detailed above
+- [x] ~~SEO gap-fixes: populate `site.social`, default `og_image`, `BlogPosting` JSON-LD, turn on breadcrumbs~~ (Phase 6 — done, in PR #19). `bing_site_verification` needs a token that doesn't exist yet, and the Lighthouse pass is met on desktop but not mobile — both detailed above
 - [ ] Post-launch: GSC sitemap resubmission + indexing requests, Bing Webmaster Tools setup, stale-branch cleanup (Phase 7)
 - [ ] Font Awesome subset / inline-SVG icons — the only thing standing between
       mobile Lighthouse and ≥ 90. New work, discovered in Phase 6, not in the
@@ -547,8 +547,8 @@ bundle exec jekyll serve -l -H localhost --drafts
 
 ## PRs open right now
 
-- **redesign: SEO hardening & launch QA (Phase 6)** — branch
-  `redesign/seo-and-launch`, draft.
+- [#19 — redesign: SEO hardening & launch QA (Phase 6)](https://github.com/sadhiin/sadhiin.github.io/pull/19)
+  (draft), branch `redesign/seo-and-launch`.
 
   Doc 08's gate is "this PR completes the transition — once merged, `main` is
   the new live design with nothing left half-migrated." The mechanical half is
