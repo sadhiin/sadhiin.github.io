@@ -15,7 +15,12 @@ layout: default
 <div id="main" role="main">
   {% include sidebar.html %}
 
-  <div class="archive">
+  {% comment %}
+    `archive_variant` in front matter adds a modifier class so a prose-shaped
+    archive page (the CV) can get prose styling without those rules leaking
+    into the card/list-shaped index pages that share this layout.
+  {% endcomment %}
+  <div class="archive{% if page.archive_variant %} archive--{{ page.archive_variant }}{% endif %}">
     {% unless page.header.overlay_color or page.header.overlay_image %}
       {% comment %}
         Same header treatment as _layouts/single.html — monospace eyebrow over

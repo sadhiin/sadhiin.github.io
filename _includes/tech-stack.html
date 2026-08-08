@@ -1,0 +1,26 @@
+{% comment %}
+  Tech-stack chip row. Shared by the /portfolio/ grid cards and the project
+  detail page so the two can't drift.
+
+  Reads a `tech_stack:` list from front matter (docs/05-content-migration-plan.md).
+  Before Phase 4 the stack was a `**Tech Stack:** …` line in the body; it is now
+  structural so it can be rendered as chips instead of a sentence.
+
+  Params:
+    stack  — the list to render (required; renders nothing when empty)
+    limit  — optional cap, used by cards so a 10-item stack can't blow out the
+             grid. The overflow count is announced rather than silently dropped.
+{% endcomment %}
+
+{% if include.stack and include.stack.size > 0 %}
+  {% assign stack_limit = include.limit | default: include.stack.size %}
+  <ul class="e-stack">
+    {% for item in include.stack limit: stack_limit %}
+      <li class="e-chip">{{ item }}</li>
+    {% endfor %}
+    {% assign overflow = include.stack.size | minus: stack_limit %}
+    {% if overflow > 0 %}
+      <li class="e-chip e-chip--muted">+{{ overflow }} more</li>
+    {% endif %}
+  </ul>
+{% endif %}

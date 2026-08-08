@@ -86,6 +86,7 @@ layout: default
               {% if project.excerpt %}
                 <div class="e-card__excerpt">{{ project.excerpt | markdownify | strip_html | strip | truncate: 180 }}</div>
               {% endif %}
+              {% include tech-stack.html stack=project.tech_stack limit=4 %}
             </article>
           {% endfor %}
         </div>
