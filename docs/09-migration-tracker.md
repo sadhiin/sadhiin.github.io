@@ -34,7 +34,7 @@ the stable plan; this file is the moving part.
 | 0 | Archive current Academic Pages site | ✅ Done | `archive/academic-pages-2026-08` + tag `v1-academic-pages` | — (frozen branch, not a PR) |
 | 1 | Design-system theme (tokens, palette, fonts) | ✅ Merged to `main` | `redesign/design-system` | [#14](https://github.com/sadhiin/sadhiin.github.io/pull/14) |
 | 2 | Core layouts & includes (home, masthead, footer, archive cards) | ✅ Merged to `main` | `redesign/layouts-and-includes` | [#15](https://github.com/sadhiin/sadhiin.github.io/pull/15) |
-| 3 | Information architecture & homepage (nav, `/`, `/about/`, `/contact/`, `/blog/`) | ✅ Done, in review | `redesign/information-architecture` | (open) |
+| 3 | Information architecture & homepage (nav, `/`, `/about/`, `/contact/`, `/blog/`) | ✅ Done, in review | `redesign/information-architecture` | [#16](https://github.com/sadhiin/sadhiin.github.io/pull/16) (draft) |
 | 4 | Content template restyle (portfolio/publications/CV) | ⬜ Not started | `redesign/content-migration` | — |
 | 5 | Blogging workflow verification (real post through new pipeline) | ⬜ Not started | `redesign/blogging-workflow` | — |
 | 6 | SEO hardening & launch QA | ⬜ Not started | `redesign/seo-and-launch` | — |
@@ -208,8 +208,8 @@ bundle exec jekyll serve -l -H localhost --drafts
 
 ## PRs open right now
 
-- **redesign: information architecture & homepage (Phase 3)** — branch
-  `redesign/information-architecture`. This is the PR that flips `/` from the
+- [#16 — redesign: information architecture & homepage (Phase 3)](https://github.com/sadhiin/sadhiin.github.io/pull/16)
+  (draft), branch `redesign/information-architecture`. This is the PR that flips `/` from the
   About page to the new homepage, so doc 08's gate applies: click every nav
   item and every footer link, on mobile and desktop, in both colour modes,
   before merging. The automated checks are done (build clean, 17/17 routes
