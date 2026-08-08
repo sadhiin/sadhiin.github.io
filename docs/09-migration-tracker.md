@@ -7,6 +7,13 @@ the stable plan; this file is the moving part.
 
 **Last updated**: 2026-08-08
 
+> ⚠️ **Live-site state**: PRs #13 and #14 are merged, so `main` now ships
+> `site_theme: "editorial"`. The deployed site renders the **new palette and
+> fonts on the old Academic Pages layouts** — an intentional intermediate
+> state, not a bug. It is not visually "finished" until Phase 3 lands the new
+> homepage/IA. Rollback if needed: set `site_theme` back to `"default"` in
+> `_config.yml` (one-line revert, no other change required).
+
 ## Decisions locked in
 
 | Decision | Choice | Doc |
@@ -20,10 +27,10 @@ the stable plan; this file is the moving part.
 
 | Phase | What | Status | Branch | PR |
 |---|---|---|---|---|
-| — | Planning docs (this package) | ✅ Done | `worktree-portfolio-migration-plan` | [#13](https://github.com/sadhiin/sadhiin.github.io/pull/13) (open) |
+| — | Planning docs (this package) | ✅ Merged to `main` | `worktree-portfolio-migration-plan` | [#13](https://github.com/sadhiin/sadhiin.github.io/pull/13) |
 | 0 | Archive current Academic Pages site | ✅ Done | `archive/academic-pages-2026-08` + tag `v1-academic-pages` | — (frozen branch, not a PR) |
-| 1 | Design-system theme (tokens, palette, fonts) | ✅ Done, in review | `redesign/design-system` | [#14](https://github.com/sadhiin/sadhiin.github.io/pull/14) (open) |
-| 2 | Core layouts & includes (home, masthead, footer, archive cards) | ⬜ Not started | `redesign/layouts-and-includes` | — |
+| 1 | Design-system theme (tokens, palette, fonts) | ✅ Merged to `main` | `redesign/design-system` | [#14](https://github.com/sadhiin/sadhiin.github.io/pull/14) |
+| 2 | Core layouts & includes (home, masthead, footer, archive cards) | 🟡 Next up | `redesign/layouts-and-includes` | — |
 | 3 | Information architecture & homepage (nav, `/`, `/about/`, `/contact/`) | ⬜ Not started | `redesign/information-architecture` | — |
 | 4 | Content template restyle (portfolio/publications/CV) | ⬜ Not started | `redesign/content-migration` | — |
 | 5 | Blogging workflow verification (real post through new pipeline) | ⬜ Not started | `redesign/blogging-workflow` | — |
@@ -43,7 +50,7 @@ Full definition of each phase: [08-implementation-roadmap.md](08-implementation-
 - [x] `ARCHIVE.md` note added to the archive branch
 - [x] Confirmed GitHub Pages still points at `main` (unaffected)
 
-**Phase 1 — Design system (PR #14, open, not merged)**
+**Phase 1 — Design system (PR #14, merged into `main`)**
 - [x] `_sass/theme/_editorial_light.scss` + `_editorial_dark.scss` — warm-paper/rust/teal palette, both modes, same `--global-*` contract as existing themes
 - [x] `_config.yml`: `site_theme: "editorial"`
 - [x] Self-hosted Fraunces/Inter/IBM Plex Mono, latin-subset `woff2`, under `assets/fonts/editorial/`
@@ -51,8 +58,8 @@ Full definition of each phase: [08-implementation-roadmap.md](08-implementation-
 - [x] `_sass/include/_tokens.scss` — spacing/type-scale/motion custom properties
 - [x] `_drafts/style-guide.md` — local-only token preview page
 - [x] Verified full `main.scss` import chain compiles clean via `dart-sass`
-- [ ] **Not yet done**: WCAG AA contrast check on the token pairs (flagged in PR #14's test plan for manual/local verification — no accessible contrast-checker tool in this environment)
-- [ ] **Not yet done**: full local `bundle exec jekyll serve` visual check (sandbox has no working Ruby/Bundler toolchain for this repo's `Gemfile`) — needs to happen on your machine before merging #14
+- [ ] **Still outstanding (now live, so worth doing soon)**: WCAG AA contrast check on the token pairs — no accessible contrast-checker tool in this environment
+- [ ] **Still outstanding**: full local `bundle exec jekyll serve` visual check in both light and dark mode (sandbox has no working Ruby/Bundler toolchain for this repo's `Gemfile`) — needs to happen on your machine
 
 ## What's left to reach full migration
 
@@ -74,5 +81,5 @@ Everything in Phases 2–7 of [08-implementation-roadmap.md](08-implementation-r
 
 ## PRs open right now
 
-- [#13 — docs: multi-page portfolio redesign plan](https://github.com/sadhiin/sadhiin.github.io/pull/13) — the plan itself
-- [#14 — redesign: editorial design-system theme (Phase 1)](https://github.com/sadhiin/sadhiin.github.io/pull/14) — needs your local visual/contrast check before merge
+None. #13 and #14 are merged; Phase 2 (`redesign/layouts-and-includes`) is
+the next PR to open.
