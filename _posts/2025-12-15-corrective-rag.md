@@ -2,6 +2,8 @@
 title: "Implementing Corrective RAG (c-RAG) for More Reliable LLM Systems"
 date: 2025-12-15
 permalink: /posts/2025/12/corrective-rag/
+excerpt: "Standard RAG assumes retrieval worked. c-RAG adds a decision node that judges the retrieved context first, and only then generates."
+category: "Deep Dive"
 author: Shanjidul Islam Sadhin
 sitemap: true
 tags:

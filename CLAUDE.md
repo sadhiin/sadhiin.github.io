@@ -12,18 +12,69 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Content Management
 
 ### Blog Posts
-Create a new file in `_posts/` named `YYYY-MM-DD-your-title.md`.
+
+All posts live in `_posts/` as one collection — technical write-ups, learning
+notes and project retrospectives alike. They are differentiated by `category`
+and `tags`, never by folder, so there is one feed, one sitemap section and one
+`/blog/` index to maintain. Full rationale: `docs/06-blogging-workflow.md`.
+
+Start from `_drafts/new-post-template.md` (copy it, don't edit it in place),
+then move to `_posts/YYYY-MM-DD-your-title-slug.md` when ready to publish.
+
 **Front Matter Template:**
 ```yaml
 ---
-title: "Your Post Title"
-date: YYYY-MM-DD
-permalink: /posts/YYYY/MM/your-title/
-tags:
+title: "Your Post Title"                    # required, ≤ 60 chars, unique
+date: YYYY-MM-DD                            # required, matches the filename
+permalink: /posts/YYYY/MM/your-title-slug/  # required, matches the filename slug
+excerpt: "One or two sentences, ≤ 155 chars."  # required — becomes the meta
+                                            # description and the /blog/ card preview
+category: "Learning Log"                    # required, exactly one of the four below
+author: Shanjidul Islam Sadhin
+sitemap: true
+tags:                                       # required, at least one
   - tag1
   - tag2
+header:
+  teaser: /images/posts/your-title-slug/cover.png   # optional — omit entirely
+                                            # if there's no cover image; cards
+                                            # render fine without one
 ---
 ```
+
+`excerpt` and `category` are **required**, not optional. Omitting `excerpt`
+lets Jekyll auto-truncate the first paragraph into the `<meta description>`,
+which is almost never what you want; omitting `category` drops the post out of
+the `/blog/` category strip.
+
+**Category taxonomy** — a fixed set of four, rendered as chips on `/blog/` and
+in the post header. Adding a fifth is a deliberate taxonomy decision, not a
+per-post one:
+
+| Category | Use for |
+|---|---|
+| `Learning Log` | "Here's what I learned this week / while building X" — the recurring, lower-effort post type |
+| `Deep Dive` | Longer technical write-ups |
+| `Project Notes` | Build-in-public notes tied to a `_portfolio` entry — cross-link to `/portfolio/:slug/` |
+| `Field Notes` | Career/industry reflections, conference takeaways |
+
+**Authoring flow:**
+1. Copy `_drafts/new-post-template.md` to `_drafts/your-slug.md` and write.
+2. Preview with drafts included: `bundle exec jekyll serve -l -H localhost --drafts`
+3. Move to `_posts/YYYY-MM-DD-your-slug.md` with complete front matter.
+4. Verify with `bundle exec jekyll serve -l -H localhost` — check the post
+   renders, `/blog/` picks it up, and the category/tag chips resolve.
+5. Commit and push to `main`. Posts are normal content changes; they don't
+   need the feature-branch/PR ceremony that structural work does.
+
+**Pre-publish checklist:**
+- [ ] Title ≤ 60 chars, unique, descriptive
+- [ ] Excerpt hand-written, ≤ 155 chars
+- [ ] Exactly one `category` from the four above, at least one `tag`
+- [ ] At least one internal link (related post, portfolio project, publication)
+- [ ] All images have `alt` text
+- [ ] Cover image present *or* `header.teaser` omitted entirely
+- [ ] Post appears on `/blog/`, `/categories/` and `/tags/` after a local build
 
 ### Publications
 Create a new file in `_publications/` named `YYYY-MM-DD-paper-title.md`.

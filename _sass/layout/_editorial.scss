@@ -604,6 +604,21 @@ html[data-reveal="on"] {
   margin-bottom: var(--space-2);
 }
 
+/* Category link inside the eyebrow. Inherits the eyebrow's monospace label
+   type; only the underline marks it as a link, so the row still reads as one
+   piece of metadata rather than a call to action. */
+.e-eyebrow-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--accent);
+  }
+}
+
 .e-page-header__meta {
   display: flex;
   flex-wrap: wrap;
@@ -731,6 +746,12 @@ html[data-reveal="on"] {
   margin: 0 0 var(--space-1);
 }
 
+/* Post category on an archive card. Uses --accent-2, already in the palette
+   and already contrast-checked, so this adds no new colour pair. */
+.e-card-category {
+  color: var(--accent-2);
+}
+
 .archive__item-excerpt {
   font-family: var(--font-body);
   font-size: var(--text-small);
@@ -762,6 +783,14 @@ html[data-reveal="on"] {
   border-bottom: 1px solid var(--line);
   padding: var(--space-3) 0;
   margin: 0 0 var(--space-4);
+}
+
+/* /blog/ stacks two of these (category, then tag). Collapse the seam so they
+   read as one rule block rather than two boxed cards: the second strip drops
+   its top border and pulls up to sit on the first strip's bottom border. */
+.e-tag-nav + .e-tag-nav {
+  border-top: 0;
+  margin-top: calc(-1 * var(--space-4));
 }
 
 .e-tag-nav__label {

@@ -35,7 +35,15 @@ layout: default
           {% if page.collection and page.collection != 'posts' %}
             <p class="e-label e-page-header__eyebrow">{{ page.collection | replace: '_', ' ' }}</p>
           {% elsif page.collection == 'posts' %}
-            <p class="e-label e-page-header__eyebrow">Writing</p>
+            {% comment %}
+              Phase 5: the post's category (the four-item taxonomy in
+              docs/06-blogging-workflow.md) rides in the eyebrow rather than
+              taking a meta row of its own. Jekyll folds a singular
+              `category:` into `page.categories`, so both spellings work, and
+              a post without one still just reads "Writing".
+            {% endcomment %}
+            {% assign post_category = page.categories | first %}
+            <p class="e-label e-page-header__eyebrow">Writing{% if post_category %} &middot; <a class="e-eyebrow-link" href="{{ base_path }}/categories/#{{ post_category | slugify }}">{{ post_category }}</a>{% endif %}</p>
           {% endif %}
 
           {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
