@@ -4,6 +4,12 @@ Goal: make it low-friction for Sadhin to keep publishing "learning and
 development thought" posts after the redesign ships, without needing to
 touch layout/CSS code for each post.
 
+> **Status: implemented in Phase 5.** Everything below is now live, not
+> planned. The operational copy of the conventions — the one to actually
+> follow when writing — is in **`CLAUDE.md`**, alongside a copy-me scaffold at
+> **`_drafts/new-post-template.md`**. This doc keeps the *reasoning*; treat
+> `CLAUDE.md` as the source of truth if the two ever disagree.
+
 ## Where posts live
 
 All posts — technical write-ups, learning notes, project retrospectives —
@@ -24,12 +30,15 @@ title: "Your Post Title"                     # required, ≤ 60 chars for SEO
 date: YYYY-MM-DD
 permalink: /posts/YYYY/MM/your-title-slug/    # required, matches CLAUDE.md convention
 excerpt: "One or two sentence summary, ≤ 155 chars."   # required — becomes meta description + card preview
-category: "Learning Log"                      # new — one of the taxonomy below
-tags:
+category: "Learning Log"                      # required — one of the taxonomy below
+author: Shanjidul Islam Sadhin
+tags:                                         # required, at least one
   - tag1
   - tag2
 header:
-  teaser: /images/posts/your-title-slug/cover.png   # optional — card falls back to a plain type-only card if absent
+  teaser: /images/posts/your-title-slug/cover.png   # optional — omit the whole
+                                              # `header:` block if there's no cover;
+                                              # cards render without an image well
 sitemap: true
 ---
 ```
@@ -40,9 +49,25 @@ right (see `_posts/2025-12-15-corrective-rag.md`) — this just makes both
 `<meta description>` and social-card text (see
 [07-seo-and-search-console-plan.md](07-seo-and-search-console-plan.md)).
 
-## Suggested category taxonomy
+## Category taxonomy
 
-A small, fixed set — shown as filter chips on `/blog/`:
+A small, fixed set. As shipped in Phase 5 it surfaces in three places, all
+linking into the existing `/categories/` archive:
+
+- a **"Browse by category" strip** at the top of `/blog/`, above the tag
+  strip, with a post count per category;
+- the **category on each archive card**, so `/blog/` shows what kind of post
+  an entry is without opening it;
+- the **post header eyebrow**, which reads `Writing · Learning Log`.
+
+The strip is driven off `site.categories`, not a hardcoded list — a category
+chip only appears once a post actually uses it, so the taxonomy can't
+advertise an empty archive. Jekyll folds the singular `category:` key into
+`page.categories`, so the templates read the plural and both spellings work.
+
+These are plain links rather than a JavaScript filter, for the same reason
+the tag strip is: at this post count a filter UI would be more machinery than
+content, and links work with JavaScript disabled.
 
 | Category | Use for |
 |---|---|
@@ -57,12 +82,15 @@ Revisit only after there's enough volume to justify a 5th.
 
 ## Authoring flow
 
-1. **Draft**: start in `_drafts/` (already exists, currently has a
-   `post-draft.md` placeholder) — no date prefix needed there, Jekyll infers
-   it. Preview drafts locally with:
+1. **Draft**: copy `_drafts/new-post-template.md` to `_drafts/your-slug.md`
+   and write. No date prefix is needed in `_drafts/`, Jekyll infers it.
+   Preview drafts locally with:
    ```bash
    bundle exec jekyll serve -l -H localhost --drafts
    ```
+   (Phase 5 replaced the theme's lorem-ipsum `post-draft.md` placeholder with
+   that template. The old file also carried `categories: [Jekyll]`, which
+   polluted the category archive on every `--drafts` preview.)
 2. **Publish**: move/rename into `_posts/YYYY-MM-DD-slug.md` with full front
    matter per the template above.
 3. **Local check**: `bundle exec jekyll serve -l -H localhost` (per
@@ -84,15 +112,19 @@ Revisit only after there's enough volume to justify a 5th.
    live, publishing a post is a normal, low-risk content change, same as
    today).
 
-## Optional future automation (not built as part of this plan — flag only)
+## Optional future automation (still not built — flag only)
 
 A tiny `npm run new:post -- "Title Here"` script that scaffolds a
-`_posts/YYYY-MM-DD-slug.md` file with the front-matter block pre-filled
-(today, date + slug + permalink are hand-typed) would remove the last bit
-of friction. Cheap to add later inside `scripts/` alongside the existing
-Python tooling; not required for launch and left out of the roadmap in
-[08-implementation-roadmap.md](08-implementation-roadmap.md) so it doesn't
-block shipping the redesign.
+`_posts/YYYY-MM-DD-slug.md` file with date, slug and permalink already
+filled in would remove the last bit of friction. Phase 5 deliberately shipped
+`_drafts/new-post-template.md` instead: it covers the same ground with zero
+new tooling, and the three fields the script would compute are the three
+easiest to get right by hand.
+
+Worth adding only if the hand-typed `date` / `permalink` / filename triple
+actually starts drifting out of sync in practice. Cheap to add later inside
+`scripts/` alongside the existing Python tooling; still deliberately out of
+the roadmap in [08-implementation-roadmap.md](08-implementation-roadmap.md).
 
 ## RSS / feed
 

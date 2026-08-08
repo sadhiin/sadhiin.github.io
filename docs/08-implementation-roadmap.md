@@ -5,27 +5,38 @@ branch from [02-branch-and-workflow-strategy.md](02-branch-and-workflow-strategy
 and is small enough to be its own reviewable PR into `main`. Nothing here
 is committed-to-date scheduling — it's dependency order.
 
+> **Status**: Phases 0–5 are complete. Phase 6 (SEO hardening & launch QA) is
+> the next one to start. Live per-phase status, branches and PR links live in
+> [09-migration-tracker.md](09-migration-tracker.md) — this file is the
+> definition of each phase, that one is the moving part.
+
 ## Phase 0 — Archive (blocking, do first)
 
-- [ ] Cut `archive/academic-pages-2026-08` branch + `v1-academic-pages` tag
+- [x] Cut `archive/academic-pages-2026-08` branch + `v1-academic-pages` tag
       ([02](02-branch-and-workflow-strategy.md))
-- [ ] Add `ARCHIVE.md` note on that branch
-- [ ] Confirm GitHub Pages **Settings → Pages** source is still `main`
+- [x] Add `ARCHIVE.md` note on that branch
+- [x] Confirm GitHub Pages **Settings → Pages** source is still `main`
       (unaffected, just a sanity check before touching anything)
 
 ## Phase 1 — Design system foundation
 
 Branch: `redesign/design-system`
 
-- [ ] Add color/type/spacing tokens as `_sass/theme/_editorial_light.scss` +
+- [x] Add color/type/spacing tokens as `_sass/theme/_editorial_light.scss` +
       `_editorial_dark.scss` ([03](03-design-system.md))
-- [ ] Set `site_theme: "editorial"` in `_config.yml`
-- [ ] Self-host font subsets under `assets/fonts/`, wire into
+- [x] Set `site_theme: "editorial"` in `_config.yml`
+- [x] Self-host font subsets under `assets/fonts/`, wire into
       `_includes/head/head.html` with preload + `font-display: swap`
-- [ ] WCAG AA contrast check on all token pairs, both modes
-- [ ] Build a throwaway style-guide page (not committed / or committed
+- [x] WCAG AA contrast check on all token pairs, both modes — actually run
+      during Phase 2; found and fixed two real light-mode failures (`--accent`
+      4.04:1 → 4.75:1, visited link 2.93:1 → 7.88:1)
+- [x] Build a throwaway style-guide page (not committed / or committed
       under `_drafts/` so it never ships) to visually confirm tokens before
-      building real layouts on top of them
+      building real layouts on top of them — `_drafts/style-guide.md`
+
+**Still outstanding**: a human visual check of both colour modes in a real
+browser. Every phase since has verified structure (builds, routes, links,
+contrast arithmetic) but nobody has looked at the paint.
 
 **Gate to merge**: renders correctly locally in both light/dark, doesn't
 touch any live page yet (safe to merge early since nothing opts in until
@@ -35,15 +46,15 @@ Phase 2).
 
 Branch: `redesign/layouts-and-includes`
 
-- [ ] New `_layouts/home.html`
-- [ ] New `_includes/status-strip.html`, `_includes/facts-table.html`
-- [ ] Reworked `_includes/masthead.html`, `_includes/footer.html` +
+- [x] New `_layouts/home.html`
+- [x] New `_includes/status-strip.html`, `_includes/facts-table.html`
+- [x] Reworked `_includes/masthead.html`, `_includes/footer.html` +
       `_includes/footer/*`
-- [ ] Reworked `_layouts/single.html`, `_layouts/archive.html`,
+- [x] Reworked `_layouts/single.html`, `_layouts/archive.html`,
       `_includes/archive-single.html`
-- [ ] `assets/js/theme-toggle.js`, folded into the `npm run build:js`
+- [x] `assets/js/theme-toggle.js`, folded into the `npm run build:js`
       pipeline
-- [ ] Scroll-reveal JS with `prefers-reduced-motion` respected
+- [x] Scroll-reveal JS with `prefers-reduced-motion` respected
 
 **Gate to merge**: new layouts exist and render on a couple of test pages,
 but old pages haven't switched over yet — low blast radius.
@@ -52,14 +63,15 @@ but old pages haven't switched over yet — low blast radius.
 
 Branch: `redesign/information-architecture`
 
-- [ ] `_pages/home.md` created (`layout: home`, `permalink: /`)
+- [x] `_pages/home.md` created (`layout: home`, `permalink: /`)
       ([05](05-content-migration-plan.md))
-- [ ] `_pages/about.md` repointed to `/about/`, old `redirect_from` removed
-- [ ] `_pages/contact.md` created
-- [ ] `_data/navigation.yml` updated to the new 5-item nav
+- [x] `_pages/about.md` repointed to `/about/`, old `redirect_from` removed
+- [x] `_pages/contact.md` created
+- [x] `_data/navigation.yml` updated to the new 5-item nav
       ([04](04-information-architecture.md))
-- [ ] New `_pages/blog.md` index (replaces `/year-archive/` as the primary
-      writing entry point)
+- [x] New `_pages/blog.md` index (replaces `/year-archive/` as the primary
+      writing entry point) — shipped as `_pages/blog.html`, matching every
+      other Liquid-loop index page in the repo
 
 **Gate to merge**: this is the first PR where the live homepage actually
 changes — do a full manual click-through of every nav item, every footer
@@ -84,11 +96,21 @@ post) visually matches the new design system.
 
 Branch: `redesign/blogging-workflow`
 
-- [ ] Front-matter conventions from [06](06-blogging-workflow.md)
-      documented (e.g. in `CLAUDE.md` or a short `CONTRIBUTING.md` note)
-- [ ] Publish one real new post through the full new workflow end-to-end as
+- [x] Front-matter conventions from [06](06-blogging-workflow.md)
+      documented (e.g. in `CLAUDE.md` or a short `CONTRIBUTING.md` note) —
+      landed in `CLAUDE.md`, plus a copy-me scaffold at
+      `_drafts/new-post-template.md`
+- [x] Publish one real new post through the full new workflow end-to-end as
       a live test of the pipeline (draft → `_posts/` → tags/category →
-      `/blog/` index → tag archive), not a synthetic test post
+      `/blog/` index → tag archive), not a synthetic test post —
+      `_posts/2026-08-08-silent-failures-rebuilding-this-site.md`
+- [x] **Added during the phase**: the `category` taxonomy had nowhere to
+      render. Wiring it up was a prerequisite for the pipeline test above
+      being meaningful — category strip on `/blog/`, category on archive
+      cards, category in the post header, all linking into `/categories/`
+- [x] **Added during the phase**: backfilled `excerpt` + `category` onto the
+      existing c-RAG post, so both posts satisfy the conventions the same
+      docs now call required
 
 **Gate to merge**: a real post exists, proving the authoring loop works
 post-redesign.

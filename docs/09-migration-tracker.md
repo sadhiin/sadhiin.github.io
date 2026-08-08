@@ -7,11 +7,12 @@ the stable plan; this file is the moving part.
 
 **Last updated**: 2026-08-08
 
-> ⚠️ **Live-site state**: PRs #13, #14, #15 and #16 are all merged. `main` now
-> ships the editorial theme, the new layouts/includes, *and* the new
-> information architecture — `/` is the designed homepage, not the About page.
-> The migration is live from the visitor's point of view; Phases 4–6 are
-> finishing the collection pages behind it.
+> ⚠️ **Live-site state**: PRs #13, #14, #15, #16 **and #17** are all merged.
+> `main` now ships the editorial theme, the new layouts/includes, the new
+> information architecture *and* the restyled collection templates — `/` is
+> the designed homepage, not the About page. Every page a visitor can reach
+> is on the new design. **Phase 6 (SEO hardening & launch QA) is the only
+> build phase left.**
 >
 > Rollback if needed: set `site_theme` back to `"default"` in `_config.yml`
 > (one-line revert, no other change required). Note this only reverts the
@@ -36,8 +37,8 @@ the stable plan; this file is the moving part.
 | 1 | Design-system theme (tokens, palette, fonts) | ✅ Merged to `main` | `redesign/design-system` | [#14](https://github.com/sadhiin/sadhiin.github.io/pull/14) |
 | 2 | Core layouts & includes (home, masthead, footer, archive cards) | ✅ Merged to `main` | `redesign/layouts-and-includes` | [#15](https://github.com/sadhiin/sadhiin.github.io/pull/15) |
 | 3 | Information architecture & homepage (nav, `/`, `/about/`, `/contact/`, `/blog/`) | ✅ Merged to `main` | `redesign/information-architecture` | [#16](https://github.com/sadhiin/sadhiin.github.io/pull/16) |
-| 4 | Content template restyle (portfolio/publications/CV) | ✅ Done, in review | `redesign/content-migration` | [#17](https://github.com/sadhiin/sadhiin.github.io/pull/17) (draft) |
-| 5 | Blogging workflow verification (real post through new pipeline) | ⬜ Not started | `redesign/blogging-workflow` | — |
+| 4 | Content template restyle (portfolio/publications/CV) | ✅ Merged to `main` | `redesign/content-migration` | [#17](https://github.com/sadhiin/sadhiin.github.io/pull/17) |
+| 5 | Blogging workflow verification (real post through new pipeline) | ✅ Done, in review | `redesign/blogging-workflow` | [#18](https://github.com/sadhiin/sadhiin.github.io/pull/18) (draft) |
 | 6 | SEO hardening & launch QA | ⬜ Not started | `redesign/seo-and-launch` | — |
 | 7 | Post-launch (GSC/Bing submission, monitoring, branch cleanup) | ⬜ Not started | — (ongoing) | — |
 
@@ -180,6 +181,16 @@ disagreeing.
       tokens only — no new colour pairs, so the Phase 2 contrast results still
       hold in both modes
 
+> **Correction, made in Phase 5.** The "every page has exactly one `<h1>`"
+> claim above was measured over the 36 routes Phase 4 crawled, which did not
+> include the two `/teaching/…` detail pages. Re-run across *every* `.html`
+> file in `_site`, those two still emit **4 `<h1>`s each**. They are the
+> Academic Pages placeholder stubs already flagged below under "leftover
+> placeholder content" — their bodies contain Setext `Heading 1 / ======`
+> dummy text. Deleting the two files closes this; no template change is
+> involved. Phase 5 confirmed the same result on `main`, so this is
+> pre-existing and not a redesign regression.
+
 **Both "pre-existing issues" Phase 2 handed to Phase 4 are now closed**, and
 verifying them turned up four more defects on the same pages:
 
@@ -212,14 +223,84 @@ Verified by copying the repo to a scratch directory and running the script
 there: `_pages`, `_portfolio`, `_publications`, `_talks` and
 `markdown_generator` all come back **byte-identical**.
 
+**Phase 5 — Blogging workflow verification (open PR)**
+
+Doc 08 gave this phase two items. Doing the second one honestly required a
+third that wasn't in the plan: the `category` taxonomy was fully specified in
+doc 06 and rendered *nowhere*, so a post setting `category:` would have proved
+nothing about the pipeline.
+
+- [x] **Front-matter conventions documented in `CLAUDE.md`** — the repo's
+      existing blog-post template was the pre-redesign one (title/date/
+      permalink/tags only). It now carries the full doc-06 contract with
+      `excerpt` and `category` marked required, the four-item taxonomy table,
+      the 5-step authoring flow and the pre-publish checklist. `CLAUDE.md` was
+      chosen over a new `CONTRIBUTING.md` because it's the file already loaded
+      into context on every session in this repo
+- [x] **`_drafts/new-post-template.md`** — a copy-me scaffold with every field
+      pre-filled and annotated. Replaces `_drafts/post-draft.md`, the Academic
+      Pages lorem-ipsum placeholder, which additionally carried
+      `categories: [Jekyll]` and so injected a bogus "Jekyll" category into
+      `/categories/` on every `--drafts` preview
+- [x] **Category taxonomy wired into the templates** (not in doc 08's list —
+      see above for why it's here):
+      a "Browse by category" strip on `/blog/` above the tag strip, driven off
+      `site.categories` so a chip can never point at an empty archive;
+      the category on each archive card (`.e-card-category`, `--accent-2`);
+      and the category in the post header eyebrow, reading `Writing · Deep
+      Dive` and linking into `/categories/`. Two `.e-tag-nav` strips now stack
+      on `/blog/`, so the second one drops its top border and pulls up to sit
+      on the first one's — they read as one rule block, not two boxed cards
+- [x] **`excerpt` + `category: "Deep Dive"` backfilled onto the c-RAG post.**
+      Phase 4 verified it rendered fine with an *auto* excerpt; doc 06 makes a
+      hand-written one required, and it would have been the only post on the
+      site not meeting the conventions these docs now state
+- [x] **One real post published end-to-end**:
+      `_posts/2026-08-08-silent-failures-rebuilding-this-site.md`,
+      "Silent Failures I Found While Rebuilding This Site" (`Learning Log`).
+      Every technical claim in it was checked against this repo before it was
+      written — the `collection: manuscripts` bug, the escaped-pipe kramdown
+      tables, the eight `<h1>`s, the two dead buttons, the undefined `userPref`
+      in the old theme JS, and the 4.04:1 contrast failure are all real
+      defects from this migration, cited from the code and from git history
+
+**Pipeline verified end-to-end**, which is the phase's gate:
+
+| Stage | Result |
+|---|---|
+| `bundle exec jekyll build` | clean |
+| `bundle exec jekyll serve -l -H localhost` | up, **38/38 routes 200** |
+| Internal links | **1173 checked, 0 broken** (excluding one pre-existing, below) |
+| Same-page anchors | 0 missing |
+| Post → `/blog/` index | card renders, category + date + read-time meta |
+| Post → `/categories/` | new `Learning Log` heading and chip, count 1 |
+| Post → `/tags/` | all 5 new tags produce archive sections |
+| Post → `/feed.xml`, `/sitemap.xml` | present in both |
+| `<meta name="description">` | uses the hand-written excerpt, not a truncation |
+| Title / excerpt budget | 50 / 137 chars (limits: 60 / 155) |
+| `<h1>` count | exactly 1 on the new post and on `/blog/` |
+
+No new colour pairs were introduced — `.e-card-category` reuses `--accent-2`,
+already contrast-checked in Phase 2 — so the Phase 2 contrast results still
+hold in both modes.
+
+**Two pre-existing defects found while verifying, neither caused by Phase 5.**
+Both were confirmed present on `main` by building it and running the identical
+crawl, and both are handed to Phase 6:
+
+| Issue | Detail |
+|---|---|
+| `/teaching/2014-spring-teaching-1/` and `…2015…` each render **4 `<h1>`s** | The placeholder stubs' dummy `Heading 1 / ======` bodies. Deleting the two files fixes it — see the placeholder-content section below |
+| `/talkmap.html` iframes a missing `/talkmap/map.html` | The map is generated by `talkmap.py`, which has never been run, so the file isn't in the repo. This is the site's only broken internal link. Phase 6 should either run the generator, or drop the page |
+
 ## What's left to reach full migration
 
-Everything in Phases 2–7 of [08-implementation-roadmap.md](08-implementation-roadmap.md), specifically:
+**Phase 6 is the last build phase.** Everything before it has landed:
 
-- [x] ~~New `_layouts/home.html`, restyled `_layouts/single.html`/`_layouts/archive.html`, new masthead/footer includes~~ (Phase 2 — done, in PR #15)
-- [x] ~~`_pages/home.md`, repoint `_pages/about.md` to `/about/`, new `_pages/contact.md`, new `/blog/` index, updated `_data/navigation.yml`~~ (Phase 3 — done, in the open PR)
-- [x] ~~Restyle Portfolio/Publications/CV templates, add `featured: true` to chosen projects, update `scripts/update_site_from_resume.py`'s embedded CV template~~ (Phase 4 — done, in the open PR)
-- [ ] Publish one real post through the new workflow end-to-end (Phase 5)
+- [x] ~~New `_layouts/home.html`, restyled `_layouts/single.html`/`_layouts/archive.html`, new masthead/footer includes~~ (Phase 2 — merged, PR #15)
+- [x] ~~`_pages/home.md`, repoint `_pages/about.md` to `/about/`, new `_pages/contact.md`, new `/blog/` index, updated `_data/navigation.yml`~~ (Phase 3 — merged, PR #16)
+- [x] ~~Restyle Portfolio/Publications/CV templates, add `featured: true` to chosen projects, update `scripts/update_site_from_resume.py`'s embedded CV template~~ (Phase 4 — merged, PR #17)
+- [x] ~~Publish one real post through the new workflow end-to-end~~ (Phase 5 — done, in the open PR)
 - [ ] SEO gap-fixes: populate `site.social`, default `og_image`, `BlogPosting` JSON-LD, `bing_site_verification`, turn on breadcrumbs, Lighthouse pass (Phase 6, full checklist in [07](07-seo-and-search-console-plan.md))
 - [ ] Post-launch: GSC sitemap resubmission + indexing requests, Bing Webmaster Tools setup, stale-branch cleanup (Phase 7)
 
@@ -234,6 +315,14 @@ Everything in Phases 2–7 of [08-implementation-roadmap.md](08-implementation-r
   related to the RAG/LLM work the rest of the site is about) — the obvious
   swap is YouTube Video Summarizer (2025). Changing a pick is one line of front
   matter in `_portfolio/*.md`; the script round-trips the flag, so it sticks
+- [ ] **The Phase 5 post's prose** — new in Phase 5. Every technical claim in
+  `_posts/2026-08-08-silent-failures-rebuilding-this-site.md` was checked
+  against this repo's code and git history before it was written, so nothing
+  in it is invented. But it is first-person writing under your byline, and
+  that is yours to own: rewrite it, retitle it, or delete it. The pipeline it
+  was written to prove works either way — and if you delete it, publishing
+  anything else through `_drafts/new-post-template.md` re-proves the same
+  thing
 - [ ] **Analytics** — enable GA4/Plausible/Umami or explicitly skip (currently off, not required, flagged in [07](07-seo-and-search-console-plan.md))
 - [x] **Contact page shape** — built as a real `/contact/` page, per doc 04's default recommendation. Resolved in Phase 3
 - [ ] **Stale branches** — `c-rag-blog-update`, `dev`, `docs/migration-idea`, `fixing-seo-issue`, `index-issue`, `new-about`, `rewrite-projects` — keep, merge anything useful, or delete (Phase 7 housekeeping, not blocking)
@@ -250,11 +339,31 @@ Everything in Phases 2–7 of [08-implementation-roadmap.md](08-implementation-r
   a secondary date view linked from `/blog/`. Confirm that's still what you
   want once `/blog/` is live.
 
+## Handed to Phase 6 by Phase 5
+
+- **`/categories/` is `Disallow`ed in `robots.txt`, and `/blog/` now links to
+  it** — the same call Phase 3 handed over for `/tags/`, now applying to
+  categories too, since Phase 5 put a category strip on `/blog/` and a
+  category link in every post header. Decide both together: either drop both
+  disallows so the archives are crawlable, or accept both as reader-only
+  affordances. They are one decision, not two.
+- **Two pre-existing defects**, both confirmed present on `main` and detailed
+  in the Phase 5 section above: the two `/teaching/…` stub pages emit 4
+  `<h1>`s each (deleting the stubs fixes it), and `/talkmap.html` iframes a
+  `/talkmap/map.html` that has never been generated — the site's only broken
+  internal link.
+- **The post-header eyebrow and the `/blog/` chips both emit absolute URLs**
+  (`https://sadhiin.github.io/categories/#…`), because that's what this repo's
+  `base_path` include resolves to. Consistent with every other link on the
+  site and correct in production; just worth knowing if Phase 6's Lighthouse
+  run flags it.
+
 ## Pre-existing issues found while verifying Phase 2
 
 Both were handed to Phase 4 and **both are fixed** — see the Phase 4 table
-above for how. The missing `/files/cv.pdf` was the last broken internal link on
-the site; the link crawl is now 1036/1036 clean.
+above for how. The missing `/files/cv.pdf` was the last *content* link broken
+on the site. (Phase 5's wider crawl — every `.html` in `_site`, not just the
+route list — later found one more: the `/talkmap/map.html` iframe above.)
 
 - ~~**`/cv-json/` links to a missing `/files/cv.pdf`** (404)~~ — fixed
 - ~~**`/cv/` renders 8 `<h1>`s**~~ — fixed, in the page *and* the script
@@ -271,6 +380,10 @@ because in each case deleting content is your call and not a template change:
   recruiter reading your CV sees them. Phase 4 made the CV's Talks/Teaching
   sections skip themselves when their collection is empty, so **deleting the two
   files is all that's needed** — the heading disappears with them.
+  Phase 5 added a reason this isn't purely cosmetic: their dummy bodies use
+  Setext `Heading 1 / ======` markup, so each stub's detail page ships **4
+  `<h1>`s**. They are the only two pages on the site that fail the
+  one-`<h1>`-per-page rule every other page now meets.
 - **`_data/cv.json` is entirely placeholder data** — "Your Sidebar Name",
   `none@example.org`, "Red Brick University", "Earth". It drives `/cv-json/`,
   a second CV page that duplicates `/cv/`. Phase 4 fixed that page's two broken
@@ -306,29 +419,35 @@ bundle exec jekyll serve -l -H localhost --drafts
 
 ## PRs open right now
 
-- [#17 — redesign: content template restyle (Phase 4)](https://github.com/sadhiin/sadhiin.github.io/pull/17)
-  (draft), branch `redesign/content-migration`.
+- [#18 — redesign: blogging workflow verification (Phase 5)](https://github.com/sadhiin/sadhiin.github.io/pull/18)
+  (draft), branch `redesign/blogging-workflow`.
 
-  Doc 08's gate for this phase is "every collection page visually
-  matches the new design system", which is a looking-at-it judgement, not an
-  automated one. The automated half is done: build clean, 36/36 routes 200,
-  1036/1036 internal links resolve, one `<h1>` per page, and the regenerator
-  script round-trips every file byte-identically.
+  Doc 08's gate is "a real post exists, proving the authoring loop works
+  post-redesign". The mechanical half is fully verified — see the Phase 5
+  table above: build clean, 38/38 routes 200, 1173 internal links with 0
+  broken, and the new post reaching `/blog/`, `/categories/`, `/tags/`,
+  `/feed.xml` and `/sitemap.xml`.
 
-  Worth your eyes specifically:
-  - `/portfolio/` — the card grid, and whether the four featured picks are the
-    four you'd choose (see the open decision above)
-  - `/cv/` — the section headings are now small monospace rules rather than
-    big serif headings; that reads as a document rather than an article, which
-    is the intent, but it is a visible change
-  - the tech-stack chips, on the project grid and the homepage cards
+  **Worth your eyes specifically — the post's prose.** Every technical claim
+  in it was verified against this repo before it was written, and nothing in
+  it is invented. But it is written in the first person under your byline,
+  and "factually correct" is not the same as "how you'd have said it". Read
+  `_posts/2026-08-08-silent-failures-rebuilding-this-site.md` and rewrite,
+  retitle or delete it freely — the pipeline it proves works regardless of
+  which post travels through it. This is the same open question as the
+  homepage copy from Phase 3.
+
+  Also worth a look:
+  - `/blog/` — two stacked chip strips (category above tag) instead of one
+  - a post header now reads `Writing · Deep Dive` rather than just `Writing`
 
   Still outstanding since Phase 1: **nobody has yet looked at either colour
-  mode in a real browser.** That was true when Phase 3 shipped and it is still
-  true. Three phases of visual design have now landed on an unverified paint
-  layer — this is the one open item with real risk behind it.
+  mode in a real browser.** That was true when Phases 3 and 4 shipped and it
+  is still true. Four phases of visual design have now landed on an unverified
+  paint layer — this remains the one open item with real risk behind it.
 
-**Note on the branch name**: doc 08 assigns Phase 4 to
-`redesign/content-migration`, which is what this PR uses. It was requested on
-`redesign/layouts-and-includes`, but that is Phase 2's branch — already merged,
-and a commit *behind* `main`.
+**Note on the branch name**: doc 08 assigns Phase 5 to
+`redesign/blogging-workflow`, which is what this PR uses. It was requested on
+`redesign/layouts-and-includes` — the same request Phase 4 got — but that is
+Phase 2's branch: already merged, and three commits *behind* `main`. Building
+on it would have put every intervening phase back into the diff.

@@ -57,6 +57,18 @@
       {% if post.read_time %}
         <p class="e-label">{% include read-time.html %}</p>
       {% endif %}
+
+      {% comment %}
+        Phase 5: category on the card, so /blog/ shows what kind of post each
+        entry is without opening it. Only posts carry the taxonomy — the
+        collections above group by venue/type instead.
+      {% endcomment %}
+      {% if post.collection == 'posts' %}
+        {% assign post_category = post.categories | first %}
+        {% if post_category %}
+          <p class="e-label e-card-category">{{ post_category }}</p>
+        {% endif %}
+      {% endif %}
     </div>
 
     {% if post.excerpt %}
