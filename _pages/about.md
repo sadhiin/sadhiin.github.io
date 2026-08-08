@@ -1,12 +1,9 @@
 ---
-permalink: /
-title: "Shanjidul Islam Sadhin – AI Engineer"
-excerpt: "AI Engineer specializing in multimodal AI, LLMs, RAG systems, and MLOps. Portfolio of production-ready AI systems, research, and open-source projects."
+permalink: /about/
+title: "About Shanjidul Islam Sadhin"
+excerpt: "AI Engineer specializing in multimodal AI, LLMs, RAG systems, and MLOps. Background, research interests, and professional experience."
 author_profile: true
-last_modified_at: 2026-03-03
-redirect_from:
-  - /about/
-  - /about.html
+last_modified_at: 2026-08-08
 ---
 Hello 👋 | 
 I'm Shanjidul Islam Sadhin, an AI Engineer who builds and deploys production-ready AI systems, with a focus on large-scale multimodal models. My work spans large language and vision models, retrieval-augmented generation (RAG), and the MLOps infrastructure required to serve them effectively.

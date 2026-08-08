@@ -1,0 +1,45 @@
+---
+layout: archive
+title: "Writing"
+excerpt: "Notes on retrieval-augmented generation, LLM agents, vision-language models, and taking ML systems to production."
+permalink: /blog/
+author_profile: true
+last_modified_at: 2026-08-08
+---
+
+{% comment %}
+  Primary writing index (docs/04-information-architecture.md). Replaces
+  /year-archive/ as the nav entry point; /year-archive/ stays as the secondary
+  date-based view, linked from the bottom of this page rather than from nav.
+
+  Tag browsing is deliberately plain links into the existing /tags/ archive
+  rather than a JS filter — with the current post count a filter UI would be
+  more machinery than content, and links work with JavaScript disabled.
+{% endcomment %}
+
+{% include base_path %}
+
+{% if site.tags.size > 0 %}
+  <nav class="e-tag-nav" aria-label="Browse posts by tag">
+    <p class="e-label e-tag-nav__label">Browse by tag</p>
+    <ul class="e-tag-nav__list">
+      {% assign tags_by_name = site.tags | sort %}
+      {% for tag in tags_by_name %}
+        <li>
+          <a class="e-tag" href="{{ base_path }}/tags/#{{ tag[0] | slugify }}">
+            {{ tag[0] }}<span class="e-tag__count" aria-hidden="true">{{ tag[1].size }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}
+
+{% for post in site.posts %}
+  {% include archive-single.html %}
+{% endfor %}
+
+<p class="e-archive-note">
+  Prefer to browse by date? The <a class="e-link" href="{{ base_path }}/year-archive/">year archive</a>
+  lists every post chronologically.
+</p>

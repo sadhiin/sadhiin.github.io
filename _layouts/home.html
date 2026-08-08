@@ -37,7 +37,7 @@ layout: default
       {% endif %}
 
       {% if page.hero_actions %}
-        <div class="home__hero-actions">
+        <div class="e-actions">
           {% for action in page.hero_actions %}
             {% if action.url contains '://' or action.url contains '#' %}
               {% assign action_href = action.url %}
@@ -60,9 +60,18 @@ layout: default
       </section>
     {% endif %}
 
-    {% comment %}Featured work — `featured: true` in a _portfolio entry opts it in (docs/05-content-migration-plan.md).{% endcomment %}
+    {% comment %}
+      Featured work — `featured: true` in a _portfolio entry opts it in
+      (docs/05-content-migration-plan.md). Until Phase 4 sets those flags,
+      fall back to the most recent projects: the homepage's footer nav links
+      to #work on every visit, so this section can't be allowed to vanish and
+      leave a dead anchor behind.
+    {% endcomment %}
     {% assign featured_limit = page.featured_portfolio | default: 4 %}
     {% assign featured_projects = site.portfolio | where: "featured", true | sort: "date" | reverse %}
+    {% if featured_projects.size == 0 %}
+      {% assign featured_projects = site.portfolio | sort: "date" | reverse %}
+    {% endif %}
     {% if featured_projects.size > 0 %}
       <section class="home__section e-reveal" id="work" aria-labelledby="home-work-title">
         <div class="home__section-head">
@@ -89,7 +98,7 @@ layout: default
         <div class="home__section-head">
           <span class="e-label home__section-number" aria-hidden="true">03</span>
           <h2 class="home__section-title" id="home-writing-title">Latest writing</h2>
-          <a class="home__section-more" href="{{ base_path }}{{ page.writing_url | default: '/year-archive/' }}">Read more &rarr;</a>
+          <a class="home__section-more" href="{{ base_path }}{{ page.writing_url | default: '/blog/' }}">Read more &rarr;</a>
         </div>
         <ul class="e-post-list">
           {% for post in site.posts limit: posts_limit %}
@@ -129,24 +138,11 @@ layout: default
         <p class="home__about-text">{{ page.open_to }}</p>
       {% endif %}
 
-      <ul class="home__contact-list">
-        {% if site.author.email %}
-          <li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
-        {% endif %}
-        {% if site.author.github %}
-          <li><a href="https://github.com/{{ site.author.github }}" rel="me">github.com/{{ site.author.github }}</a></li>
-        {% endif %}
-        {% if site.author.googlescholar %}
-          <li><a href="{{ site.author.googlescholar }}" rel="me">Google Scholar</a></li>
-        {% endif %}
-      </ul>
+      {% include contact-details.html %}
 
-      <div class="home__hero-actions">
-        <a class="e-btn e-btn--accent" href="{{ base_path }}/cv/">Read the CV</a>
-        {% if site.author.email %}
-          <a class="e-btn" href="mailto:{{ site.author.email }}">Get in touch</a>
-        {% endif %}
-      </div>
+      <p class="home__contact-more">
+        <a class="e-link" href="{{ base_path }}/contact/">Contact page &rarr;</a>
+      </p>
     </section>
 
     {{ content }}
