@@ -9,7 +9,7 @@ tokens so the result reads as a distinct, original site.
 
 | Pattern | Reference does it as | We reuse the *idea* as |
 |---|---|---|
-| Status/context line | Rotating monospace ticker under the browser chrome | A single-line "currently" strip under the masthead — static, not a marquee, so it doesn't fight accessibility/perf goals |
+| Status/context line | Rotating monospace ticker under the browser chrome | A single-line "currently" strip under the masthead, scrolling right-to-left. **Revised after launch** — this was originally built static on the argument that a marquee fights accessibility and performance; Sadhin asked for the motion, and it's implemented so those costs don't land: a CSS `transform` animation (compositor-only, no layout thrash, no JS), a duplicated `aria-hidden` copy so the line is announced once, and pause on hover/focus plus a full static fallback under `prefers-reduced-motion` |
 | Identity block | Giant serif wordmark of the handle | Giant serif treatment of Sadhin's name on the homepage hero only (not repeated per-page — that would hurt page-specific SEO titles) |
 | Facts strip | `NOW / BEFORE / FOCUS / GOAL` hairline table | A `NOW / FOCUS / OPEN TO` facts table on the homepage, real content, own wording |
 | Section footer nav | `01 About · 02 Skills · 03 Work · 04 Contact` anchor jumps | Numbered anchor jumps *within* the homepage one-pager, which also link out to the corresponding full page (Blog, Publications, Portfolio, Contact) — reconciles the reference's single-page feel with this site's multi-page/SEO requirement |

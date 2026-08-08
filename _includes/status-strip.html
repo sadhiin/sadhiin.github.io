@@ -2,9 +2,19 @@
   Status strip — the single-line "currently" band under the masthead
   (docs/04-information-architecture.md).
 
-  Static by design, not a marquee/ticker: the reference site rotates this
-  line, which costs accessibility and adds layout shift for no real
-  information gain.
+  The value scrolls right-to-left as a marquee; the "Currently" key stays put,
+  because a label that slides away is harder to read than one that doesn't.
+
+  The track holds the line twice. Each copy carries its own trailing gap as
+  padding, so both copies are exactly the same width and animating the track
+  by -50% lands the second copy precisely where the first started — that's what
+  makes the loop seamless rather than snapping. The second copy is decorative
+  duplication, so it's aria-hidden: screen readers and the accessibility tree
+  see the line once.
+
+  Motion is opt-out in three ways: `prefers-reduced-motion` stops it and lets
+  the line wrap statically, hovering pauses it, and keyboard focus inside the
+  strip pauses it too (so a link here can't slide out from under a user).
 
   Copy resolution order:
     1. page.status_line   — per-page override
@@ -25,7 +35,12 @@
 <div class="e-status-strip">
   <div class="e-status-strip__inner">
     <span class="e-label e-status-strip__key">Currently</span>
-    <p class="e-status-strip__value">{{ status_line }}</p>
+    <div class="e-status-strip__viewport">
+      <div class="e-status-strip__track">
+        <p class="e-status-strip__value">{{ status_line }}</p>
+        <p class="e-status-strip__value" aria-hidden="true">{{ status_line }}</p>
+      </div>
+    </div>
   </div>
 </div>
 {% endif %}

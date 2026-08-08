@@ -20,8 +20,10 @@ repository               : "sadhiin/sadhiin.github.io"
 
 # Single-line "currently" band under the masthead, rendered by
 # _includes/status-strip.html. Any page can override it with `status_line` in
-# its own front matter. Keep it short — it's one line on mobile too.
-status_line              : "Applied AI Engineer at Askturing.ai · Dhaka, Bangladesh · Open to AI/ML roles"
+# its own front matter. It scrolls, so it no longer has to fit a phone's width
+# — but keep it to one sentence's worth anyway: a longer line takes longer to
+# come back around.
+status_line              : "Mid-AI Engineer at Inument.com · Dhaka, Bangladesh · Open to AI/ML roles"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.

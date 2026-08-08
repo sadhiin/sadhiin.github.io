@@ -199,7 +199,6 @@ html[data-reveal="on"] {
     margin: 0 auto;
     padding: var(--space-1) var(--space-3);
     display: flex;
-    flex-wrap: wrap;
     gap: var(--space-1) var(--space-2);
     align-items: baseline;
 
@@ -210,6 +209,33 @@ html[data-reveal="on"] {
 
   &__key {
     color: var(--accent-2);
+    flex: none;
+  }
+
+  /* Clips the scrolling track. `min-width: 0` is what lets it actually shrink
+     inside the flex row instead of forcing the strip wider than the viewport
+     — flex items default to `min-width: auto`, i.e. their content width, and a
+     nowrap line of text is very wide. The mask fades the line out at the
+     right-hand edge so text dissolves rather than being guillotined. */
+  &__viewport {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  }
+
+  &__track {
+    display: flex;
+    width: max-content;
+    animation: e-status-strip-scroll 32s linear infinite;
+  }
+
+  /* Hovering or tabbing into the strip stops it, so nobody has to read a
+     moving target. */
+  &__viewport:hover &__track,
+  &__inner:focus-within &__track {
+    animation-play-state: paused;
   }
 
   &__value {
@@ -218,6 +244,54 @@ html[data-reveal="on"] {
     letter-spacing: var(--text-label-tracking);
     color: var(--ink-muted);
     margin: 0;
+    white-space: nowrap;
+
+    /* The gap between the two copies. It lives on the copy rather than as a
+       flex `gap` so each copy measures identically and -50% is exactly one
+       copy — a flex gap would sit outside that measurement and the loop would
+       visibly jump each cycle. */
+    padding-right: var(--space-6);
+  }
+}
+
+@keyframes e-status-strip-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Reduced motion gets the pre-marquee strip back: no animation, no clipping,
+   and the duplicate copy removed so the line can wrap over two rows the way it
+   did before. */
+@media (prefers-reduced-motion: reduce) {
+  .e-status-strip {
+    &__inner {
+      flex-wrap: wrap;
+    }
+
+    &__viewport {
+      overflow: visible;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    &__track {
+      width: auto;
+      animation: none;
+    }
+
+    &__value {
+      white-space: normal;
+      padding-right: 0;
+
+      &[aria-hidden="true"] {
+        display: none;
+      }
+    }
   }
 }
 
