@@ -18,6 +18,11 @@ url                      : https://sadhiin.github.io # The base hostname & proto
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "sadhiin/sadhiin.github.io"
 
+# Single-line "currently" band under the masthead, rendered by
+# _includes/status-strip.html. Any page can override it with `status_line` in
+# its own front matter. Keep it short — it's one line on mobile too.
+status_line              : "Applied AI Engineer at Askturing.ai · Dhaka, Bangladesh · Open to AI/ML roles"
+
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
 #               Additional customization can be done by editing /_includes/author-profile.html
