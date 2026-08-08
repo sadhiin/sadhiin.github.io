@@ -78,16 +78,26 @@ CV_BODY = r"""
 
 ## Work Experience
 
-* **Applied AI Engineer** (Remote)
-  * **Askturing.ai** \| *June 2025 - Present*
-  * Reduced LLM token costs by 40% by designing an intelligent context management and chunking strategy.
-  * Developed a vision retrieval system for optimized, cost-efficient information extraction.
-  * Transitioned from text-based LLMs to Vision-Language Models (VLMs).
-  * Architected and refined a RAG evaluation framework.
-  * Implemented an ephemeral file management feature in the Askturing Chat application.
-  * Developed multi-step hybrid reasoning workflows.
-  * Implemented AI Faithfulness & Fact-Validation pipelines.
-  * Implemented an event-driven action trigger system.
+* **Mid-AI Engineer** (On-site)
+  * **Inument.com** \| *April 2026 - Present*
+  * Engineered source-grounded LLM reasoning and evaluation, tying every candidate score to supporting evidence from interview transcripts.
+  * Architected organization-level rubric and criteria configuration, raising evaluation transparency by 40%.
+  * Owned self-serve organization onboarding end to end, replacing manual provisioning and increasing sign-ups by 70%.
+  * Hardened onboarding against abuse with duplicate-account detection and 30-minute TTL verification tokens.
+  * Built a self-serve Stripe billing system covering subscription tiers, one-time top-ups, and automated credit provisioning.
+  * Integrated AppSumo marketplace distribution via webhook-driven provisioning and plan-tiered credit allocation.
+  * Delivered GDPR and NYC Local Law 144 compliance for AI-driven hiring evaluation.
+
+* **Applied AI Engineer L2** (Remote)
+  * **Askturing.ai** \| *June 2025 - March 2026*
+  * Led a cross-functional team delivering an automation-driven audit Q&A platform for 100+ active financial auditors.
+  * Cut LLM token consumption by 41.6% — 208k to 104.5k per query — through adaptive chunking, dynamic context pruning, and query-aware retrieval ranking.
+  * Migrated retrieval from OCR to Vision-Language Models with layout-aware embeddings, lifting citation-level accuracy from 62% to 88%.
+  * Architected a tenant-isolated batch execution system on Dramatiq and Redis, running 300+ concurrent question jobs without starvation.
+  * Built multi-agent retrieval orchestration in LangGraph with parallel RAG pipelines, semantic routing, and web-search fallback.
+  * Engineered an event-driven automation framework over uploads, schedules, and email ingestion, raising onboarding completion by 30%.
+  * Designed an approval and review system with authenticated multi-line comments and secure per-participant links.
+  * Designed a continuous RAG evaluation and benchmarking framework measuring retrieval precision and answer quality.
 
 * **AI Engineer** (On-site)
   * **TechnyX.ai** \| *December 2024 - May 2025*
@@ -117,7 +127,7 @@ CV_BODY = r"""
 ## Skills
 
 * **Languages**: Python, C++, C#, JavaScript, PHP, SQL
-* **Libraries**: Pytorch, TensorFlow, Keras, NumPy, Pandas, Scikit-Learn
+* **Libraries**: Pytorch, TensorFlow, Keras, NumPy, Pandas, Scikit-Learn, OpenCV, YOLO
 * **Frameworks**: FastAPI, LangChain, Flask, Django
 * **Tools**: GIT, DVC, MLflow, DagsHub, MySQL, PostgreSQL, ChromaDB, FAISS
 * **Platforms**: Linux, Windows, Docker

@@ -13,7 +13,7 @@ hero_actions:
     url: /portfolio/
 facts:
   - label: "NOW"
-    value: "Applied AI Engineer at Askturing.ai (remote)"
+    value: "Mid-AI Engineer at Inument.com (on-site)"
   - label: "FOCUS"
     value: "RAG evaluation · vision-language models · cost-aware LLM serving"
   - label: "OPEN TO"
