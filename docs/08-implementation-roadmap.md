@@ -69,12 +69,12 @@ link, mobile + desktop, before merging.
 
 Branch: `redesign/content-migration`
 
-- [ ] Portfolio index/detail restyled, `featured: true` added to chosen
+- [x] Portfolio index/detail restyled, `featured: true` added to chosen
       projects ([05](05-content-migration-plan.md))
-- [ ] Publications index/detail restyled
-- [ ] CV page restyled; `scripts/update_site_from_resume.py` template
+- [x] Publications index/detail restyled
+- [x] CV page restyled; `scripts/update_site_from_resume.py` template
       block updated to match
-- [ ] Existing post (`2025-12-15-corrective-rag.md`) checked against new
+- [x] Existing post (`2025-12-15-corrective-rag.md`) checked against new
       card template (no-cover-image fallback verified)
 
 **Gate to merge**: every collection page (portfolio/publications/CV/blog
@@ -128,6 +128,6 @@ is the new live design with nothing left half-migrated.
 |---|---|
 | `main` breaks mid-rebuild since GitHub Pages deploys straight from it | Phases 1–2 don't touch live pages; Phases 3–6 are each fully manually verified locally (`bundle exec jekyll serve -l -H localhost`) before merge, per existing `CLAUDE.md` workflow |
 | `/`'s meaning changing (About → Home) causes a temporary SEO snippet mismatch in search results | Expected and time-boxed — mitigated by immediate GSC indexing requests at launch ([07](07-seo-and-search-console-plan.md)); not a real regression, just a lag |
-| `scripts/update_site_from_resume.py` silently regenerates the *old* CV template next time it's run, undoing Phase 4's restyle | Explicitly called out as a required edit in Phase 4, not left implicit |
+| `scripts/update_site_from_resume.py` silently regenerates the *old* CV template next time it's run, undoing Phase 4's restyle | **Closed in Phase 4.** The script now preserves `_pages/cv.md`'s existing front matter instead of overwriting it, and round-trips every field the templates read (`featured`, `tech_stack`, `category`). Verified by running it against a copy of the repo: every file it writes comes back byte-identical |
 | Reference-site inspiration drifts into literal copying under time pressure | [03-design-system.md](03-design-system.md) locks distinct color/type tokens and copy up front — treat any implementation that reuses the reference's actual hex values, fonts, or copy as a bug, not a style choice |
 | GitHub's built-in Pages build only allows the `github-pages` gem's whitelisted plugins | No new plugins are introduced by this plan — everything (theme switching, structured data, breadcrumbs, fonts, JS) is achievable with Liquid/Sass/vanilla JS already available in this repo's existing toolchain |

@@ -60,6 +60,14 @@ layout: default
         </header>
       {% endunless %}
 
+      {% comment %}
+        Project tech stack (Phase 4). Sits between the header and the body
+        because it is metadata about the project, not prose — and because the
+        body no longer carries the `**Tech Stack:** …` sentence it replaced.
+        Rendered outside the `unless` above so it survives a hero image.
+      {% endcomment %}
+      {% include tech-stack.html stack=page.tech_stack %}
+
       <section class="page__content" itemprop="text">
         {{ content }}
 

@@ -131,11 +131,17 @@ and double check during phase 6 — see
 
 ## Summary checklist for phase 3–4 PRs
 
-- [ ] `_pages/home.md` created, `layout: home` built
-- [ ] `_pages/about.md` repointed to `/about/`, `redirect_from` removed
-- [ ] `_pages/contact.md` created
-- [ ] `_data/navigation.yml` updated
-- [ ] `featured: true` added to chosen `_portfolio` entries
-- [ ] `scripts/update_site_from_resume.py` CV template block updated to
-      match new front matter/layout
-- [ ] `robots.txt` reviewed against final URL set
+- [x] `_pages/home.md` created, `layout: home` built (Phase 3)
+- [x] `_pages/about.md` repointed to `/about/`, `redirect_from` removed (Phase 3)
+- [x] `_pages/contact.md` created (Phase 3)
+- [x] `_data/navigation.yml` updated (Phase 3)
+- [x] `featured: true` added to chosen `_portfolio` entries (Phase 4 — the four
+      candidates named above; still a one-line change if the picks change)
+- [x] `scripts/update_site_from_resume.py` CV template block updated to
+      match new front matter/layout (Phase 4)
+- [ ] `robots.txt` reviewed against final URL set (Phase 6)
+
+The optional `tech_stack:` enhancement flagged above **was** taken in Phase 4:
+the `**Tech Stack:** …` sentence at the foot of each project body is now a
+`tech_stack:` list in front matter, rendered as chips on the project grid, the
+project detail page, and the homepage's featured cards.

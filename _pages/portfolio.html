@@ -1,17 +1,39 @@
 ---
 layout: archive
 title: "Portfolio"
-excerpt: "AI and machine learning projects by Shanjidul Islam Sadhin, including RAG systems, computer vision, NLP, and
-production-ready AI applications."
+excerpt: "AI and machine learning projects by Shanjidul Islam Sadhin — RAG systems, LLM agents, computer vision, and production ML infrastructure."
 permalink: /portfolio/
 author_profile: true
-last_modified_at: 2026-03-03
+last_modified_at: 2026-08-08
 ---
+
+{% comment %}
+  Project index (docs/04-information-architecture.md). Restyled in Phase 4 from
+  a flat archive list to the design system's card grid.
+
+  Featured projects (`featured: true`, the same flag the homepage reads) are
+  hoisted to the top rather than given a separate section — one grid keeps the
+  page scannable, and the "Featured" flag on the card carries the distinction.
+  Within each band, newest first.
+{% endcomment %}
 
 {% include base_path %}
 
+{% assign all_projects = site.portfolio | sort: "date" | reverse %}
+{% assign featured_projects = all_projects | where: "featured", true %}
+{% assign other_projects = all_projects | where_exp: "p", "p.featured != true" %}
 
-{% assign portfolio = site.portfolio | sort: 'date' | reverse %}
-{% for post in portfolio %}
-{% include archive-single.html %}
-{% endfor %}
+<div class="e-project-grid">
+  {% for project in featured_projects %}
+    {% include portfolio-card.html project=project featured=true %}
+  {% endfor %}
+  {% for project in other_projects %}
+    {% include portfolio-card.html project=project %}
+  {% endfor %}
+</div>
+
+<p class="e-archive-note">
+  Source for most of these lives on
+  <a class="e-link" href="https://github.com/{{ site.author.github }}" rel="me">GitHub</a>.
+  For the research side, see <a class="e-link" href="{{ base_path }}/publications/">publications</a>.
+</p>

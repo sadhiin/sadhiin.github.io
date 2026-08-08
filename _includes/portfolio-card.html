@@ -1,0 +1,42 @@
+{% include base_path %}
+
+{% comment %}
+  Project card for the /portfolio/ grid (docs/04-information-architecture.md,
+  "/portfolio/ — Restyled"; docs/03-design-system.md, "Grid: CSS Grid for
+  multi-column sections … project grid").
+
+  Deliberately not `archive-single.html`: that include renders a flat
+  hairline-separated list row, which is right for writing and publications but
+  wrong for work, where the year + stack are as scannable as the title. Both
+  share the same tokens, so they still read as one system.
+
+  Params:
+    project — the _portfolio document to render (required)
+    featured — truthy to mark the card as a featured pick
+{% endcomment %}
+
+{% assign project = include.project %}
+
+<article class="e-project-card{% if include.featured %} e-project-card--featured{% endif %}"
+         itemscope itemtype="http://schema.org/CreativeWork">
+  <div class="e-project-card__meta">
+    {% if project.date %}
+      <time class="e-label" datetime="{{ project.date | date_to_xmlschema }}">{{ project.date | date: "%Y" }}</time>
+    {% endif %}
+    {% if include.featured %}
+      <span class="e-label e-project-card__flag">Featured</span>
+    {% endif %}
+  </div>
+
+  <h2 class="e-project-card__title" itemprop="headline">
+    <a href="{{ base_path }}{{ project.url }}">{{ project.title }}</a>
+  </h2>
+
+  {% if project.excerpt %}
+    <div class="e-project-card__excerpt" itemprop="description">
+      {{ project.excerpt | markdownify | strip_html | strip }}
+    </div>
+  {% endif %}
+
+  {% include tech-stack.html stack=project.tech_stack limit=5 %}
+</article>

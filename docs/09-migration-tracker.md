@@ -7,15 +7,16 @@ the stable plan; this file is the moving part.
 
 **Last updated**: 2026-08-08
 
-> ⚠️ **Live-site state**: PRs #13, #14 and #15 are merged, so `main` ships the
-> editorial theme *and* the new layouts/includes. The intermediate "new paint
-> on old layouts" state is over — but `/` is still the old About page until
-> Phase 3 merges. Phase 3 is the first PR that changes what visitors see at
-> the root URL.
+> ⚠️ **Live-site state**: PRs #13, #14, #15 and #16 are all merged. `main` now
+> ships the editorial theme, the new layouts/includes, *and* the new
+> information architecture — `/` is the designed homepage, not the About page.
+> The migration is live from the visitor's point of view; Phases 4–6 are
+> finishing the collection pages behind it.
 >
 > Rollback if needed: set `site_theme` back to `"default"` in `_config.yml`
 > (one-line revert, no other change required). Note this only reverts the
-> *paint* — after Phase 3 merges, reverting the IA means reverting the PR.
+> *paint* — the IA and the content templates are structural now, so reverting
+> those means reverting the PRs.
 
 ## Decisions locked in
 
@@ -34,8 +35,8 @@ the stable plan; this file is the moving part.
 | 0 | Archive current Academic Pages site | ✅ Done | `archive/academic-pages-2026-08` + tag `v1-academic-pages` | — (frozen branch, not a PR) |
 | 1 | Design-system theme (tokens, palette, fonts) | ✅ Merged to `main` | `redesign/design-system` | [#14](https://github.com/sadhiin/sadhiin.github.io/pull/14) |
 | 2 | Core layouts & includes (home, masthead, footer, archive cards) | ✅ Merged to `main` | `redesign/layouts-and-includes` | [#15](https://github.com/sadhiin/sadhiin.github.io/pull/15) |
-| 3 | Information architecture & homepage (nav, `/`, `/about/`, `/contact/`, `/blog/`) | ✅ Done, in review | `redesign/information-architecture` | [#16](https://github.com/sadhiin/sadhiin.github.io/pull/16) (draft) |
-| 4 | Content template restyle (portfolio/publications/CV) | ⬜ Not started | `redesign/content-migration` | — |
+| 3 | Information architecture & homepage (nav, `/`, `/about/`, `/contact/`, `/blog/`) | ✅ Merged to `main` | `redesign/information-architecture` | [#16](https://github.com/sadhiin/sadhiin.github.io/pull/16) |
+| 4 | Content template restyle (portfolio/publications/CV) | ✅ Done, in review | `redesign/content-migration` | (this PR) |
 | 5 | Blogging workflow verification (real post through new pipeline) | ⬜ Not started | `redesign/blogging-workflow` | — |
 | 6 | SEO hardening & launch QA | ⬜ Not started | `redesign/seo-and-launch` | — |
 | 7 | Post-launch (GSC/Bing submission, monitoring, branch cleanup) | ⬜ Not started | — (ongoing) | — |
@@ -76,7 +77,7 @@ Full definition of each phase: [08-implementation-roadmap.md](08-implementation-
 - [x] `_drafts/home-preview.md` — renders `layout: home` locally with placeholder copy, never ships
 - [x] `.gitignore` extended for `_site/`, `node_modules/`, `Gemfile.lock`, etc., which Phase 2's build steps now produce in a working checkout
 
-**Phase 3 — Information architecture & homepage (open PR)**
+**Phase 3 — Information architecture & homepage (PR #16, merged into `main`)**
 - [x] `_pages/home.md` — `layout: home`, `permalink: /`. Real copy, not the
       illustrative placeholders from doc 05: hero eyebrow/tagline, the
       `NOW / FOCUS / OPEN TO` facts, about preview, and the availability line
@@ -144,13 +145,80 @@ accent-2 5.6–8.2:1, focus ring ≥16:1. `docs/03-design-system.md` has been
 updated to record the corrected value rather than leaving doc and code
 disagreeing.
 
+**Phase 4 — Content template restyle (open PR)**
+
+- [x] `/portfolio/` rebuilt as the design system's card grid
+      (`_includes/portfolio-card.html`, `.e-project-grid`), replacing the flat
+      archive list. Featured projects sort to the top of the same grid rather
+      than getting a separate section — one grid stays scannable, and the
+      "Featured" flag on the card carries the distinction
+- [x] `featured: true` set on the four projects doc 05 nominated: DeepCrawl-Chat,
+      MediChat, EasyQuery, Fashion Recommendation. This silently takes over from
+      the Phase 3 "most recent 4" fallback on the homepage, exactly as planned
+- [x] **`tech_stack:` front matter added to all 11 projects** — doc 05's optional
+      enhancement, taken. The `**Tech Stack:** …` sentence at the foot of each
+      body is now a structured list rendered as chips by one shared include
+      (`_includes/tech-stack.html`) on the project grid, the project detail page,
+      and the homepage's featured cards. Cards cap the row at 5 and announce the
+      overflow (`+3 more`) rather than truncating silently
+- [x] `/publications/` restyled: `.archive__subtitle` category headings replace
+      the `<h2>` + `<hr />` pair, and the Google Scholar line is a footer note
+      rather than a `.wordwrap` div above the content
+- [x] `/cv/` restyled via a new `archive_variant: cv` front-matter hook on
+      `_layouts/archive.html`, so prose styling reaches the CV without leaking
+      into `/portfolio/` and `/publications/`, which share the layout but render
+      cards
+- [x] `scripts/update_site_from_resume.py` rewritten — see the dedicated section
+      below
+- [x] Existing post `2025-12-15-corrective-rag.md` verified against the new card
+      template: it has no `header.teaser` and no explicit `excerpt`, and renders
+      correctly on `/blog/` with the auto-excerpt and no image well
+- [x] Verified: `bundle exec jekyll build` clean, `bundle exec jekyll serve`
+      up, **36/36 routes 200**, **1036/1036 internal links resolve (0 broken)**,
+      0 missing same-page anchors, and **every page has exactly one `<h1>`**
+      (was 8 on `/cv/` and 2 on `/cv-json/`). All new components reuse existing
+      tokens only — no new colour pairs, so the Phase 2 contrast results still
+      hold in both modes
+
+**Both "pre-existing issues" Phase 2 handed to Phase 4 are now closed**, and
+verifying them turned up four more defects on the same pages:
+
+| Issue | Status |
+|---|---|
+| `/cv-json/` linked to a missing `/files/cv.pdf` (404) | **Fixed.** The button renders only when the file is actually present (`site.static_files` check). Drop a PDF into `files/` and it reappears on its own — on `/cv/` too |
+| `/cv/` rendered 8 `<h1>`s (Setext `======` headings) | **Fixed** in `_pages/cv.md` *and* in the script's embedded template, so the next run can't revert it |
+| **`/publications/` rendered zero publications** | **Fixed.** `markdown_generator/publications.py` hardcoded `collection: manuscripts` (with a `TODO`), so the one publication had no `category` at all, matched no `publication_category` key, and was `continue`d past in every pass. It now writes `collection: publications` + a `category` column read from the TSV. The template also lists anything uncategorised under "Other" instead of dropping it, so this can't fail silently again |
+| Every employer line on `/cv/` rendered as a one-row `<table>` | **Fixed.** `**Askturing.ai** \| *June 2025 - Present*` — kramdown read the unescaped `\|` as a GFM table delimiter. Escaped in both the page and the script |
+| `/cv-json/`'s "View Markdown CV" button pointed at `{{ base_path }}` | **Fixed.** That's the site root, so the button sent you to the homepage. Now points at `/cv/` |
+| `/cv-json/` rendered 2 `<h1>`s | **Fixed.** `_includes/cv-template.html` emitted its own `<h1>` under the layout's, and put the role in an `<h2>` level with the real section headings. Both are display `<p>`s now |
+| Publication detail pages printed the citation and paper link twice | **Fixed.** The generator wrote them into the body *and* the front matter, and `_layouts/single.html` renders the front-matter copy |
+
+**`scripts/update_site_from_resume.py` — the roadmap risk row is now closed.**
+Doc 08 flagged that this script would silently regenerate the *old* CV template
+the next time anyone ran it. Rather than just re-syncing the embedded string
+(which would drift again on the next design change), the script now:
+
+- **preserves `_pages/cv.md`'s existing front matter** and rewrites only the
+  resume-derived body. Layout, permalink, `archive_variant` and redirects belong
+  to the site design, not the resume, so the script no longer has an opinion
+  about them;
+- **round-trips every front-matter field the templates read** — `featured` and
+  `tech_stack` on projects, `category` on publications. Emitting a subset is
+  what silently deleted them before;
+- **pins the portfolio slugs** it must keep producing, so a title edit can't
+  strand an existing file and break its permalink.
+
+Verified by copying the repo to a scratch directory and running the script
+there: `_pages`, `_portfolio`, `_publications`, `_talks` and
+`markdown_generator` all come back **byte-identical**.
+
 ## What's left to reach full migration
 
 Everything in Phases 2–7 of [08-implementation-roadmap.md](08-implementation-roadmap.md), specifically:
 
 - [x] ~~New `_layouts/home.html`, restyled `_layouts/single.html`/`_layouts/archive.html`, new masthead/footer includes~~ (Phase 2 — done, in PR #15)
 - [x] ~~`_pages/home.md`, repoint `_pages/about.md` to `/about/`, new `_pages/contact.md`, new `/blog/` index, updated `_data/navigation.yml`~~ (Phase 3 — done, in the open PR)
-- [ ] Restyle Portfolio/Publications/CV templates, add `featured: true` to chosen projects, update `scripts/update_site_from_resume.py`'s embedded CV template (Phase 4)
+- [x] ~~Restyle Portfolio/Publications/CV templates, add `featured: true` to chosen projects, update `scripts/update_site_from_resume.py`'s embedded CV template~~ (Phase 4 — done, in the open PR)
 - [ ] Publish one real post through the new workflow end-to-end (Phase 5)
 - [ ] SEO gap-fixes: populate `site.social`, default `og_image`, `BlogPosting` JSON-LD, `bing_site_verification`, turn on breadcrumbs, Lighthouse pass (Phase 6, full checklist in [07](07-seo-and-search-console-plan.md))
 - [ ] Post-launch: GSC sitemap resubmission + indexing requests, Bing Webmaster Tools setup, stale-branch cleanup (Phase 7)
@@ -158,7 +226,14 @@ Everything in Phases 2–7 of [08-implementation-roadmap.md](08-implementation-r
 ## Open decisions still waiting on you
 
 - [ ] **Homepage copy** — new in Phase 3, and the thing most worth your eyes. Every line on `/` (hero tagline, the three facts, about preview, availability line) plus the masthead `status_line` was written from `_pages/cv.md` and `_config.yml`. Nothing is invented, but "accurate" and "how you'd describe yourself" aren't the same thing — read `_pages/home.md` and rewrite freely, it's all front matter
-- [ ] **Featured projects** — which 3–4 `_portfolio` entries get `featured: true` on the homepage (candidates suggested in [05](05-content-migration-plan.md), not confirmed). Until you pick, the homepage shows the 4 most recent projects automatically
+- [ ] **Featured projects** — Phase 4 set `featured: true` on doc 05's four
+  suggested candidates (DeepCrawl-Chat, MediChat, EasyQuery, Fashion
+  Recommendation) so the homepage and `/portfolio/` stop guessing. They were
+  *suggestions*, never confirmed by you, and the Fashion Recommendation project
+  is the weakest of the four for an AI-engineer audience (2022, and the least
+  related to the RAG/LLM work the rest of the site is about) — the obvious
+  swap is YouTube Video Summarizer (2025). Changing a pick is one line of front
+  matter in `_portfolio/*.md`; the script round-trips the flag, so it sticks
 - [ ] **Analytics** — enable GA4/Plausible/Umami or explicitly skip (currently off, not required, flagged in [07](07-seo-and-search-console-plan.md))
 - [x] **Contact page shape** — built as a real `/contact/` page, per doc 04's default recommendation. Resolved in Phase 3
 - [ ] **Stale branches** — `c-rag-blog-update`, `dev`, `docs/migration-idea`, `fixing-seo-issue`, `index-issue`, `new-about`, `rewrite-projects` — keep, merge anything useful, or delete (Phase 7 housekeeping, not blocking)
@@ -177,19 +252,42 @@ Everything in Phases 2–7 of [08-implementation-roadmap.md](08-implementation-r
 
 ## Pre-existing issues found while verifying Phase 2
 
-Neither is caused by the redesign; both are noted here so they don't get
-rediscovered later. Phase 3's link crawl re-confirmed the first one is still
-the *only* broken internal link on the whole site.
+Both were handed to Phase 4 and **both are fixed** — see the Phase 4 table
+above for how. The missing `/files/cv.pdf` was the last broken internal link on
+the site; the link crawl is now 1036/1036 clean.
 
-- **`/cv-json/` links to a missing `/files/cv.pdf`** (404). The file simply
-  isn't in `files/`. Either add the PDF or drop the button — Phase 4 owns the
-  CV page, so it belongs there.
-- **`/cv/` renders 8 `<h1>`s.** `_pages/cv.md` uses Setext `======` under
-  each section name, which is markdown for H1, so every section competes with
-  the page title. Bad for SEO and screen-reader outlines. Not fixed here on
-  purpose: `scripts/update_site_from_resume.py` regenerates that file, so the
-  fix has to land alongside the script update that Phase 4 already owns —
-  otherwise the next run silently reverts it.
+- ~~**`/cv-json/` links to a missing `/files/cv.pdf`** (404)~~ — fixed
+- ~~**`/cv/` renders 8 `<h1>`s**~~ — fixed, in the page *and* the script
+
+## Leftover Academic Pages placeholder content — needs your call
+
+Phase 4 found three places where the original theme's dummy content is still
+being served publicly. None is a redesign regression, and none is fixed here,
+because in each case deleting content is your call and not a template change:
+
+- **`_teaching/` holds two template stubs** — "Teaching experience 1",
+  "University 1, Department", 2014/2015, "This is a description of a teaching
+  experience." They render on `/cv/` under Teaching and on `/teaching/`. A
+  recruiter reading your CV sees them. Phase 4 made the CV's Talks/Teaching
+  sections skip themselves when their collection is empty, so **deleting the two
+  files is all that's needed** — the heading disappears with them.
+- **`_data/cv.json` is entirely placeholder data** — "Your Sidebar Name",
+  `none@example.org`, "Red Brick University", "Earth". It drives `/cv-json/`,
+  a second CV page that duplicates `/cv/`. Phase 4 fixed that page's two broken
+  buttons and its duplicate `<h1>`, but the *content* is still fake. Given
+  `/cv/` is the real CV, the cleanest answer is probably to delete the whole
+  feature (`_pages/cv-json.md`, `_data/cv.json`, `_includes/cv-template.html`,
+  `_sass/layout/_json_cv.scss`) — say the word and it goes.
+- **`_data/authors.yml`** — already noted as dead template content in doc 05;
+  still unused, still harmless.
+
+## Handed to Phase 6 by Phase 4
+
+- **`docs/` and `scripts/` are being published.** The build copies them into
+  `_site/`, so `https://sadhiin.github.io/docs/09-migration-tracker.md` and the
+  resume script are publicly fetchable. Pre-existing, not caused by the
+  redesign, and not urgent — but adding both to `exclude:` in `_config.yml` is
+  a one-line fix that belongs with Phase 6's launch QA.
 
 ## Local toolchain note
 
@@ -208,13 +306,27 @@ bundle exec jekyll serve -l -H localhost --drafts
 
 ## PRs open right now
 
-- [#16 — redesign: information architecture & homepage (Phase 3)](https://github.com/sadhiin/sadhiin.github.io/pull/16)
-  (draft), branch `redesign/information-architecture`. This is the PR that flips `/` from the
-  About page to the new homepage, so doc 08's gate applies: click every nav
-  item and every footer link, on mobile and desktop, in both colour modes,
-  before merging. The automated checks are done (build clean, 17/17 routes
-  200, 55/55 internal links resolve, one `<h1>` per page) — what's left is
-  genuinely visual, plus a read of the homepage copy.
+- **Phase 4 — content template restyle**, branch `redesign/content-migration`
+  (draft). Doc 08's gate for this phase is "every collection page visually
+  matches the new design system", which is a looking-at-it judgement, not an
+  automated one. The automated half is done: build clean, 36/36 routes 200,
+  1036/1036 internal links resolve, one `<h1>` per page, and the regenerator
+  script round-trips every file byte-identically.
 
-  Still outstanding from Phase 1: nobody has yet looked at either colour mode
-  in a real browser. Reviewing this PR is the natural moment to do it.
+  Worth your eyes specifically:
+  - `/portfolio/` — the card grid, and whether the four featured picks are the
+    four you'd choose (see the open decision above)
+  - `/cv/` — the section headings are now small monospace rules rather than
+    big serif headings; that reads as a document rather than an article, which
+    is the intent, but it is a visible change
+  - the tech-stack chips, on the project grid and the homepage cards
+
+  Still outstanding since Phase 1: **nobody has yet looked at either colour
+  mode in a real browser.** That was true when Phase 3 shipped and it is still
+  true. Three phases of visual design have now landed on an unverified paint
+  layer — this is the one open item with real risk behind it.
+
+**Note on the branch name**: doc 08 assigns Phase 4 to
+`redesign/content-migration`, which is what this PR uses. It was requested on
+`redesign/layouts-and-includes`, but that is Phase 2's branch — already merged,
+and a commit *behind* `main`.

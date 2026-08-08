@@ -18,9 +18,15 @@
 <div class="cv-container">
   <!-- Basic Information -->
   <div class="cv-section cv-header">
-    <h1>{{ cv.basics.name }}</h1>
+    {% comment %}
+      Name and role are display lines, not headings: _layouts/archive.html
+      already emits this page's `<h1>`, so an `<h1>` here made /cv-json/ the one
+      page on the site with two of them, and the role `<h2>` sat at the same
+      level as the real section headings below it.
+    {% endcomment %}
+    <p class="cv-name">{{ cv.basics.name }}</p>
     {% if cv.basics.label %}
-    <h2>{{ cv.basics.label }}</h2>
+    <p class="cv-label">{{ cv.basics.label }}</p>
     {% endif %}
     
     <div class="cv-contact">

@@ -823,3 +823,244 @@ html[data-reveal="on"] {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ==========================================================================
+   PHASE 4 — content templates (portfolio, publications, CV)
+   ========================================================================== */
+
+/* Tech-stack chips
+   ==========================================================================
+   Non-interactive sibling of .e-tag: same square hairline shape, but no hover
+   affordance, because a stack entry isn't a link. */
+
+.e-stack {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.e-chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label-tracking);
+  line-height: 1.2;
+  padding: 0.4em 0.7em;
+  border: 1px solid var(--line);
+  border-radius: var(--hairline-radius);
+  color: var(--ink-muted);
+  white-space: nowrap;
+
+  &--muted {
+    border-style: dashed;
+  }
+}
+
+/* On a project detail page the chip row sits between the header and the body,
+   so it needs the header's breathing room rather than a card's. */
+.page__inner-wrap > .e-stack {
+  margin: calc(var(--space-5) * -1 + var(--space-2)) 0 var(--space-5);
+}
+
+/* Project grid (/portfolio/)
+   ==========================================================================
+   Hairline-gap grid: a 1px gap over a --line background paints the dividers,
+   so the cards share single-pixel rules instead of each drawing its own
+   border and doubling up. Same technique as .e-card-grid on the homepage. */
+
+.e-project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+
+  @include breakpoint($medium) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.e-project-card {
+  background: var(--bg);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--motion-fast);
+
+  &:hover {
+    background: var(--bg-raised);
+  }
+
+  /* Featured picks are marked with an accent rule rather than a fill — the
+     system has no filled surfaces. */
+  &--featured {
+    box-shadow: inset 0 2px 0 0 var(--accent);
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-2);
+    margin-bottom: var(--space-1);
+  }
+
+  &__flag {
+    color: var(--accent);
+  }
+
+  &__title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 0 0 var(--space-1);
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      @include e-underline(var(--accent));
+
+      &:hover {
+        color: var(--accent);
+      }
+    }
+  }
+
+  &__excerpt {
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    line-height: 1.55;
+    color: var(--ink-muted);
+    margin: 0;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  /* Push the chip row to the card's baseline so cards of unequal excerpt
+     length still line their stacks up. */
+  .e-stack {
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+}
+
+/* CV (/cv/, /cv-json/)
+   ==========================================================================
+   The CV is the one archive-layout page whose body is prose, so it opts in via
+   `archive_variant: cv` in front matter. Scoping these rules to .archive--cv
+   keeps them off /portfolio/ and /publications/, which share the layout but
+   render cards. */
+
+.e-cv-actions {
+  margin-bottom: var(--space-5);
+}
+
+.archive--cv {
+  font-size: var(--text-body);
+  line-height: 1.65;
+
+  h2 {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: var(--text-label-tracking);
+    text-transform: uppercase;
+    font-weight: 400;
+    color: var(--accent-2);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: var(--space-1);
+    margin: var(--space-6) 0 var(--space-3);
+  }
+
+  /* Top-level entries (a degree, a job) carry the weight; the nested bullets
+     under them are the detail lines, set smaller and muted. */
+  > ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: var(--content-measure);
+
+    > li {
+      margin-bottom: var(--space-3);
+    }
+
+    ul {
+      list-style: none;
+      margin: var(--space-1) 0 0;
+      padding: 0 0 0 var(--space-2);
+      border-left: 1px solid var(--line);
+      font-size: var(--text-small);
+      color: var(--ink-muted);
+
+      li {
+        margin-bottom: 0.35em;
+      }
+    }
+  }
+
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    @include e-underline(var(--accent));
+  }
+}
+
+/* Publications / talks / teaching lists on the CV — one line per entry. */
+.e-cv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: var(--content-measure);
+}
+
+.e-cv-list__item {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+
+  &:first-child {
+    border-top: 1px solid var(--line);
+  }
+}
+
+.e-cv-list__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  text-decoration: none;
+  @include e-underline(var(--accent));
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.e-cv-list__meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label-tracking);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: var(--space-1);
+}
+
+.e-cv-list__citation {
+  display: block;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin-top: var(--space-1);
+}
