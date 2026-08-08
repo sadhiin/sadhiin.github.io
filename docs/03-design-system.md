@@ -40,7 +40,7 @@ markup/JS layer.
 | `--ink` | `#1A1810` | `#F3EFE6` | Primary text |
 | `--ink-muted` | `#5B5748` | `#B8B29E` | Secondary text, captions |
 | `--line` | `#DEDACC` | `#332F24` | Hairline dividers/borders |
-| `--accent` | `#C4571F` (burnt amber/rust) | `#E88A4C` | Links, active nav, primary CTA |
+| `--accent` | `#B24F1C` (burnt amber/rust) [^a11y] | `#E88A4C` | Links, active nav, primary CTA |
 | `--accent-2` | `#1F6E5C` (deep teal) | `#4FBFA3` | Tags, code highlights, secondary accents |
 | `--focus-ring` | `#1A1810` | `#F3EFE6` | Keyboard focus outline |
 
@@ -50,6 +50,13 @@ reads "warm, editorial, confident" but is unmistakably its own.
 `--accent`/`--accent-2` give exactly two accent colors total (plus
 ink/bg/line neutrals) to keep the "restrained palette" quality of the
 reference without matching its actual colors.
+
+[^a11y]: Originally specified as `#C4571F`. The Phase 2 contrast pass measured
+that at **4.04:1** on `--bg` and 4.44:1 on `--bg-raised`, below the AA 4.5:1
+this doc requires for body text. Darkened to `#B24F1C` — same hue and
+saturation, lightness −3% — which measures 4.75:1 / 5.21:1. The light-mode
+visited-link derivation was changed from lightening to darkening the accent
+for the same reason (it measured 2.93:1). Dark mode passed unchanged.
 
 Accessibility check before implementation: verify `--ink`/`--bg` and
 `--accent`/`--bg` pairs hit **WCAG AA (4.5:1)** for body text and **3:1**

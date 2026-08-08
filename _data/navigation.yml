@@ -31,3 +31,42 @@ main:
     
   # - title: "Guide"
   #   url: /markdown/
+
+# Numbered quick links in the footer (docs/04-information-architecture.md).
+# Rendered by _includes/footer/nav.html, which picks the list based on layout.
+
+# Shown on every page except the homepage — real page links.
+#
+# NOTE (Phase 2): these point at URLs that exist *today* so the footer has no
+# dead links before the IA changes land. Phase 3 repoints "Writing" to /blog/
+# and swaps "CV" for "Contact" (/contact/) to match doc 04's final list.
+footer_pages:
+  - title: "Work"
+    url: /portfolio/
+
+  - title: "Writing"
+    url: /year-archive/
+
+  - title: "Publications"
+    url: /publications/
+
+  - title: "CV"
+    url: /cv/
+
+# Shown on the homepage only — in-page anchor jumps to the sections that
+# _layouts/home.html renders, matching the reference site's one-pager rhythm.
+footer_home:
+  - title: "Now"
+    url: "#now"
+
+  - title: "Work"
+    url: "#work"
+
+  - title: "Writing"
+    url: "#writing"
+
+  - title: "About"
+    url: "#about"
+
+  - title: "Contact"
+    url: "#contact"

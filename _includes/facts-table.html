@@ -1,0 +1,27 @@
+{% comment %}
+  Facts table — the NOW / FOCUS / OPEN TO hairline table on the homepage
+  (docs/04-information-architecture.md).
+
+  Content comes from the page's own front matter so the copy lives with the
+  page rather than hardcoded in markup:
+
+    facts:
+      - label: "NOW"
+        value: "…"
+
+  Renders nothing when `facts` is absent, which keeps this include safe to
+  drop into any layout. Phase 3's _pages/home.md supplies the real values.
+{% endcomment %}
+
+{% assign facts = include.facts | default: page.facts %}
+
+{% if facts and facts.size > 0 %}
+<dl class="e-facts">
+  {% for fact in facts %}
+  <div class="e-facts__row">
+    <dt class="e-label e-facts__key">{{ fact.label }}</dt>
+    <dd class="e-facts__value">{{ fact.value | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd>
+  </div>
+  {% endfor %}
+</dl>
+{% endif %}

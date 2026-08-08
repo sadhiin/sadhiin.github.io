@@ -15,6 +15,19 @@
 
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+
+  // Apply the stored/system theme before first paint so a dark-mode visitor
+  // never sees a flash of the light palette. The toggle button, its icon, and
+  // the OS-preference listener are wired up later in assets/js/theme-toggle.js.
+  (function () {
+    try {
+      var stored = localStorage.getItem('theme');
+      var theme = (stored === 'dark' || stored === 'light')
+        ? stored
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); }
+    } catch (e) { /* private mode / storage disabled — fall through to light */ }
+  })();
 </script>
 
 <!-- For all browsers -->

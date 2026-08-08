@@ -40,6 +40,11 @@
     "layout/sidebar",
     "layout/json_cv",
 
+    // Phase 2 editorial components. Imported after the inherited Academic
+    // Pages layout partials so it can restyle their chrome without editing
+    // them (see _sass/layout/_editorial.scss).
+    "layout/editorial",
+
     "vendor/font-awesome/fontawesome",
     "vendor/font-awesome/solid",
     "vendor/font-awesome/brands"

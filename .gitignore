@@ -1,2 +1,13 @@
 .DS_Store
 resources/
+
+# Build output and local toolchain state. Phase 2 makes `npm run build:js` and
+# `bundle install` part of the normal local loop, so these now appear in a
+# working checkout — none of them belong in the repo.
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+node_modules/
+package-lock.json
+Gemfile.lock
