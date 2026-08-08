@@ -119,17 +119,41 @@ post-redesign.
 
 Branch: `redesign/seo-and-launch`
 
-- [ ] All items from [07-seo-and-search-console-plan.md](07-seo-and-search-console-plan.md)'s
-      launch-day checklist
+- [x] All items from [07-seo-and-search-console-plan.md](07-seo-and-search-console-plan.md)'s
+      launch-day checklist — every repo-side item done; the remainder need a
+      Bing token or a browser action and belong to Phase 7
+- [x] Accessibility pass: keyboard navigation through nav/footer/forms,
+      screen-reader landmark check, focus-visible states on the new tokens —
+      **Lighthouse accessibility 100 on every page measured**, after fixing
+      three real defects it found (see the tracker)
+- [x] Lighthouse thresholds met: **SEO 100, Accessibility 100, Best
+      Practices 100**, desktop Performance 96–99. **Mobile performance is
+      65–84 and does not meet ≥ 90** — one cause, ~500 KB of Font Awesome
+      icon CSS and fonts, analysed in [07](07-seo-and-search-console-plan.md)
 - [ ] Cross-browser check (Chrome, Safari, Firefox), mobile + desktop
-      viewport check
-- [ ] Accessibility pass: keyboard navigation through nav/footer/forms,
-      screen-reader landmark check, focus-visible states on the new tokens
-- [ ] Lighthouse/PageSpeed thresholds met (Performance ≥ 90, SEO 100,
-      Accessibility ≥ 95, Best Practices ≥ 95)
+      viewport check — **not done, and not doable from here.** Chrome is
+      verified (Lighthouse + screenshots, both colour modes); Safari and
+      Firefox need a human at a browser
 
 **Gate to merge**: this PR completes the transition — once merged, `main`
 is the new live design with nothing left half-migrated.
+
+**Added during the phase** (none of it optional once found):
+
+- [x] `assets/js/main.min.js` was **4.4 MB** — the bundle included
+      `plotly.js-dist-min`, which nothing on the site uses, on every page.
+      Dropped from the uglify chain and from `dependencies`: **4.4 MB → 95 KB**
+- [x] MathJax and Mermaid loaded from CDNs on every page for content that
+      uses neither; now loaded only on pages that need them, pinned to exact
+      versions with SRI where the tag allows it
+- [x] The `polyfill.io` shim was removed outright — that domain was sold in
+      2024 and served malware
+- [x] Three accessibility defects fixed: the author sidebar opened every page
+      with an `<h3>` before the `<h1>`; two share buttons put white on
+      colours measuring 3.65:1 and 4.38:1; "Read more" was the entire
+      accessible name of a link
+- [x] `_pages/talkmap.html` iframed a map the build excludes — the site's
+      last broken internal link
 
 ## Phase 7 — Post-launch (ongoing, not a PR)
 

@@ -99,7 +99,7 @@ publication_category:
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews
-breadcrumbs              : false # true, false (default)
+breadcrumbs              : true # true, false (default)
 words_per_minute         : 160
 future                   : false
 read_more                : "enabled" # if enabled, adds "Read more" links to excerpts
@@ -144,19 +144,36 @@ yandex_site_verification :
 
 # Social Sharing
 twitter:
-  username               : &twitter
+  username               : &twitter "sadhiin_"
 facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Social media default site image
+# Default social preview image, in /images/. Used by _includes/seo.html for
+# og:image and twitter:image on every page that has no page.header.image of
+# its own — i.e. almost every page. 1200x630, built from the editorial
+# design-system tokens (see docs/03-design-system.md).
+og_image                 : "og-default.png"
+# Alt text for og_image. Describes what the card actually shows, so it reads
+# correctly in a screen reader and in clients that render alt over a
+# still-loading image.
+og_image_alt             : "Shanjidul Islam Sadhin — Applied AI Engineer, Dhaka, Bangladesh"
 og_description           :  # Social media default site image description
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
+# Rendered as the Person JSON-LD block by _includes/seo.html. `links` becomes
+# schema.org `sameAs`, so every entry must be a full profile URL, not a
+# username — these mirror the `author:` block above.
 social:
-  type                   : # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
+  type                   : "Person" # Person or Organization (defaults to Person)
+  name                   : "Shanjidul Islam Sadhin" # If the user or organization name differs from the site's name
   links: # An array of links to social media profiles
+    - "https://github.com/sadhiin"
+    - "https://scholar.google.com/citations?user=u8gTAlQAAAAJ"
+    - "https://orcid.org/0009-0004-2862-7777"
+    - "https://www.researchgate.net/profile/Md-Shanjidul-Sadhin"
+    - "https://x.com/sadhiin_"
+    - "https://www.kaggle.com/alphapii"
 
 
 # Analytics
@@ -204,6 +221,12 @@ exclude:
   - talkmap_out.ipynb
   - talkmap.py
   - talkmap
+  # Planning docs and maintenance scripts are repo artefacts, not site
+  # content. Without these the build copies them into _site/ verbatim, so
+  # e.g. /docs/09-migration-tracker.md and /scripts/update_site_from_resume.py
+  # are publicly fetchable. Phase 6 (see docs/09-migration-tracker.md).
+  - docs
+  - scripts
 keep_files:
   - .git
   - .svn

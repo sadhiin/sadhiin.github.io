@@ -1,41 +1,76 @@
+{% comment %}
+  Breadcrumbs (Phase 6, docs/07-seo-and-search-console-plan.md).
+
+  The Academic Pages original built each crumb by splitting `page.url` on "/"
+  and linking every fragment. On this site's URLs that produced, for a post at
+  /posts/2026/08/silent-failures.../, the trail "Home / Posts / 2026 / 08 /
+  <title>" — where /posts/, /2026/ and /08/ are not pages, so three of the four
+  links 404. (_config.yml still carries the upstream comment warning to
+  "expect broken links ... especially with breadcrumbs enabled"; this is what
+  it meant.) It also gated on `site.categories.type`, but the config key is
+  `category_archive`, so that case statement never matched anything.
+
+  This version maps a page to the real information architecture from
+  docs/04-information-architecture.md instead: Home / <section index> /
+  <this page>. Every link is a page that exists, and the trail matches what
+  the nav says the section is called.
+
+  Markup is a plain <ol> of <li>s — the original interleaved <span class="sep">
+  separators as direct children of the <ol>, which is invalid and made the
+  BreadcrumbList microdata unreliable. Separators are drawn in CSS
+  (_sass/layout/_editorial.scss) and the current page is a real ListItem, so
+  the emitted trail is complete.
+{% endcomment %}
 {% include base_path %}
 
-{% case site.categories.type %}
-  {% when "liquid" %}
-    {% assign path_type = "#" %}
-  {% when "jekyll-archives" %}
-    {% assign path_type = nil %}
+{% case page.collection %}
+  {% when 'posts' %}
+    {% assign crumb_title = 'Writing' %}
+    {% assign crumb_url = '/blog/' %}
+  {% when 'portfolio' %}
+    {% assign crumb_title = 'Work' %}
+    {% assign crumb_url = '/portfolio/' %}
+  {% when 'publications' %}
+    {% assign crumb_title = 'Publications' %}
+    {% assign crumb_url = '/publications/' %}
+  {% when 'talks' %}
+    {% assign crumb_title = 'Talks' %}
+    {% assign crumb_url = '/talks/' %}
+  {% when 'teaching' %}
+    {% assign crumb_title = 'Teaching' %}
+    {% assign crumb_url = '/teaching/' %}
 {% endcase %}
 
-{% if page.collection != 'posts' %}
-  {% assign path_type = nil %}
-  {% assign crumb_path = '/' %}
-{% else %}
-  {% assign crumb_path = site.categories.path %}
+{% comment %}
+  A section index page (/portfolio/, /blog/, …) is itself the second crumb —
+  linking it to itself would be a self-referential trail, so drop the section
+  level when we are already on it.
+{% endcomment %}
+{% if crumb_url == page.url %}
+  {% assign crumb_title = nil %}
 {% endif %}
 
-<nav class="breadcrumbs">
-  <ol itemscope itemtype="http://schema.org/BreadcrumbList">
-    {% assign crumbs = page.url | split: '/' %}
-    {% assign i = 1 %}
-    {% for crumb in crumbs offset: 1 %}
-      {% if forloop.first %}
-        <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
-          <a href="{{ base_path }}/" itemprop="item"><span itemprop="name">{{ site.data.ui-text[site.locale].breadcrumb_home_label | default: "Home" }}</span></a>
-          <meta itemprop="position" content="{{ i }}" />
-        </li>
-        <span class="sep">{{ site.data.ui-text[site.locale].breadcrumb_separator | default: "/" }}</span>
-      {% endif %}
-      {% if forloop.last %}
-        <li class="current">{{ page.title }}</li>
-      {% else %}
-        {% assign i = i | plus: 1 %}
-        <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
-          <a href="{{ base_path }}{{ crumb | downcase | replace: '%20', '-' | prepend: path_type | prepend: crumb_path }}" itemprop="item"><span itemprop="name">{{ crumb | replace: '-', ' ' | replace: '%20', ' ' | capitalize }}</span></a>
-          <meta itemprop="position" content="{{ i }}" />
-        </li>
-        <span class="sep">{{ site.data.ui-text[site.locale].breadcrumb_separator | default: "/" }}</span>
-      {% endif %}
-    {% endfor %}
+<nav class="breadcrumbs" aria-label="{{ site.data.ui-text[site.locale].breadcrumb_label | default: 'Breadcrumb' }}">
+  <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a href="{{ base_path }}/" itemprop="item"><span itemprop="name">{{ site.data.ui-text[site.locale].breadcrumb_home_label | default: "Home" }}</span></a>
+      <meta itemprop="position" content="1" />
+    </li>
+    {% if crumb_title %}
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="{{ base_path }}{{ crumb_url }}" itemprop="item"><span itemprop="name">{{ crumb_title }}</span></a>
+        <meta itemprop="position" content="2" />
+      </li>
+      {% assign current_position = 3 %}
+    {% else %}
+      {% assign current_position = 2 %}
+    {% endif %}
+    {% if page.title %}
+      <li class="current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <span itemprop="name" aria-current="page">{{ page.title | markdownify | strip_html | strip_newlines }}</span>
+        <meta itemprop="item" content="{{ page.url | prepend: base_path }}" />
+        <meta itemprop="position" content="{{ current_position }}" />
+      </li>
+    {% endif %}
   </ol>
 </nav>

@@ -1,16 +1,81 @@
 <!-- start custom footer snippets -->
 
-<a href="/sitemap/">Sitemap</a>
+{% comment %}
+  MathJax and Mermaid used to load unconditionally on every page, from two
+  CDNs, plus a polyfill service. Nothing on the site uses either one today, so
+  every visit paid for ~400 KiB of third-party JavaScript to render no maths
+  and no diagrams — one of the two things holding the Lighthouse performance
+  score at 53 in Phase 6 (the other was Plotly, see package.json).
 
-<!-- Support for MatJax -->
-<script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script"></script>
+  They now load only on pages that need them. Detection is automatic —
+  `$$…$$` or `\(…\)` for maths, a ```mermaid fence for diagrams — with a
+  front-matter override for anything the sniff misses:
 
-<!-- Support for Mermaid -->
-<script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({startOnLoad:true, theme:'default'});
-    await mermaid.run({querySelector:'code.language-mermaid'});
-</script>
+      mathjax: true
+      mermaid: true
+
+  `page.content` here is the already-rendered HTML, so the fenced Mermaid
+  block has become `<code class="language-mermaid">` by this point.
+{% endcomment %}
+
+{% assign needs_mathjax = page.mathjax %}
+{% unless needs_mathjax %}
+  {% if page.content contains '$$' or page.content contains '\(' or page.content contains '\[' %}
+    {% assign needs_mathjax = true %}
+  {% endif %}
+{% endunless %}
+
+{% assign needs_mermaid = page.mermaid %}
+{% unless needs_mermaid %}
+  {% if page.content contains 'language-mermaid' %}
+    {% assign needs_mermaid = true %}
+  {% endif %}
+{% endunless %}
+
+{% comment %}
+  Both CDN URLs are pinned to an exact version rather than a floating major
+  (`mathjax@3`, `mermaid@11`). A floating tag means the CDN can serve new code
+  at any time, which is both unreviewed and incompatible with Subresource
+  Integrity — the hash below only means anything against a fixed artifact.
+
+  To upgrade MathJax: change the version, then recompute the hash with
+    curl -sfL <url> | openssl dgst -sha384 -binary | openssl base64 -A
+  and prefix it with "sha384-". A stale hash blocks the script outright, so a
+  version bump without a hash bump fails loudly rather than silently.
+{% endcomment %}
+
+{% if needs_mathjax %}
+  <!-- MathJax — loaded because this page contains maths -->
+  <script defer
+          src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"
+          integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei"
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer"
+          id="MathJax-script"></script>
+{% endif %}
+
+{% if needs_mermaid %}
+  {% comment %}
+    Mermaid ships as an ES module and is pulled in with a bare `import`, which
+    has no integrity attribute — SRI is an HTML-attribute feature and does not
+    exist for module specifiers. Pinning the version is the mitigation
+    available here. If that becomes insufficient, the fix is to vendor
+    mermaid.esm.min.mjs into assets/js/ and import it from same-origin, which
+    removes the third party entirely.
+  {% endcomment %}
+  <!-- Mermaid — loaded because this page contains a ```mermaid block -->
+  <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: false, theme: 'default' });
+      await mermaid.run({ querySelector: 'code.language-mermaid' });
+  </script>
+{% endif %}
+
+{% comment %}
+  The cdnjs polyfill.io shim that sat here was removed outright rather than
+  made conditional. polyfill.io was sold in 2024 and began serving malware to
+  sites that embedded it; every major CDN now blocks or reroutes it. MathJax 3
+  targets ES6 browsers directly and does not need it.
+{% endcomment %}
 
 <!-- end custom footer snippets -->

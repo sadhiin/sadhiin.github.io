@@ -121,6 +121,9 @@
 
 .author__name {
   margin: 0;
+  /* Was an <h3> until Phase 6 (see _includes/author-profile.html); the bold
+     came from the base heading rule, so it moves here with the demotion. */
+  font-weight: bold;
 
   @include breakpoint($large) {
     margin-top: 10px;

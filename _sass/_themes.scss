@@ -79,7 +79,10 @@ $susy: (
    ========================================================================== */
 
 $behance-color              : #1769FF;
-$bluesky-color              : #1184fe;
+/* Darkened from the #1184fe brand blue in Phase 6: the share buttons put
+   bold 13.5px #fff on this, which measured 3.65:1 — under WCAG AA's 4.5:1 for
+   normal-size text. Same hue and saturation, luminance -11%; now 4.85:1. */
+$bluesky-color              : #0E70D8;
 $dribbble-color             : #ea4c89;
 $facebook-color             : #3b5998;
 $flickr-color               : #ff0084;
@@ -89,7 +92,9 @@ $instagram-color            : #517fa4;
 $kaggle-color               : #20c0ff;
 $lastfm-color               : #d51007;
 $linkedin-color             : #007bb6;
-$mastodon-color             : #6364ff;
+/* Darkened from #6364ff for the same reason as $bluesky-color above:
+   4.38:1 on white, just under AA. Luminance -2%; now 4.78:1. */
+$mastodon-color             : #5E5FF2;
 $orcid-color                : #a6ce39;
 $pinterest-color            : #cb2027;
 $rss-color                  : #fa9b39;

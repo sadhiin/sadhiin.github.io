@@ -39,8 +39,22 @@ header:
   teaser: /images/posts/your-title-slug/cover.png   # optional — omit entirely
                                             # if there's no cover image; cards
                                             # render fine without one
+mathjax: true                               # optional, see "Maths and diagrams"
+mermaid: true                               # optional, see "Maths and diagrams"
 ---
 ```
+
+**Maths and diagrams.** MathJax and Mermaid load only on pages that need them
+(they used to load on every page, for content that used neither). Detection is
+automatic — `$$…$$` or `\(…\)` for maths, a ` ```mermaid ` fence for diagrams —
+so normally you write nothing. Set `mathjax: true` or `mermaid: true` only if
+you're rendering either through some route the sniff misses, e.g. maths built
+by an include rather than typed into the post body. Setting them when the page
+has no maths or diagrams just re-adds the download this removed.
+
+**Social preview image.** Every page without its own `header.teaser` falls back
+to `images/og-default.png`. That's usually what you want; a post only needs its
+own image if the image is genuinely worth showing.
 
 `excerpt` and `category` are **required**, not optional. Omitting `excerpt`
 lets Jekyll auto-truncate the first paragraph into the `<meta description>`,

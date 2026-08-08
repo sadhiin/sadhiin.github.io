@@ -1,8 +1,15 @@
 {% include base_path %}
 
-<section class="page__share">
+{% comment %}
+  "Share on" was an <h4> sitting after the h2/h3s of the article body, which
+  skips a level and fails the heading-order audit. It labels a row of buttons
+  rather than opening a section, so it is a <p> now — styled identically by
+  .page__share-title — and the section carries the accessible name instead.
+{% endcomment %}
+{% assign share_label = site.data.ui-text[site.locale].share_on_label | default: "Share on" %}
+<section class="page__share" aria-label="{{ share_label }}">
   {% if site.data.ui-text[site.locale].share_on_label %}
-    <h4 class="page__share-title">{{ site.data.ui-text[site.locale].share_on_label | default: "Share on" }}</h4>
+    <p class="page__share-title">{{ share_label }}</p>
   {% endif %}
 
   <a href="https://bsky.app/intent/compose?text={{ base_path }}{{ page.url }}" class="btn btn--bluesky" title="{{ site.data.ui-text[site.locale].share_on_label | default: 'Share on' }} Bluesky"><i class="fab fa-bluesky" aria-hidden="true"></i><span> Bluesky</span></a>

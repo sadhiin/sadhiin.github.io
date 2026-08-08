@@ -6,7 +6,37 @@ author_profile: true
 sitemap: false
 ---
 
-<p>This map is generated from a Jupyter Notebook file in <a
-        href="https://github.com/academicpages/academicpages.github.io/blob/master/talkmap.ipynb">talkmap.ipynb</a>,
-    which mines the location fields in the .md files in _talks/.</p>
-<iframe src="/talkmap/map.html" height="700" width="850" style="border:none;"></iframe>
+{% include base_path %}
+
+{% comment %}
+  Phase 6 (docs/09-migration-tracker.md): this page unconditionally iframed
+  /talkmap/map.html, which 404s — the site's last broken internal link. The
+  cause was not a missing file but _config.yml's `exclude:` list, which drops
+  the whole `talkmap` directory from the build, so the generated map is in the
+  repo but never published.
+
+  It is left excluded on purpose. `talkmap/org-locations.js` still holds the
+  Academic Pages sample data ("London School of Testing", "Testing Institute
+  of America"), so publishing the map would put four fabricated talk locations
+  on the site under Sadhin's name — worse than a dead frame.
+
+  So the iframe now renders only when the map is genuinely part of the build,
+  the same `site.static_files` guard Phase 4 used for the CV PDF. To turn the
+  map on for real: run `talkmap.py` to regenerate org-locations.js from
+  _talks/, then drop `talkmap` from `exclude:` in _config.yml. The frame
+  reappears on its own.
+{% endcomment %}
+{% assign talkmap_file = site.static_files | where: "path", "/talkmap/map.html" | first %}
+
+{% if talkmap_file %}
+  <p>This map is generated from the location fields in the <code>.md</code>
+    files in <code>_talks/</code>, via <a
+      href="https://github.com/{{ site.repository }}/blob/main/talkmap.py">talkmap.py</a>.</p>
+  <iframe src="{{ base_path }}/talkmap/map.html" height="700" width="850" style="border:none;" title="Map of talk locations"></iframe>
+{% else %}
+  <p>The talk map isn&rsquo;t published yet. It&rsquo;s generated from the
+    location fields in the <code>.md</code> files in <code>_talks/</code> by <a
+      href="https://github.com/{{ site.repository }}/blob/main/talkmap.py">talkmap.py</a>,
+    and this site doesn&rsquo;t currently ship the generated output.</p>
+  <p>In the meantime, every talk is listed on the <a href="{{ base_path }}/talks/">talks page</a>.</p>
+{% endif %}

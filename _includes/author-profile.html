@@ -15,7 +15,15 @@
   </div>
 
   <div class="author__content">
-    <h3 class="author__name">{{ author.name }}</h3>
+    {% comment %}
+      Not a heading. The sidebar precedes <main> in the DOM, so an <h3> here
+      made every page open h3 → h1 — a skipped level, and the actual cause of
+      the heading-order failure Phase 6's accessibility pass turned up. It
+      names a complementary region, not a section of the document, so it is a
+      <p>; .author__name pins the size and font, and _sidebar.scss now carries
+      the bold the <h3> used to inherit.
+    {% endcomment %}
+    <p class="author__name">{{ author.name }}</p>
     {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
     {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
   </div>

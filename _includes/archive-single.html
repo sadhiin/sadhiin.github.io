@@ -73,7 +73,17 @@
 
     {% if post.excerpt %}
       <p class="archive__item-excerpt" itemprop="description">
-        {{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if site.read_more == 'enabled' %} <a href="{{ base_path }}{{ post.url }}" rel="permalink">Read more</a>{% endif %}
+        {{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% comment %}
+          "Read more" on its own is the same string on every card, so out of
+          context — a screen-reader link list, or Lighthouse's link-text audit
+          — it says nothing about where it goes.
+
+          The title rides along in a .visually-hidden span rather than an
+          aria-label: an aria-label fixes the accessible name but leaves
+          textContent as "Read more", and the link-text audit reads
+          textContent. This satisfies both, and looks identical.
+        {% endcomment %}
+        {% if site.read_more == 'enabled' %} <a href="{{ base_path }}{{ post.url }}" rel="permalink">Read more<span class="visually-hidden">: {{ post.title | markdownify | strip_html | strip_newlines | escape_once }}</span></a>{% endif %}
       </p>
     {% endif %}
 
