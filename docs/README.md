@@ -2,14 +2,19 @@
 
 Planning set for moving `sadhiin.github.io` from its Academic Pages
 look-and-feel to a redesigned, multi-page personal portfolio + blog, while
-keeping the old site safe in an archive branch. Docs 01–08 are the **stable
-plan** (no site code, reference material).
+keeping the old site safe in an archive branch. The set now reads in three
+parts: **01–08 are the stable plan** (no site code, reference material),
+**09 is live status**, and **10 is the manual** for the site as built.
 
 > **The rebuild is finished and live.** All seven build phases (0–6) merged
 > to `main` via PRs #13–#19. What remains is post-launch work — Google/Bing
 > submission, monitoring, housekeeping — plus a handful of decisions that are
 > Sadhin's to make. **[09-migration-tracker.md](09-migration-tracker.md) is
 > the moving part — check it first for current status.**
+>
+> Changing something on the live site? Go straight to
+> **[10-customizing-the-site.md](10-customizing-the-site.md)** — docs 01–08
+> explain *why* the site is shaped this way, not *how* to edit it.
 
 | # | Doc | Covers |
 |---|-----|--------|
@@ -22,6 +27,7 @@ plan** (no site code, reference material).
 | 7 | [07-seo-and-search-console-plan.md](07-seo-and-search-console-plan.md) | On-page SEO, structured data, sitemap/robots, GSC + Bing setup |
 | 8 | [08-implementation-roadmap.md](08-implementation-roadmap.md) | Phased checklist tying all of the above together |
 | 9 | [09-migration-tracker.md](09-migration-tracker.md) | **Live status**: what's decided, done, and left — update as work lands |
+| 10 | [10-customizing-the-site.md](10-customizing-the-site.md) | **How to change a section** of the live site — the scrolling banner, nav, homepage, footer, colors and type |
 
 ## Ground rules used throughout this plan
 

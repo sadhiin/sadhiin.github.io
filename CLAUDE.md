@@ -74,6 +74,10 @@ per-post one:
 
 **Authoring flow:**
 1. Copy `_drafts/new-post-template.md` to `_drafts/your-slug.md` and write.
+   For an assisted draft, use the **`blog-writer`** agent
+   (`.claude/agents/blog-writer.md`) — it researches the topic, drafts or
+   rewrites against the contract above, and writes to `_drafts/` only.
+   Steps 3–5 stay manual either way.
 2. Preview with drafts included: `bundle exec jekyll serve -l -H localhost --drafts`
 3. Move to `_posts/YYYY-MM-DD-your-slug.md` with complete front matter.
 4. Verify with `bundle exec jekyll serve -l -H localhost` — check the post
@@ -123,6 +127,12 @@ location: "City, Country"
 ```
 
 ## Configuration Reference
+
+> **Changing how a *section* of the site looks or reads** — the scrolling
+> "Currently" banner, the nav, a homepage section, the footer, colors or type —
+> is covered section-by-section in **`docs/10-customizing-the-site.md`**. It
+> names the copy, markup and style file for each one. The reference below
+> covers site-wide configuration only.
 
 ### 1. Site Identity & SEO (`_config.yml`)
 - **Title/Name**: `title`, `name`, `description`.
