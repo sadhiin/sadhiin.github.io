@@ -36,7 +36,7 @@ the stable plan; this file is the moving part.
 | 1 | Design-system theme (tokens, palette, fonts) | ✅ Merged to `main` | `redesign/design-system` | [#14](https://github.com/sadhiin/sadhiin.github.io/pull/14) |
 | 2 | Core layouts & includes (home, masthead, footer, archive cards) | ✅ Merged to `main` | `redesign/layouts-and-includes` | [#15](https://github.com/sadhiin/sadhiin.github.io/pull/15) |
 | 3 | Information architecture & homepage (nav, `/`, `/about/`, `/contact/`, `/blog/`) | ✅ Merged to `main` | `redesign/information-architecture` | [#16](https://github.com/sadhiin/sadhiin.github.io/pull/16) |
-| 4 | Content template restyle (portfolio/publications/CV) | ✅ Done, in review | `redesign/content-migration` | (this PR) |
+| 4 | Content template restyle (portfolio/publications/CV) | ✅ Done, in review | `redesign/content-migration` | [#17](https://github.com/sadhiin/sadhiin.github.io/pull/17) (draft) |
 | 5 | Blogging workflow verification (real post through new pipeline) | ⬜ Not started | `redesign/blogging-workflow` | — |
 | 6 | SEO hardening & launch QA | ⬜ Not started | `redesign/seo-and-launch` | — |
 | 7 | Post-launch (GSC/Bing submission, monitoring, branch cleanup) | ⬜ Not started | — (ongoing) | — |
@@ -65,7 +65,7 @@ Full definition of each phase: [08-implementation-roadmap.md](08-implementation-
 - [x] WCAG AA contrast check on the token pairs — **done in Phase 2**, and it found two real failures in light mode (see below)
 - [ ] **Still outstanding**: human visual check of both modes in a real browser. Phase 2 verified the site builds and serves, every route returns 200, and every internal link resolves — but "does it actually look right" still needs your eyes
 
-**Phase 2 — Core layouts & includes (PR #15, open)**
+**Phase 2 — Core layouts & includes (PR #15, merged into `main`)**
 - [x] `_layouts/home.html` — hero / facts / work / writing / about / contact, all driven by front matter, each section skipped when its data is absent
 - [x] `_includes/status-strip.html`, `_includes/facts-table.html`, `_includes/footer/nav.html`
 - [x] Reworked `_includes/masthead.html` (status strip, current-section nav state, `aria-current`) and `_includes/footer.html` (numbered nav, profile links from `_config.yml`, monospace meta)
@@ -306,8 +306,10 @@ bundle exec jekyll serve -l -H localhost --drafts
 
 ## PRs open right now
 
-- **Phase 4 — content template restyle**, branch `redesign/content-migration`
-  (draft). Doc 08's gate for this phase is "every collection page visually
+- [#17 — redesign: content template restyle (Phase 4)](https://github.com/sadhiin/sadhiin.github.io/pull/17)
+  (draft), branch `redesign/content-migration`.
+
+  Doc 08's gate for this phase is "every collection page visually
   matches the new design system", which is a looking-at-it judgement, not an
   automated one. The automated half is done: build clean, 36/36 routes 200,
   1036/1036 internal links resolve, one `<h1>` per page, and the regenerator
