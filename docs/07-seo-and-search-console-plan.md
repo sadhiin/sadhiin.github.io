@@ -17,6 +17,12 @@ gap-filling and reinforcement, not a rebuild.
 > only became visible once the tags they affect were actually being emitted.
 > See "Launch-day SEO checklist" and the Lighthouse section at the foot of
 > this file for what was found and what remains.
+>
+> **PR #19 is merged and live.** All of it is verifiable on the deployed site:
+> `sitemap.xml` serves 26 URLs with the ten `/docs/*` entries gone,
+> `og:image` resolves, and `twitter:creator` is `@sadhiin_` rather than the
+> author's name with spaces in it. What's left here is the Google/Bing
+> submission work in the checklist below, which needs a browser, not a commit.
 
 ## Gaps found in the current setup (fix during phase 6)
 
@@ -137,8 +143,9 @@ unticked items need either a credential or an action in someone's browser.
       `/categories/` un-disallowed, see below
 - [x] Lighthouse thresholds met on desktop — **not on mobile**, see the
       section below for the numbers and the one remaining cause
-- [ ] GSC: sitemap resubmitted, key URLs indexing-requested — Phase 7, after
-      this merges and Pages rebuilds
+- [ ] GSC: sitemap resubmitted, key URLs indexing-requested — **now unblocked**:
+      PR #19 is merged and Pages has built it, so the live sitemap is already
+      the new 26-URL one. This is the next thing to do
 - [ ] Bing Webmaster Tools: site added, sitemap submitted — Phase 7
 - [ ] Analytics decision made explicitly (enable or consciously skip) —
       still open, still Sadhin's call
