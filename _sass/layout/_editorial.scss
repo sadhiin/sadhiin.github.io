@@ -1093,3 +1093,73 @@ html[data-reveal="on"] {
   color: var(--ink-muted);
   margin-top: var(--space-1);
 }
+
+/* ==========================================================================
+   Breadcrumbs
+
+   Enabled in Phase 6 (docs/07-seo-and-search-console-plan.md). The inherited
+   .breadcrumbs partial in _sass/layout/_navigation.scss is Susy-grid based
+   and animates itself in; this overrides it to sit on the same measure as the
+   rest of the page and read as one more monospace metadata line — the same
+   treatment as .e-label, the status strip and the page-header eyebrow.
+
+   Separators are drawn with ::before rather than markup, so the <ol> contains
+   nothing but <li>s and the BreadcrumbList microdata stays valid.
+   ========================================================================== */
+
+.breadcrumbs {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-3) 0;
+  font-family: var(--font-mono);
+  animation: none; /* the inherited partial fades itself in; nothing else here does */
+
+  @include breakpoint($medium) {
+    padding: var(--space-3) var(--space-4) 0;
+  }
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-label);
+    letter-spacing: var(--text-label-tracking);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  li {
+    float: none; /* the inherited rule floats these */
+    margin: 0;
+    font-size: inherit;
+
+    + li::before {
+      content: "/";
+      margin: 0 0.6em;
+      color: var(--ink-muted);
+    }
+  }
+
+  a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    @include e-underline(var(--accent));
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  /* Current page: not a link, and the one item in the trail at full ink. */
+  .current {
+    color: var(--ink);
+
+    span {
+      text-decoration: none;
+    }
+  }
+}

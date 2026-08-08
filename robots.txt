@@ -2,15 +2,28 @@ User-agent: *
 Allow: /
 Sitemap: https://sadhiin.github.io/sitemap.xml
 
+# Utility and duplicate views — real pages, but not ones worth a search result.
+# /cv-json/ duplicates /cv/; /page-archive/ and /collection-archive/ are theme
+# debug listings; /year-archive/ is the secondary date view of /blog/;
+# /talkmap.html has no generated map to show (see _pages/talkmap.html).
 Disallow: /cv-json/
 Disallow: /page-archive/
 Disallow: /collection-archive/
 Disallow: /year-archive/
 Disallow: /talkmap.html
-Disallow: /tags/
-Disallow: /categories/
+
+# /tags/ and /categories/ were Disallowed here until Phase 6. They are now the
+# taxonomy navigation for the writing section — /blog/ carries a chip strip
+# linking into both, and every post header links to its category — so blocking
+# them left the primary writing index pointing at pages crawlers were told to
+# ignore. They are crawlable now. They stay out of sitemap.xml
+# (`sitemap: false` in their front matter): they're navigation to content, not
+# content, so they're discovered by following links rather than announced.
+
+# Repo files, not site content. Also removed from the build via `exclude:` in
+# _config.yml as of Phase 6, so these are belt-and-braces.
 Disallow: /CLAUDE/
 Disallow: /GEMINI/
 Disallow: /markdown_generator/
-
-
+Disallow: /docs/
+Disallow: /scripts/

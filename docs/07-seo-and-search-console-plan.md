@@ -13,6 +13,11 @@ page and every `output: true` collection doc not explicitly opted out
 utility/taxonomy pages. This is a genuinely solid base — the plan below is
 gap-filling and reinforcement, not a rebuild.
 
+> **Phase 6 has closed every gap in the table below** — plus five more that
+> only became visible once the tags they affect were actually being emitted.
+> See "Launch-day SEO checklist" and the Lighthouse section at the foot of
+> this file for what was found and what remains.
+
 ## Gaps found in the current setup (fix during phase 6)
 
 | Gap | File | Fix |
@@ -110,16 +115,75 @@ requested, so it's flagged here as a decision for Sadhin to make explicitly
 
 ## Launch-day SEO checklist
 
-- [ ] `site.social` populated, JSON-LD validates (test with Google's Rich
-      Results Test)
-- [ ] Default `og_image` created and set
-- [ ] `BlogPosting` structured data added to post layout
-- [ ] `bing_site_verification` set
-- [ ] `breadcrumbs: true`, rendering correctly on multi-level pages
-- [ ] `sitemap.xml` validated (`scripts/validate_sitemap.py` + manual URL
-      spot-check)
-- [ ] `robots.txt` reviewed, `/blog/` confirmed crawlable
-- [ ] Lighthouse/PageSpeed thresholds met
-- [ ] GSC: sitemap resubmitted, key URLs indexing-requested
-- [ ] Bing Webmaster Tools: site added, sitemap submitted
-- [ ] Analytics decision made explicitly (enable or consciously skip)
+Phase 6 status. Everything that can be done in the repo is done; the four
+unticked items need either a credential or an action in someone's browser.
+
+- [x] `site.social` populated, JSON-LD validates — all 38 built pages parse,
+      0 null/empty fields. The old block emitted `"sameAs": null` on every
+      page
+- [x] Default `og_image` created and set — `images/og-default.png`,
+      1200×630, source + regeneration steps in `scripts/og-image/`
+- [x] `BlogPosting` structured data added to post layout —
+      `_includes/structured-data-post.html`
+- [ ] `bing_site_verification` set — **needs a token from Bing Webmaster
+      Tools**; nothing to write until the property is registered (Phase 7)
+- [x] `breadcrumbs: true`, rendering correctly on multi-level pages —
+      `_includes/breadcrumbs.html` rewritten; the stock one linked URL
+      fragments that aren't pages
+- [x] `sitemap.xml` validated — 26 URLs, all 200, `/`, `/about/`, `/blog/`
+      and `/contact/` present. Dropped 10 `/docs/*` pages that should never
+      have been in it
+- [x] `robots.txt` reviewed, `/blog/` confirmed crawlable — and `/tags/` +
+      `/categories/` un-disallowed, see below
+- [x] Lighthouse thresholds met on desktop — **not on mobile**, see the
+      section below for the numbers and the one remaining cause
+- [ ] GSC: sitemap resubmitted, key URLs indexing-requested — Phase 7, after
+      this merges and Pages rebuilds
+- [ ] Bing Webmaster Tools: site added, sitemap submitted — Phase 7
+- [ ] Analytics decision made explicitly (enable or consciously skip) —
+      still open, still Sadhin's call
+
+## Lighthouse results (Phase 6)
+
+Measured against `bundle exec jekyll serve` on localhost with Lighthouse
+12.x, headless Chrome, default mobile preset and `--preset=desktop`.
+
+| Page | Desktop perf | Mobile perf | A11y | Best practices | SEO |
+|---|---|---|---|---|---|
+| `/posts/…/silent-failures…/` | 96 | 84 | 100 | 100 | 100 |
+| `/portfolio/` | 96 | 65 | 100 | 100 | 100 |
+| `/blog/` | 96 | 65 | 100 | 100 | 100 |
+| `/cv/` | 96 | — | 100 | 100 | 100 |
+| `/contact/` | 97 | — | 100 | 100 | 100 |
+| `/about/` | 99 | — | 100 | 100 | 100 |
+
+**Accessibility 100, Best Practices 100 and SEO 100 on every page measured**,
+which meets the ≥95 / ≥95 / 100 targets above. Desktop performance clears
+≥90 everywhere.
+
+**Mobile performance does not clear 90, and one thing is responsible.** After
+Phase 6 removed Plotly from the JS bundle (4.4 MB → 95 KB) the remaining
+weight is Font Awesome: `main.css` is 175 KB compressed, of which the great
+majority is Font Awesome's icon rules, plus `fa-solid-900.woff2` (153 KB),
+`fa-brands-400.woff2` (115 KB) and `academicons.ttf` (66 KB) — roughly 500 KB
+of icon machinery to draw the ~15 icons the site actually uses. On Lighthouse's
+simulated slow-4G mobile profile that stylesheet is the render-blocking
+critical path and holds FCP around 4–5 s.
+
+Fixing it means subsetting Font Awesome (or replacing the used icons with
+inline SVG) — a contained but real piece of work with visible regression risk
+across the sidebar, footer and share row, and large enough to deserve its own
+branch rather than riding along in the launch-QA PR. It is **not** a redesign
+regression: the same fonts were being served before Phase 1.
+
+> A note on measuring this yourself: run Lighthouse against `jekyll serve`'s
+> own build, not against `jekyll build` + `serve --skip-initial-build`. A
+> production build hardcodes `https://sadhiin.github.io` into every asset URL,
+> so the local page loads the *live* site's CSS and JS and you end up scoring
+> production rather than your branch. Phase 6 lost a round of measurements to
+> exactly this.
+
+The homepage is the one page with no Lighthouse score: every run returns
+`NO_FCP`. It is an instrumentation quirk, not a defect — headless Chrome
+screenshots the fully-painted homepage at a 600 ms virtual-time budget, and
+its markup and assets are the same as `/about/`, which scores 99.

@@ -1,0 +1,56 @@
+{% comment %}
+  BlogPosting JSON-LD for `_posts` entries (Phase 6,
+  docs/07-seo-and-search-console-plan.md). This is what makes a post eligible
+  for rich blog-post results; the site previously emitted only the generic
+  Person block from _includes/seo.html.
+
+  Every value is recomputed here rather than reused from seo.html: that
+  include runs in <head> and its `assign`s happen to still be in scope by the
+  time the body renders, but relying on that would make this block break
+  silently if the head were ever reordered.
+{% endcomment %}
+{% include base_path %}
+
+{% assign sd_description = page.description | default: page.excerpt | default: site.description | markdownify | strip_html | strip_newlines | escape_once %}
+{% assign sd_image = page.header.image | default: page.header.teaser | default: site.og_image %}
+{% if sd_image %}
+  {% unless sd_image contains "://" %}
+    {% assign sd_image = sd_image | prepend: "/images/" | prepend: base_path %}
+  {% endunless %}
+{% endif %}
+{% comment %} This repo stamps `last_modified_at`; the single layout also reads `modified`. {% endcomment %}
+{% assign sd_modified = page.last_modified_at | default: page.modified | default: page.date %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ page.url | prepend: base_path | jsonify }}
+  },
+  "url": {{ page.url | prepend: base_path | jsonify }},
+  "headline": {{ page.title | markdownify | strip_html | strip_newlines | escape_once | jsonify }},
+  "description": {{ sd_description | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ sd_modified | date_to_xmlschema | jsonify }},
+  {% if sd_image %}"image": {{ sd_image | jsonify }},
+  {% endif %}
+  {% assign sd_category = page.categories | first %}
+  {% if sd_category %}"articleSection": {{ sd_category | jsonify }},
+  {% endif %}
+  {% if page.tags and page.tags.size > 0 %}"keywords": {{ page.tags | join: ", " | jsonify }},
+  {% endif %}
+  "inLanguage": {{ site.locale | default: "en-US" | jsonify }},
+  "author": {
+    "@type": "Person",
+    "name": {{ site.social.name | default: site.author.name | default: site.name | jsonify }},
+    "url": {{ base_path | jsonify }}
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": {{ site.social.name | default: site.author.name | default: site.name | jsonify }},
+    "url": {{ base_path | jsonify }}
+  }
+}
+</script>
