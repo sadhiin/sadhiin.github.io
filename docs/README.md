@@ -1,12 +1,15 @@
 # Portfolio Redesign — Planning Docs
 
-Planning set for moving `sadhiin.github.io` from its current Academic Pages
+Planning set for moving `sadhiin.github.io` from its Academic Pages
 look-and-feel to a redesigned, multi-page personal portfolio + blog, while
-keeping the current site safe in an archive branch. Docs 01–08 are the
-**stable plan** (no site code, reference material); implementation has since
-started on the branches/PRs tracked live in
-**[09-migration-tracker.md](09-migration-tracker.md) — check that file
-first for current status.**
+keeping the old site safe in an archive branch. Docs 01–08 are the **stable
+plan** (no site code, reference material).
+
+> **The rebuild is finished and live.** All seven build phases (0–6) merged
+> to `main` via PRs #13–#19. What remains is post-launch work — Google/Bing
+> submission, monitoring, housekeeping — plus a handful of decisions that are
+> Sadhin's to make. **[09-migration-tracker.md](09-migration-tracker.md) is
+> the moving part — check it first for current status.**
 
 | # | Doc | Covers |
 |---|-----|--------|

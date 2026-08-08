@@ -139,7 +139,9 @@ and double check during phase 6 — see
       candidates named above; still a one-line change if the picks change)
 - [x] `scripts/update_site_from_resume.py` CV template block updated to
       match new front matter/layout (Phase 4)
-- [ ] `robots.txt` reviewed against final URL set (Phase 6)
+- [x] `robots.txt` reviewed against final URL set (Phase 6) — `/blog/` confirmed
+      crawlable; `/tags/` and `/categories/` un-disallowed now that `/blog/`
+      links into both; `/docs/` and `/scripts/` added
 
 The optional `tech_stack:` enhancement flagged above **was** taken in Phase 4:
 the `**Tech Stack:** …` sentence at the foot of each project body is now a

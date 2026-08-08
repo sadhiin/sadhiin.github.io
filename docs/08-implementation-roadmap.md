@@ -5,8 +5,10 @@ branch from [02-branch-and-workflow-strategy.md](02-branch-and-workflow-strategy
 and is small enough to be its own reviewable PR into `main`. Nothing here
 is committed-to-date scheduling — it's dependency order.
 
-> **Status**: Phases 0–5 are complete. Phase 6 (SEO hardening & launch QA) is
-> the next one to start. Live per-phase status, branches and PR links live in
+> **Status**: Phases 0–6 are complete and merged. **The rebuild is done and
+> live** — PR #19 landed on `main` and GitHub Pages has built it. Only Phase 7
+> (post-launch actions in GSC and Bing, plus housekeeping) remains, and none of
+> it is a code change. Live per-phase status, branches and PR links live in
 > [09-migration-tracker.md](09-migration-tracker.md) — this file is the
 > definition of each phase, that one is the moving part.
 
@@ -136,7 +138,10 @@ Branch: `redesign/seo-and-launch`
       Firefox need a human at a browser
 
 **Gate to merge**: this PR completes the transition — once merged, `main`
-is the new live design with nothing left half-migrated.
+is the new live design with nothing left half-migrated. **Met and merged**
+(PR #19), with one gate consciously waived: mobile Lighthouse performance,
+below. Nothing is half-migrated — every route a visitor can reach is on the
+new design.
 
 **Added during the phase** (none of it optional once found):
 
@@ -157,13 +162,25 @@ is the new live design with nothing left half-migrated.
 
 ## Phase 7 — Post-launch (ongoing, not a PR)
 
+**Unblocked as of PR #19's merge** — every item below waited on the redesign
+being live, and it is. Verified against the deployed site: `sitemap.xml` serves
+26 URLs with the ten `/docs/*` entries gone, `og:image` resolves,
+`twitter:creator` is `@sadhiin_`, and `main.min.js` is 96 KB.
+
 - [ ] GSC sitemap resubmission + indexing requests for changed URLs
 - [ ] Bing Webmaster Tools setup
-- [ ] Monitor GSC Coverage report for 2–4 weeks
+- [ ] Monitor GSC Coverage report for 2–4 weeks — watch specifically for the
+      ten `/docs/*` URLs dropping out of the index now that they 404 and have
+      left the sitemap
+- [x] Housekeeping: `README.md` replaced — it was still the upstream Academic
+      Pages template README ("click *Use this template*", old-theme screenshot,
+      upstream CI badges), which [02](02-branch-and-workflow-strategy.md)'s
+      cutover checklist called out and no phase had picked up
 - [ ] Housekeeping: resolve or delete stale branches
       (`c-rag-blog-update`, `dev`, `docs/migration-idea`, `fixing-seo-issue`,
       `index-issue`, `new-about`, `rewrite-projects`) per
-      [02](02-branch-and-workflow-strategy.md)
+      [02](02-branch-and-workflow-strategy.md). The six merged `redesign/*`
+      branches are now deletable too
 - [ ] Establish a posting cadence (even "one Learning Log post every 2
       weeks" is enough to keep `/blog/` and the GSC index meaningfully
       fresh) — a process note, not a code task
