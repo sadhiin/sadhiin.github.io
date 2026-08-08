@@ -1,0 +1,756 @@
+/* ==========================================================================
+   EDITORIAL LAYER — Phase 2 components
+
+   Component styles for the layouts/includes introduced in Phase 2 of the
+   portfolio redesign (see docs/03-design-system.md, docs/04-information-
+   architecture.md). Imported last in assets/css/main.scss so it can restyle
+   the inherited Academic Pages chrome (masthead, footer, archive cards)
+   without editing those vendor partials.
+
+   Everything here reads the --bg/--ink/--accent/--space-* custom properties
+   from _sass/theme/_editorial_*.scss and _sass/include/_tokens.scss, so both
+   color modes are handled by the token layer rather than duplicated here.
+   ========================================================================== */
+
+/* ==========================================================================
+   Shared primitives
+   ========================================================================== */
+
+.e-container {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+
+  @include breakpoint($medium) {
+    padding: 0 var(--space-4);
+  }
+}
+
+/* Uppercase monospace eyebrow label — the one recurring "chrome" typeface
+   treatment (facts-table keys, section numbers, dates, tags). */
+.e-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label-tracking);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.e-rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: var(--space-6) 0;
+}
+
+/* Underline that draws in from the left on hover — the single link motion
+   used site-wide (docs/03-design-system.md, "Motion"). */
+@mixin e-underline($color: currentColor) {
+  background-image: linear-gradient($color, $color);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size var(--motion-fast);
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+.e-link {
+  color: var(--accent);
+  text-decoration: none;
+  @include e-underline;
+}
+
+/* Square, hairline-bordered CTA. 2px radius is the only rounding allowed
+   anywhere in the system. */
+.e-btn {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  padding: 0.75em 1.25em;
+  border: 1px solid var(--ink);
+  border-radius: var(--hairline-radius);
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--motion-fast), color var(--motion-fast);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  &--accent {
+    border-color: var(--accent);
+    color: var(--accent);
+
+    &:hover,
+    &:focus-visible {
+      background: var(--accent);
+      color: var(--bg);
+    }
+  }
+}
+
+/* Consistent keyboard focus treatment across every new component. */
+.e-container,
+.masthead,
+.page__footer,
+.home {
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Scroll reveal
+
+   Only active once assets/js/scroll-reveal.js sets data-reveal="on" on
+   <html>, which it refuses to do when prefers-reduced-motion is set or
+   IntersectionObserver is missing. With no JS the content is simply visible —
+   the hidden state never gets applied.
+   ========================================================================== */
+
+html[data-reveal="on"] {
+  .e-reveal {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .e-reveal--in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 150ms ease-out, transform 150ms ease-out;
+  }
+}
+
+/* ==========================================================================
+   Masthead + status strip
+   ========================================================================== */
+
+.masthead {
+  border-bottom: 1px solid var(--line);
+
+  /* The inherited partial paints its own 1px ::after divider; one hairline
+     is enough. */
+  &::after {
+    display: none;
+  }
+
+  &__inner-wrap {
+    max-width: var(--page-max-width);
+    padding: var(--space-1) var(--space-3);
+    font-family: var(--font-body);
+
+    @include breakpoint($medium) {
+      padding: var(--space-1) var(--space-4);
+    }
+  }
+}
+
+.masthead__menu-item {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label-tracking);
+  text-transform: uppercase;
+
+  a {
+    color: var(--ink);
+    @include e-underline(var(--accent));
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  /* Wordmark: the one place the display serif appears outside a page title. */
+  &--lg {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 600;
+  }
+
+  &.masthead__menu-item--current a {
+    color: var(--accent);
+    background-size: 100% 1px;
+  }
+}
+
+/* Sits inside the fixed .masthead, so it carries the divider between itself
+   and the nav row; .masthead supplies the hairline below the whole header. */
+.e-status-strip {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+
+  &__inner {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: var(--space-1) var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    align-items: baseline;
+
+    @include breakpoint($medium) {
+      padding: var(--space-1) var(--space-4);
+    }
+  }
+
+  &__key {
+    color: var(--accent-2);
+  }
+
+  &__value {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: var(--text-label-tracking);
+    color: var(--ink-muted);
+    margin: 0;
+  }
+}
+
+/* ==========================================================================
+   Homepage
+   ========================================================================== */
+
+.home {
+  padding-bottom: var(--space-8);
+}
+
+.home__section {
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--line);
+
+  &:first-child {
+    border-top: 0;
+  }
+}
+
+/* "01 —  Work" style section heading. */
+.home__section-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.home__section-number {
+  color: var(--accent);
+}
+
+.home__section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.home__section-more {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label-tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  @include e-underline(var(--accent));
+}
+
+/* Hero
+   ========================================================================== */
+
+.home__hero {
+  padding: var(--space-8) 0 var(--space-7);
+}
+
+.home__hero-eyebrow {
+  margin-bottom: var(--space-3);
+}
+
+.home__hero-name {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-4);
+  color: var(--ink);
+}
+
+.home__hero-tagline {
+  font-family: var(--font-body);
+  font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+  line-height: 1.45;
+  max-width: 34ch;
+  color: var(--ink-muted);
+  margin: 0 0 var(--space-5);
+}
+
+.home__hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Facts table
+   ========================================================================== */
+
+.e-facts {
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+.e-facts__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-1);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+
+  @include breakpoint($medium) {
+    grid-template-columns: minmax(8rem, 14%) 1fr;
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+}
+
+.e-facts__key {
+  color: var(--accent-2);
+}
+
+.e-facts__value {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Card grid (featured work)
+   ========================================================================== */
+
+.e-card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+
+  @include breakpoint($medium) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.e-card {
+  background: var(--bg);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  transition: background-color var(--motion-fast);
+
+  &:hover {
+    background: var(--bg-raised);
+  }
+
+  &__title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 0;
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      @include e-underline(var(--accent));
+
+      &:hover {
+        color: var(--accent);
+      }
+    }
+  }
+
+  &__excerpt {
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    line-height: 1.55;
+    color: var(--ink-muted);
+    margin: 0;
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+/* Post list (latest writing)
+   ========================================================================== */
+
+.e-post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.e-post-list__item {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-1);
+
+  @include breakpoint($medium) {
+    grid-template-columns: minmax(8rem, 14%) 1fr;
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+}
+
+.e-post-list__date {
+  color: var(--ink-muted);
+}
+
+.e-post-list__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 var(--space-1);
+
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    @include e-underline(var(--accent));
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.e-post-list__excerpt {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  line-height: 1.55;
+  color: var(--ink-muted);
+  margin: 0;
+  max-width: var(--content-measure);
+
+  p {
+    margin: 0;
+  }
+}
+
+/* About preview + contact
+   ========================================================================== */
+
+.home__about-text {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1.6;
+  max-width: var(--content-measure);
+  color: var(--ink);
+  margin: 0 0 var(--space-3);
+}
+
+.home__contact-list {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+
+  a {
+    font-family: var(--font-mono);
+    font-size: var(--text-body);
+    color: var(--accent);
+    text-decoration: none;
+    @include e-underline(var(--accent));
+  }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.page__footer {
+  background: var(--bg-raised);
+  border-top: 1px solid var(--line);
+  color: var(--ink-muted);
+
+  footer {
+    max-width: var(--page-max-width);
+    padding: var(--space-5) var(--space-3);
+
+    @include breakpoint($medium) {
+      padding: var(--space-5) var(--space-4);
+    }
+  }
+}
+
+.e-footer__nav {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.e-footer__nav-number {
+  color: var(--accent);
+  margin-right: 0.5em;
+}
+
+.e-footer__nav-link {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label-tracking);
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  @include e-underline(var(--accent));
+
+  &:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+}
+
+.e-footer__social {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-3);
+
+  a {
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    color: var(--ink-muted);
+    text-decoration: none;
+    @include e-underline(var(--accent));
+
+    &:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  }
+}
+
+.e-footer__meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label-tracking);
+  color: var(--ink-muted);
+  line-height: 1.6;
+  margin: 0;
+
+  a {
+    color: inherit;
+  }
+}
+
+/* ==========================================================================
+   Single (page/post/publication) template
+   ========================================================================== */
+
+.page__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.e-page-header {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--space-5);
+}
+
+.e-page-header__eyebrow {
+  margin-bottom: var(--space-2);
+}
+
+.e-page-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-2);
+
+  > * {
+    margin: 0;
+  }
+}
+
+.page__content {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.65;
+
+  /* Long-form prose is capped at the reading measure; full-bleed elements
+     (media, tables, code) opt back out below. */
+  > p,
+  > ul,
+  > ol,
+  > blockquote,
+  > h2,
+  > h3,
+  > h4 {
+    max-width: var(--content-measure);
+  }
+
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+    margin-top: var(--space-5);
+    margin-bottom: var(--space-2);
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    @include e-underline(var(--accent));
+  }
+
+  blockquote {
+    border-left: 1px solid var(--accent);
+    padding-left: var(--space-3);
+    margin-left: 0;
+    font-style: normal;
+    color: var(--ink-muted);
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.e-citation {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+/* ==========================================================================
+   Archive / index pages
+   ========================================================================== */
+
+.archive {
+  font-family: var(--font-body);
+}
+
+.archive__subtitle {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label-tracking);
+  text-transform: uppercase;
+  color: var(--accent-2);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: var(--space-1);
+  margin: var(--space-6) 0 var(--space-2);
+}
+
+.archive__item {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.archive__item-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 var(--space-1);
+
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    @include e-underline(var(--accent));
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.archive__item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-1);
+}
+
+.archive__item-excerpt {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  line-height: 1.55;
+  color: var(--ink-muted);
+  max-width: var(--content-measure);
+  margin: 0;
+
+  p {
+    margin: 0;
+  }
+}
+
+.archive__item-teaser {
+  border: 1px solid var(--line);
+  margin-bottom: var(--space-2);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Grid variant, used by "related posts" and any grid-type archive include. */
+.grid__wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+
+  @include breakpoint($medium) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

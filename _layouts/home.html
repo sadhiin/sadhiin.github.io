@@ -1,0 +1,155 @@
+---
+layout: default
+---
+
+{% comment %}
+  Homepage layout (docs/04-information-architecture.md, "Homepage section-by-
+  section spec").
+
+  The section content is driven entirely by front matter so the copy lives in
+  _pages/home.md rather than being hardcoded here:
+
+    hero_eyebrow, hero_tagline, about_preview   — strings
+    facts                                       — [{label, value}]
+    featured_portfolio, featured_posts          — counts
+
+  Every section is individually optional: a section is skipped when the data
+  it needs is missing, so the layout renders sensibly at any stage of content
+  being filled in. Section anchors (#now, #work, …) are what the homepage
+  variant of the footer nav jumps to.
+{% endcomment %}
+
+{% include base_path %}
+
+<div id="main" role="main" class="home">
+  <div class="e-container">
+
+    <header class="home__hero" id="hero">
+      {% if page.hero_eyebrow %}
+        <p class="e-label home__hero-eyebrow">{{ page.hero_eyebrow }}</p>
+      {% endif %}
+
+      <h1 class="home__hero-name">{{ page.hero_name | default: site.name | default: site.title }}</h1>
+
+      {% assign hero_tagline = page.hero_tagline | default: site.author.bio %}
+      {% if hero_tagline %}
+        <p class="home__hero-tagline">{{ hero_tagline }}</p>
+      {% endif %}
+
+      {% if page.hero_actions %}
+        <div class="home__hero-actions">
+          {% for action in page.hero_actions %}
+            {% if action.url contains '://' or action.url contains '#' %}
+              {% assign action_href = action.url %}
+            {% else %}
+              {% assign action_href = action.url | prepend: base_path %}
+            {% endif %}
+            <a class="e-btn{% if forloop.first %} e-btn--accent{% endif %}" href="{{ action_href }}">{{ action.title }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </header>
+
+    {% if page.facts and page.facts.size > 0 %}
+      <section class="home__section e-reveal" id="now" aria-labelledby="home-now-title">
+        <div class="home__section-head">
+          <span class="e-label home__section-number" aria-hidden="true">01</span>
+          <h2 class="home__section-title" id="home-now-title">Now</h2>
+        </div>
+        {% include facts-table.html facts=page.facts %}
+      </section>
+    {% endif %}
+
+    {% comment %}Featured work — `featured: true` in a _portfolio entry opts it in (docs/05-content-migration-plan.md).{% endcomment %}
+    {% assign featured_limit = page.featured_portfolio | default: 4 %}
+    {% assign featured_projects = site.portfolio | where: "featured", true | sort: "date" | reverse %}
+    {% if featured_projects.size > 0 %}
+      <section class="home__section e-reveal" id="work" aria-labelledby="home-work-title">
+        <div class="home__section-head">
+          <span class="e-label home__section-number" aria-hidden="true">02</span>
+          <h2 class="home__section-title" id="home-work-title">Selected work</h2>
+          <a class="home__section-more" href="{{ base_path }}/portfolio/">View all work &rarr;</a>
+        </div>
+        <div class="e-card-grid">
+          {% for project in featured_projects limit: featured_limit %}
+            <article class="e-card">
+              <h3 class="e-card__title"><a href="{{ base_path }}{{ project.url }}">{{ project.title }}</a></h3>
+              {% if project.excerpt %}
+                <div class="e-card__excerpt">{{ project.excerpt | markdownify | strip_html | strip | truncate: 180 }}</div>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% assign posts_limit = page.featured_posts | default: 3 %}
+    {% if site.posts.size > 0 %}
+      <section class="home__section e-reveal" id="writing" aria-labelledby="home-writing-title">
+        <div class="home__section-head">
+          <span class="e-label home__section-number" aria-hidden="true">03</span>
+          <h2 class="home__section-title" id="home-writing-title">Latest writing</h2>
+          <a class="home__section-more" href="{{ base_path }}{{ page.writing_url | default: '/year-archive/' }}">Read more &rarr;</a>
+        </div>
+        <ul class="e-post-list">
+          {% for post in site.posts limit: posts_limit %}
+            <li class="e-post-list__item">
+              <time class="e-label e-post-list__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+              <div>
+                <h3 class="e-post-list__title"><a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a></h3>
+                {% if post.excerpt %}
+                  <div class="e-post-list__excerpt">{{ post.excerpt | markdownify | strip_html | strip | truncate: 200 }}</div>
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% assign about_preview = page.about_preview | default: site.author.bio %}
+    {% if about_preview %}
+      <section class="home__section e-reveal" id="about" aria-labelledby="home-about-title">
+        <div class="home__section-head">
+          <span class="e-label home__section-number" aria-hidden="true">04</span>
+          <h2 class="home__section-title" id="home-about-title">About</h2>
+          <a class="home__section-more" href="{{ base_path }}{{ page.about_url | default: '/about/' }}">Full story &rarr;</a>
+        </div>
+        <p class="home__about-text">{{ about_preview }}</p>
+      </section>
+    {% endif %}
+
+    <section class="home__section e-reveal" id="contact" aria-labelledby="home-contact-title">
+      <div class="home__section-head">
+        <span class="e-label home__section-number" aria-hidden="true">05</span>
+        <h2 class="home__section-title" id="home-contact-title">Contact</h2>
+      </div>
+
+      {% if page.open_to %}
+        <p class="home__about-text">{{ page.open_to }}</p>
+      {% endif %}
+
+      <ul class="home__contact-list">
+        {% if site.author.email %}
+          <li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
+        {% endif %}
+        {% if site.author.github %}
+          <li><a href="https://github.com/{{ site.author.github }}" rel="me">github.com/{{ site.author.github }}</a></li>
+        {% endif %}
+        {% if site.author.googlescholar %}
+          <li><a href="{{ site.author.googlescholar }}" rel="me">Google Scholar</a></li>
+        {% endif %}
+      </ul>
+
+      <div class="home__hero-actions">
+        <a class="e-btn e-btn--accent" href="{{ base_path }}/cv/">Read the CV</a>
+        {% if site.author.email %}
+          <a class="e-btn" href="mailto:{{ site.author.email }}">Get in touch</a>
+        {% endif %}
+      </div>
+    </section>
+
+    {{ content }}
+
+  </div>
+</div>

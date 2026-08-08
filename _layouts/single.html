@@ -25,55 +25,65 @@ layout: default
 
     <div class="page__inner-wrap">
       {% unless page.header.overlay_color or page.header.overlay_image %}
-        <header>
-          {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
-          {% if page.read_time %}
-            <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
+        {% comment %}
+          Header block restyled for the editorial type system: a monospace
+          eyebrow (collection name), the serif H1, then all meta on one
+          hairline-separated row instead of the stacked icon+label lines the
+          Academic Pages default used.
+        {% endcomment %}
+        <header class="e-page-header">
+          {% if page.collection and page.collection != 'posts' %}
+            <p class="e-label e-page-header__eyebrow">{{ page.collection | replace: '_', ' ' }}</p>
+          {% elsif page.collection == 'posts' %}
+            <p class="e-label e-page-header__eyebrow">Writing</p>
           {% endif %}
-        {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
-        {% endif %}
-        
-        {% if page.collection == 'teaching' %}
-          <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.venue and page.date %}
-          <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
-        {% endif %}    
+
+          {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
+
+          <div class="e-page-header__meta">
+            {% if page.collection == 'teaching' %}
+              <p class="e-label">{{ page.type }} &middot; {{ page.venue }} &middot; {{ page.date | default: "1900-01-01" | date: "%Y" }}</p>
+            {% elsif page.venue and page.date %}
+              <p class="e-label">{{ page.venue }} &middot; {{ page.date | default: "1900-01-01" | date: "%Y" }}</p>
+            {% elsif page.date %}
+              <p class="e-label"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %-d, %Y" }}</time></p>
+            {% endif %}
+
+            {% if page.modified %}
+              <p class="e-label">Updated <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %-d, %Y" }}</time></p>
+            {% endif %}
+
+            {% if page.read_time %}
+              <p class="e-label">{% include read-time.html %}</p>
+            {% endif %}
+          </div>
         </header>
       {% endunless %}
 
       <section class="page__content" itemprop="text">
         {{ content }}
 
-        {% if page.citation and page.paperurl and page.slidesurl and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.paperurl and page.slidesurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.slidesurl }}">Download Slides</a></p>
-        {% elsif page.citation and page.paperurl and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.paperurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a></p>
-        {% elsif page.citation and page.slidesurl and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.slidesurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.slidesurl }}">Download Slides</a></p>
-        {% elsif page.slidesurl and page.bibtexurl %}
-          <p style="font-size: smaller"><a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.paperurl and page.bibtexurl %}
-          <p style="font-size: smaller"><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}</p>
-        {% elsif page.slidesurl %}
-          <p style="font-size: smaller"><a href="{{ page.slidesurl }}">Download Slides</a></p>
-        {% elsif page.bibtexurl %}
-          <p style="font-size: smaller"><a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
+        {% comment %}
+          Citation / download links. The Academic Pages original spelled out
+          every combination of citation/paper/slides/bibtex as a 13-branch
+          if/elsif chain; this builds the same output by testing each field
+          once, so adding a field later is one more `if` rather than doubling
+          the branches.
+        {% endcomment %}
+        {% if page.citation or page.paperurl or page.slidesurl or page.bibtexurl %}
+          <p class="e-citation">
+            {% if page.citation %}
+              Recommended citation: {{ page.citation }}
+              {% if page.paperurl or page.slidesurl or page.bibtexurl %}<br />{% endif %}
+            {% endif %}
+            {% assign download_sep = '' %}
+            {% if page.paperurl %}<a href="{{ page.paperurl }}">Download Paper</a>{% assign download_sep = ' | ' %}{% endif %}
+            {% if page.slidesurl %}{{ download_sep }}<a href="{{ page.slidesurl }}">Download Slides</a>{% assign download_sep = ' | ' %}{% endif %}
+            {% if page.bibtexurl %}{{ download_sep }}<a href="{{ page.bibtexurl }}">Download Bibtex</a>{% endif %}
+          </p>
         {% endif %}
 
-        {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
+        {% if page.link %}<div><a href="{{ page.link }}" class="e-btn e-btn--accent">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
 
       <footer class="page__meta">

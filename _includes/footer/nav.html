@@ -1,0 +1,32 @@
+{% comment %}
+  Numbered footer nav (docs/04-information-architecture.md).
+
+  Two variants, same markup:
+    - homepage (layout: home) → in-page anchor jumps, matching the one-pager
+      rhythm the design borrows from the reference site
+    - every other page      → real page links, so the footer is a genuine
+      secondary nav rather than dead anchors pointing at nothing
+{% endcomment %}
+
+{% include base_path %}
+
+<ul class="e-footer__nav">
+  {% if page.layout == 'home' %}
+    {% assign footer_links = site.data.navigation.footer_home %}
+  {% else %}
+    {% assign footer_links = site.data.navigation.footer_pages %}
+  {% endif %}
+
+  {% for link in footer_links %}
+    {% if link.url contains '://' or link.url contains '#' %}
+      {% assign link_href = link.url %}
+    {% else %}
+      {% assign link_href = link.url | prepend: base_path %}
+    {% endif %}
+    <li>
+      <a class="e-footer__nav-link" href="{{ link_href }}">
+        <span class="e-footer__nav-number" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ link.title }}
+      </a>
+    </li>
+  {% endfor %}
+</ul>

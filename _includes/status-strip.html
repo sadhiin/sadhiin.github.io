@@ -1,0 +1,31 @@
+{% comment %}
+  Status strip — the single-line "currently" band under the masthead
+  (docs/04-information-architecture.md).
+
+  Static by design, not a marquee/ticker: the reference site rotates this
+  line, which costs accessibility and adds layout shift for no real
+  information gain.
+
+  Copy resolution order:
+    1. page.status_line   — per-page override
+    2. site.status_line   — site-wide copy (set in _config.yml by Phase 3)
+    3. author employer/location already in _config.yml — factual fallback so
+       the strip renders real data before Phase 3 writes explicit copy.
+{% endcomment %}
+
+{%- capture status_fallback -%}
+  {%- if site.author.employer -%}{{ site.author.employer }}{%- endif -%}
+  {%- if site.author.employer and site.author.location %} · {% endif -%}
+  {%- if site.author.location -%}{{ site.author.location }}{%- endif -%}
+{%- endcapture -%}
+
+{%- assign status_line = page.status_line | default: site.status_line | default: status_fallback | strip -%}
+
+{% if status_line != '' %}
+<div class="e-status-strip">
+  <div class="e-status-strip__inner">
+    <span class="e-label e-status-strip__key">Currently</span>
+    <p class="e-status-strip__value">{{ status_line }}</p>
+  </div>
+</div>
+{% endif %}
