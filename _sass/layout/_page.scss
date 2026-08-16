@@ -17,10 +17,14 @@
 }
 
 .page {
+  /* Full width of #main. This used to be `span(10 of 12 last)` with a 0.5
+     prefix and a 2-column suffix, reserving the left gutter for the author
+     sidebar; the sidebar is gone, so the content starts at the container
+     edge. Prose still self-caps at `--content-measure` (see
+     _sass/layout/_editorial.scss), so widening the column widens the card
+     grids without lengthening a line of body text. */
   @include breakpoint($large) {
-    @include span(10 of 12 last);
-    @include prefix(0.5 of 12);
-    @include suffix(2 of 12);
+    @include full();
   }
 
   .page__inner-wrap {
@@ -383,10 +387,6 @@
   border-top: 1px solid var(--global-border-color);
   @include clearfix();
   float: left;
-
-  @include breakpoint($large) {
-    @include pre(2.5 of 12);
-  }
 
   a {
     color: inherit;

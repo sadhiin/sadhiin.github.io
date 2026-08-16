@@ -33,12 +33,11 @@
     list-style: none;
     font-size: $type-size-6;
 
+    /* Full width, so the trail starts on the same left edge as the page title
+       below it. It used to mirror `.page`'s `span(10 of 12 last)` offset,
+       which is what kept it clear of the author sidebar. */
     @include breakpoint($large) {
-      @include span(10 of 12 last);
-    }
-
-    @include breakpoint($x-large) {
-      @include prefix(0.5 of 12);
+      @include full();
     }
   }
 

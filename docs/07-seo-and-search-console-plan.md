@@ -179,7 +179,7 @@ critical path and holds FCP around 4–5 s.
 
 Fixing it means subsetting Font Awesome (or replacing the used icons with
 inline SVG) — a contained but real piece of work with visible regression risk
-across the sidebar, footer and share row, and large enough to deserve its own
+across the footer and share row, and large enough to deserve its own
 branch rather than riding along in the launch-QA PR. It is **not** a redesign
 regression: the same fonts were being served before Phase 1.
 

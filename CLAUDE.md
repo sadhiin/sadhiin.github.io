@@ -171,7 +171,7 @@ location: "City, Country"
 - **Type**: Jekyll static site using "Academic Pages" theme.
 - **Structure**:
   - `_pages/`: Static pages like About, CV.
-  - `_includes/`: Reusable HTML components (head, footer, sidebar).
+  - `_includes/`: Reusable HTML components (head, masthead, footer, status strip).
   - `_layouts/`: Page templates (default, archive, single).
   - `assets/`:
     - `css/`: Generated CSS.
