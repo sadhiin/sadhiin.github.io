@@ -28,7 +28,7 @@ This project is a personal academic portfolio website built using **Jekyll**, a 
 
 ### Layouts & Includes
 *   **`_layouts/`**: HTML templates wrapping content (e.g., `default.html`, `single.html`, `archive.html`).
-*   **`_includes/`**: Reusable HTML snippets (e.g., `head.html`, `footer.html`, `sidebar.html`).
+*   **`_includes/`**: Reusable HTML snippets (e.g., `head.html`, `masthead.html`, `footer.html`).
 
 ### Automation
 *   **`scripts/update_site_from_resume.py`**: A custom Python script that defines the CV, publications, and projects in code and generates the corresponding Markdown files in `_pages/`, `_portfolio/`, etc. This serves as a "single source of truth" for resume data.

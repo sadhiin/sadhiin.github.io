@@ -2,9 +2,6 @@
 permalink: /contact/
 title: "Contact"
 excerpt: "Get in touch with Shanjidul Islam Sadhin about AI/ML engineering roles, applied research collaboration, or consulting work."
-# The page body *is* the author profile here — the sidebar would repeat every
-# link a second time on the one page whose whole job is those links.
-author_profile: false
 last_modified_at: 2026-08-08
 ---
 

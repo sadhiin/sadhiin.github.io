@@ -9,9 +9,11 @@
     @include span(12 of 12);
   }
 
+  /* Full width of #main, for the same reason as `.page` — see the note in
+     _sass/layout/_page.scss. Index pages are card grids, so the reclaimed
+     sidebar gutter goes straight into the cards. */
   @include breakpoint($large) {
-    @include span(10 of 12 last);
-    @include prefix(0.5 of 12);
+    @include full();
   }
 
   a {
@@ -90,18 +92,6 @@
    ========================================================================== */
 
 .list__item {
-  @include breakpoint($medium) {
-    padding-right: $right-sidebar-width-narrow;
-  }
-
-  @include breakpoint($large) {
-    padding-right: $right-sidebar-width;
-  }
-
-  @include breakpoint($x-large) {
-    padding-right: $right-sidebar-width-wide;
-  }
-
   .page__meta {
     margin: 0 0 4px;
   }

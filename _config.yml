@@ -25,9 +25,17 @@ repository               : "sadhiin/sadhiin.github.io"
 # come back around.
 status_line              : "AI Engineer · Dhaka, Bangladesh · Open to AI/ML & Research Engineer roles"
 
-# Site Author - The following control what appear as part of the author content on the side bar.
-#               If a field is blank the icon and link will not appear, otherwise it will be shown.
-#               Additional customization can be done by editing /_includes/author-profile.html
+# Site Author - Identity and contact details, read from three places now that the
+#               author sidebar is gone:
+#                 * the social row in /_includes/footer.html — email, github,
+#                   googlescholar, orcid, researchgate, linkedin, twitter, kaggle.
+#                   A blank field drops its icon and link.
+#                 * the "Currently" strip, /_includes/status-strip.html — employer,
+#                   location.
+#                 * /_layouts/home.html and /_includes/structured-data-post.html —
+#                   bio (hero/about fallback) and name.
+#               `avatar`, `pronouns` and `uri` are kept for reference but nothing
+#               renders them: the sidebar was their only consumer.
 author:
   # Biographic information
   avatar           : "profile.png"
@@ -280,7 +288,6 @@ defaults:
       type: posts
     values:
       layout: single
-      author_profile: true
       read_time: true
       comments: true
       share: true
@@ -291,14 +298,12 @@ defaults:
       type: pages
     values:
       layout: single
-      author_profile: true
   # _teaching
   - scope:
       path: ""
       type: teaching
     values:
       layout: single
-      author_profile: true
       share: true
       comments: true
   # _publications
@@ -307,7 +312,6 @@ defaults:
       type: publications
     values:
       layout: single
-      author_profile: true
       share: true
       comments: true
   # _portfolio
@@ -316,7 +320,6 @@ defaults:
       type: portfolio
     values:
       layout: single
-      author_profile: true
       share: true
       comment: true
   # _talks
@@ -325,7 +328,6 @@ defaults:
       type: talks
     values:
       layout: talk
-      author_profile: true
       share: true
 
 
