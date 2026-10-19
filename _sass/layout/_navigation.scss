@@ -188,7 +188,7 @@
     }
   }
 
-  button {
+  > button {
     position: absolute;
     height: 2.5rem;
     right: 0;
@@ -225,11 +225,23 @@
     }
 
     #theme-toggle {
-      a {
-        width: 25px;
+      button {
         display: flex;
         justify-content: center;
+        align-items: center;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--global-masthead-link-color);
+        font-size: inherit;
         cursor: pointer;
+
+        &:hover {
+          color: var(--global-masthead-link-color-hover);
+        }
       }
     }
 

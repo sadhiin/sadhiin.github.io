@@ -32,7 +32,7 @@
             <li class="masthead__menu-item{% if nav_current %} masthead__menu-item--current{% endif %}"><a href="{{ nav_url }}"{% if nav_current %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
           {% endfor %}
           <li id="theme-toggle" class="masthead__menu-item persist tail">
-            <a role="button" tabindex="0" aria-pressed="false" aria-label="Switch to dark theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i></a>
+            <button type="button" aria-pressed="false" aria-label="Switch to dark theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i></button>
           </li>
         </ul>
         <ul class="hidden-links hidden"></ul>
