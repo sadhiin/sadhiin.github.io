@@ -73,7 +73,8 @@
   font-size: var(--text-small);
   letter-spacing: 0.04em;
   line-height: 1.2;
-  padding: 0.75em 1.25em;
+  min-height: 2.75rem;
+  padding: 0.85em 1.25em;
   border: 1px solid var(--ink);
   border-radius: var(--hairline-radius);
   background: transparent;
@@ -173,6 +174,14 @@ html[data-reveal="on"] {
     }
   }
 
+  /* 44px touch target without changing the 12px label size. */
+  @media (pointer: coarse) {
+    a {
+      display: inline-block;
+      padding-block: 0.8rem;
+    }
+  }
+
   /* Wordmark: the one place the display serif appears outside a page title. */
   &--lg {
     font-family: var(--font-display);
@@ -199,7 +208,8 @@ html[data-reveal="on"] {
     margin: 0 auto;
     padding: var(--space-1) var(--space-3);
     display: flex;
-    gap: var(--space-1) var(--space-2);
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
     align-items: baseline;
 
     @include breakpoint($medium) {
@@ -212,86 +222,15 @@ html[data-reveal="on"] {
     flex: none;
   }
 
-  /* Clips the scrolling track. `min-width: 0` is what lets it actually shrink
-     inside the flex row instead of forcing the strip wider than the viewport
-     — flex items default to `min-width: auto`, i.e. their content width, and a
-     nowrap line of text is very wide. The mask fades the line out at the
-     right-hand edge so text dissolves rather than being guillotined. */
-  &__viewport {
+  &__value {
     flex: 1 1 auto;
     min-width: 0;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-  }
-
-  &__track {
-    display: flex;
-    width: max-content;
-    animation: e-status-strip-scroll 32s linear infinite;
-  }
-
-  /* Hovering or tabbing into the strip stops it, so nobody has to read a
-     moving target. */
-  &__viewport:hover &__track,
-  &__inner:focus-within &__track {
-    animation-play-state: paused;
-  }
-
-  &__value {
     font-family: var(--font-mono);
     font-size: var(--text-label);
     letter-spacing: var(--text-label-tracking);
+    line-height: 1.5;
     color: var(--ink-muted);
     margin: 0;
-    white-space: nowrap;
-
-    /* The gap between the two copies. It lives on the copy rather than as a
-       flex `gap` so each copy measures identically and -50% is exactly one
-       copy — a flex gap would sit outside that measurement and the loop would
-       visibly jump each cycle. */
-    padding-right: var(--space-6);
-  }
-}
-
-@keyframes e-status-strip-scroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Reduced motion gets the pre-marquee strip back: no animation, no clipping,
-   and the duplicate copy removed so the line can wrap over two rows the way it
-   did before. */
-@media (prefers-reduced-motion: reduce) {
-  .e-status-strip {
-    &__inner {
-      flex-wrap: wrap;
-    }
-
-    &__viewport {
-      overflow: visible;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-
-    &__track {
-      width: auto;
-      animation: none;
-    }
-
-    &__value {
-      white-space: normal;
-      padding-right: 0;
-
-      &[aria-hidden="true"] {
-        display: none;
-      }
-    }
   }
 }
 
@@ -318,10 +257,6 @@ html[data-reveal="on"] {
   align-items: baseline;
   gap: var(--space-2);
   margin-bottom: var(--space-4);
-}
-
-.home__section-number {
-  color: var(--accent);
 }
 
 .home__section-title {
@@ -421,17 +356,20 @@ html[data-reveal="on"] {
 .e-card-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 
   @include breakpoint($medium) {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
+/* Each card draws its own right/bottom edge, so an odd card count leaves an
+   empty cell rather than a block of --line colour showing through a grid gap. */
 .e-card {
   background: var(--bg);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   padding: var(--space-3);
   display: flex;
   flex-direction: column;
@@ -598,12 +536,9 @@ html[data-reveal="on"] {
   gap: var(--space-2) var(--space-4);
 }
 
-.e-footer__nav-number {
-  color: var(--accent);
-  margin-right: 0.5em;
-}
-
 .e-footer__nav-link {
+  display: inline-block;
+  padding-block: 0.6rem;
   font-family: var(--font-mono);
   font-size: var(--text-label);
   letter-spacing: var(--text-label-tracking);

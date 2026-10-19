@@ -1,26 +1,16 @@
 {% comment %}
-  Status strip — the single-line "currently" band under the masthead
+  Status strip — the single-line "now" band under the masthead
   (docs/04-information-architecture.md).
 
-  The value scrolls right-to-left as a marquee; the "Currently" key stays put,
-  because a label that slides away is harder to read than one that doesn't.
-
-  The track holds the line twice. Each copy carries its own trailing gap as
-  padding, so both copies are exactly the same width and animating the track
-  by -50% lands the second copy precisely where the first started — that's what
-  makes the loop seamless rather than snapping. The second copy is decorative
-  duplication, so it's aria-hidden: screen readers and the accessibility tree
-  see the line once.
-
-  Motion is opt-out in three ways: `prefers-reduced-motion` stops it and lets
-  the line wrap statically, hovering pauses it, and keyboard focus inside the
-  strip pauses it too (so a link here can't slide out from under a user).
+  Static on purpose. It used to scroll as a marquee, but perpetual motion in
+  the fixed header can't be paused on touch, fails WCAG 2.2.2, and put the
+  most important line on the site (availability) on a moving target. The line
+  wraps instead of clipping, so it reads in full at any width.
 
   Copy resolution order:
     1. page.status_line   — per-page override
-    2. site.status_line   — site-wide copy (set in _config.yml by Phase 3)
-    3. author employer/location already in _config.yml — factual fallback so
-       the strip renders real data before Phase 3 writes explicit copy.
+    2. site.status_line   — site-wide copy (_config.yml)
+    3. author employer/location from _config.yml — factual fallback.
 {% endcomment %}
 
 {%- capture status_fallback -%}
@@ -34,13 +24,8 @@
 {% if status_line != '' %}
 <div class="e-status-strip">
   <div class="e-status-strip__inner">
-    <span class="e-label e-status-strip__key">Currently</span>
-    <div class="e-status-strip__viewport">
-      <div class="e-status-strip__track">
-        <p class="e-status-strip__value">{{ status_line }}</p>
-        <p class="e-status-strip__value" aria-hidden="true">{{ status_line }}</p>
-      </div>
-    </div>
+    <span class="e-label e-status-strip__key">Now</span>
+    <p class="e-status-strip__value">{{ status_line }}</p>
   </div>
 </div>
 {% endif %}

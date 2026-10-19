@@ -39,7 +39,7 @@ layout: default
       {% if page.hero_actions %}
         <div class="e-actions">
           {% for action in page.hero_actions %}
-            {% if action.url contains '://' or action.url contains '#' %}
+            {% if action.url contains '://' or action.url contains '#' or action.url contains 'mailto:' %}
               {% assign action_href = action.url %}
             {% else %}
               {% assign action_href = action.url | prepend: base_path %}
@@ -53,7 +53,6 @@ layout: default
     {% if page.facts and page.facts.size > 0 %}
       <section class="home__section e-reveal" id="now" aria-labelledby="home-now-title">
         <div class="home__section-head">
-          <span class="e-label home__section-number" aria-hidden="true">01</span>
           <h2 class="home__section-title" id="home-now-title">Now</h2>
         </div>
         {% include facts-table.html facts=page.facts %}
@@ -75,9 +74,8 @@ layout: default
     {% if featured_projects.size > 0 %}
       <section class="home__section e-reveal" id="work" aria-labelledby="home-work-title">
         <div class="home__section-head">
-          <span class="e-label home__section-number" aria-hidden="true">02</span>
           <h2 class="home__section-title" id="home-work-title">Selected work</h2>
-          <a class="home__section-more" href="{{ base_path }}/portfolio/">View all work &rarr;</a>
+          <a class="home__section-more" href="{{ base_path }}/portfolio/">View all work</a>
         </div>
         <div class="e-card-grid">
           {% for project in featured_projects limit: featured_limit %}
@@ -97,9 +95,8 @@ layout: default
     {% if site.posts.size > 0 %}
       <section class="home__section e-reveal" id="writing" aria-labelledby="home-writing-title">
         <div class="home__section-head">
-          <span class="e-label home__section-number" aria-hidden="true">03</span>
           <h2 class="home__section-title" id="home-writing-title">Latest writing</h2>
-          <a class="home__section-more" href="{{ base_path }}{{ page.writing_url | default: '/blog/' }}">Read more &rarr;</a>
+          <a class="home__section-more" href="{{ base_path }}{{ page.writing_url | default: '/blog/' }}">Read more</a>
         </div>
         <ul class="e-post-list">
           {% for post in site.posts limit: posts_limit %}
@@ -121,9 +118,8 @@ layout: default
     {% if about_preview %}
       <section class="home__section e-reveal" id="about" aria-labelledby="home-about-title">
         <div class="home__section-head">
-          <span class="e-label home__section-number" aria-hidden="true">04</span>
           <h2 class="home__section-title" id="home-about-title">About</h2>
-          <a class="home__section-more" href="{{ base_path }}{{ page.about_url | default: '/about/' }}">Full story &rarr;</a>
+          <a class="home__section-more" href="{{ base_path }}{{ page.about_url | default: '/about/' }}">Full story</a>
         </div>
         <p class="home__about-text">{{ about_preview }}</p>
       </section>
@@ -131,7 +127,6 @@ layout: default
 
     <section class="home__section e-reveal" id="contact" aria-labelledby="home-contact-title">
       <div class="home__section-head">
-        <span class="e-label home__section-number" aria-hidden="true">05</span>
         <h2 class="home__section-title" id="home-contact-title">Contact</h2>
       </div>
 
@@ -142,7 +137,7 @@ layout: default
       {% include contact-details.html %}
 
       <p class="home__contact-more">
-        <a class="e-link" href="{{ base_path }}/contact/">Contact page &rarr;</a>
+        <a class="e-link" href="{{ base_path }}/contact/">Contact page</a>
       </p>
     </section>
 

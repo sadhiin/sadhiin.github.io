@@ -1,5 +1,5 @@
 {% comment %}
-  Numbered footer nav (docs/04-information-architecture.md).
+  Footer nav (docs/04-information-architecture.md).
 
   Two variants, same markup:
     - homepage (layout: home) → in-page anchor jumps, matching the one-pager
@@ -25,7 +25,7 @@
     {% endif %}
     <li>
       <a class="e-footer__nav-link" href="{{ link_href }}">
-        <span class="e-footer__nav-number" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ link.title }}
+        {{ link.title }}
       </a>
     </li>
   {% endfor %}
