@@ -82,7 +82,7 @@ Full definition of each phase: [08-implementation-roadmap.md](08-implementation-
 - [x] `_sass/layout/_editorial.scss` — all Phase 2 component styles, imported last in `main.scss` so it restyles the inherited chrome without editing vendor partials
 - [x] `assets/js/theme-toggle.js` — theme logic extracted out of `_main.js`, now vanilla (no jQuery), added to the `npm run build:js` chain. Also fixes a latent bug: the old `determineComputedTheme()` referenced an undefined `userPref` and would have thrown
 - [x] No-FOUC inline theme snippet in `_includes/head.html` so dark-mode visitors don't get a flash of light paint
-- [x] `assets/js/scroll-reveal.js` — 8px/150ms `IntersectionObserver` reveal, honours `prefers-reduced-motion` (including mid-session changes) and fails open: the hiding CSS is scoped to `html[data-reveal="on"]`, which only JS ever sets
+- [x] ~~`assets/js/scroll-reveal.js`~~ — removed in the front-end design review (replaced by a CSS-only hero entrance); was: 8px/150ms `IntersectionObserver` reveal, honours `prefers-reduced-motion` (including mid-session changes) and fails open: the hiding CSS is scoped to `html[data-reveal="on"]`, which only JS ever sets
 - [x] `_drafts/home-preview.md` — renders `layout: home` locally with placeholder copy, never ships
 - [x] `.gitignore` extended for `_site/`, `node_modules/`, `Gemfile.lock`, etc., which Phase 2's build steps now produce in a working checkout
 

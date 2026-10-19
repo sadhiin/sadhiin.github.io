@@ -426,12 +426,13 @@ both for free. Hardcoding a hex is what breaks dark mode.
 
 ## 7. Motion, MathJax and Mermaid
 
-**Scroll reveal** — the 8px/150ms fade-and-rise on homepage sections. Add
-`class="e-reveal"` to an element to opt it in; `assets/js/scroll-reveal.js`
-handles the rest via `IntersectionObserver`. It fails open by design: the CSS
-that hides revealed elements is scoped to `html[data-reveal="on"]`, an
-attribute the script only sets after confirming motion is welcome — so if the
-JS never runs, nothing is ever hidden. Preserve that property.
+**Page-load entrance** — the only automatic motion on the site: the homepage
+hero (name, tagline, actions) settles in with a short staggered fade-and-rise
+(`e-settle` in `_sass/layout/_editorial.scss`). It is pure CSS and wrapped in
+`prefers-reduced-motion: no-preference`, so reduced-motion visitors see the
+final state immediately. Keep it to this one moment: sections do not animate
+on scroll, and the "Now" strip is static (a scrolling marquee can't be paused
+on touch devices).
 
 **MathJax and Mermaid load per-page, not site-wide** (`_includes/footer/custom.html`).
 Detection is automatic — `$$…$$` / `\(…\)` for maths, a ` ```mermaid ` fence

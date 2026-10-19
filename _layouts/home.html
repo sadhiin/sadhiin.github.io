@@ -51,7 +51,7 @@ layout: default
     </header>
 
     {% if page.facts and page.facts.size > 0 %}
-      <section class="home__section e-reveal" id="now" aria-labelledby="home-now-title">
+      <section class="home__section" id="now" aria-labelledby="home-now-title">
         <div class="home__section-head">
           <h2 class="home__section-title" id="home-now-title">Now</h2>
         </div>
@@ -72,7 +72,7 @@ layout: default
       {% assign featured_projects = site.portfolio | sort: "date" | reverse %}
     {% endif %}
     {% if featured_projects.size > 0 %}
-      <section class="home__section e-reveal" id="work" aria-labelledby="home-work-title">
+      <section class="home__section" id="work" aria-labelledby="home-work-title">
         <div class="home__section-head">
           <h2 class="home__section-title" id="home-work-title">Selected work</h2>
           <a class="home__section-more" href="{{ base_path }}/portfolio/">View all work</a>
@@ -93,7 +93,7 @@ layout: default
 
     {% assign posts_limit = page.featured_posts | default: 3 %}
     {% if site.posts.size > 0 %}
-      <section class="home__section e-reveal" id="writing" aria-labelledby="home-writing-title">
+      <section class="home__section" id="writing" aria-labelledby="home-writing-title">
         <div class="home__section-head">
           <h2 class="home__section-title" id="home-writing-title">Latest writing</h2>
           <a class="home__section-more" href="{{ base_path }}{{ page.writing_url | default: '/blog/' }}">Read more</a>
@@ -116,7 +116,7 @@ layout: default
 
     {% assign about_preview = page.about_preview | default: site.author.bio %}
     {% if about_preview %}
-      <section class="home__section e-reveal" id="about" aria-labelledby="home-about-title">
+      <section class="home__section" id="about" aria-labelledby="home-about-title">
         <div class="home__section-head">
           <h2 class="home__section-title" id="home-about-title">About</h2>
           <a class="home__section-more" href="{{ base_path }}{{ page.about_url | default: '/about/' }}">Full story</a>
@@ -125,7 +125,7 @@ layout: default
       </section>
     {% endif %}
 
-    <section class="home__section e-reveal" id="contact" aria-labelledby="home-contact-title">
+    <section class="home__section" id="contact" aria-labelledby="home-contact-title">
       <div class="home__section-head">
         <h2 class="home__section-title" id="home-contact-title">Contact</h2>
       </div>
