@@ -36,7 +36,7 @@ let setTheme = (theme) => {
   const useTheme = theme || determineComputedTheme();
   const root = document.documentElement;
   const icon = document.getElementById("theme-icon");
-  const button = document.querySelector("#theme-toggle a");
+  const button = document.querySelector("#theme-toggle button");
 
   if (useTheme === "dark") {
     root.setAttribute("data-theme", "dark");
@@ -77,13 +77,6 @@ let toggleTheme = () => {
       toggle.addEventListener("click", (event) => {
         event.preventDefault();
         toggleTheme();
-      });
-      // The toggle is an <a role="button">, so Space needs wiring by hand.
-      toggle.addEventListener("keydown", (event) => {
-        if (event.key === " " || event.key === "Spacebar") {
-          event.preventDefault();
-          toggleTheme();
-        }
       });
     }
 

@@ -100,7 +100,7 @@ silently if it's dropped from a rewritten `<head>`.
 - All new content/portfolio images: reasonable dimensions, compressed
   (WebP where practical), explicit `width`/`height` attributes to prevent
   layout shift, `loading="lazy"` below the fold.
-- Keep new JS (theme toggle, scroll-reveal) small and vanilla; fold it into
+- Keep new JS (theme toggle) small and vanilla; fold it into
   the existing `npm run build:js` minify/concat pipeline
   (`assets/js/main.min.js`) rather than adding new unminified `<script>`
   tags — one deferred bundle, not several blocking ones.
