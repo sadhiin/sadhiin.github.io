@@ -1,0 +1,47 @@
+/* Shared by the four looks. Mock-up code: not used by the real site. */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 var(--text);overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0;font-weight:inherit}
+ul{list-style:none}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--focus,var(--key));outline-offset:3px}
+[hidden]{display:none!important}
+.w{width:min(1240px,100% - 2*clamp(20px,4vw,56px));margin-inline:auto}
+.bar{position:absolute;inset:0 0 auto;z-index:4}
+.bar .w{display:flex;gap:clamp(16px,2.6vw,34px);align-items:center;height:72px}
+.bar a{text-decoration:none;padding:10px 0}
+.bar a:first-child{margin-right:auto;font-weight:600}
+.bar a:not(:first-child):hover{text-decoration:underline}
+.sec{padding-block:clamp(64px,9vw,128px) 0}
+.sec h2{font-family:var(--head);font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.08;letter-spacing:-.02em;margin-bottom:clamp(24px,3vw,44px);text-wrap:balance}
+.card{display:block;width:100%}
+.card .pic{display:block;overflow:hidden;position:relative}
+.card h3{font-weight:600;font-size:1.25rem;margin-top:16px}
+.card p{color:var(--soft)}
+.posts li{border-top:1px solid var(--line)}
+.posts a{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:20px 0;text-decoration:none}
+.posts a:hover b{text-decoration:underline}
+.posts b{font-weight:600;font-size:1.15rem}
+.posts span{color:var(--soft)}
+.end{margin-top:clamp(72px,10vw,140px);padding-block:clamp(48px,7vw,96px) 110px}
+.end p{font-family:var(--head);font-size:clamp(1.8rem,4vw,3.4rem);line-height:1.08;letter-spacing:-.02em;max-width:17em;text-wrap:balance}
+.end a{display:inline-block;margin-top:22px;font-size:1.15rem}
+#detail{min-height:100vh;padding-block:28px 120px}
+#detail .back{padding:12px 0;text-decoration:underline;text-underline-offset:.2em}
+#detail h1{font-family:var(--head);font-size:clamp(2.6rem,7vw,6rem);line-height:1;letter-spacing:-.03em;margin-block:18px 16px}
+#detail .sum{font-size:clamp(1.1rem,1.6vw,1.35rem);max-width:36em}
+#detail .pic{margin-block:36px;aspect-ratio:21/9;overflow:hidden;position:relative}
+#detail dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px}
+#detail dt{color:var(--soft)}
+#detail dd{font-weight:600;font-size:1.35rem}
+.tools{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;gap:2px}
+.tools>*{background:#111c;color:#fff;padding:10px 16px;text-decoration:none;font:500 .9375rem/1.4 system-ui,sans-serif;backdrop-filter:blur(8px)}
+.tools>:first-child{border-radius:99px 0 0 99px}.tools>:last-child{border-radius:0 99px 99px 0}
+.tools>*:hover{background:#111}
+.embed .tools{display:none}
+@media (max-width:640px){.bar a:first-child span{display:none}.tools>*{padding:8px 13px;font-size:.875rem}#detail .pic{aspect-ratio:4/3}.posts a{grid-template-columns:1fr}}
+::view-transition-group(pic),::view-transition-group(name){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.85,.25,1)}

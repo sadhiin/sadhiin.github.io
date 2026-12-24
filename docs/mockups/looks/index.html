@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design board: new looks for sadhiin.github.io</title>
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 600;src:url("../../../assets/fonts/site/schibsted-grotesk.woff2") format("woff2")}
+:root{--ink:#17202e;--soft:#566277;--line:#d8dee7;--act:#2453d6;--hl:#ffe04a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.55 "Schibsted Grotesk",system-ui,sans-serif}
+h1,h2,h3,p,ul,table{margin:0;padding:0}ul{list-style:none}button{font:inherit;color:inherit;cursor:pointer}a{color:var(--act);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.w{width:min(1240px,100% - 2*clamp(18px,4vw,56px));margin-inline:auto}
+header{padding:clamp(40px,6vw,84px) 0 clamp(32px,4vw,56px)}
+h1{font-size:clamp(2.3rem,5vw,4.2rem);line-height:1.02;letter-spacing:-.035em;font-weight:600;max-width:13em}
+header p{margin-top:18px;font-size:1.2rem;max-width:52ch;color:var(--soft)}
+section{padding-block:clamp(48px,6vw,88px);border-top:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.1;letter-spacing:-.025em;font-weight:600}
+h2+p{color:var(--soft);max-width:62ch;margin-top:10px}
+.looks{display:grid;gap:clamp(44px,6vw,80px);padding-bottom:clamp(48px,6vw,88px)}
+.lk{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.lk h2 mark{background:var(--hl);font-size:1rem;letter-spacing:0;padding:3px 9px;vertical-align:middle;margin-left:8px;white-space:nowrap}
+.lk p{margin-top:12px;color:var(--ink)}.lk dl{margin:16px 0 0;font-size:.98rem}.lk dt{color:var(--soft)}.lk dd{margin:0 0 9px}
+.open{display:inline-block;margin-top:12px;background:var(--ink);color:#fff;text-decoration:none;padding:12px 20px;border-radius:6px;font-weight:600}.open:hover{background:var(--act)}
+.fr{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 20px 50px #17202e1a;background:#eef1f5}
+.fr iframe{border:0;position:absolute;width:1280px;height:800px;transform-origin:0 0}
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}.kit>div{background:#f4f6f9;border-radius:10px;padding:24px;display:flex;flex-direction:column}
+.kit h3{font-size:1.15rem;font-weight:600}.kit>div>p{color:var(--soft);margin:4px 0 20px}
+.read{height:230px;overflow-y:auto;background:#fff;padding:20px;border-radius:6px;margin-top:auto}.read p+p{margin-top:16px}
+.read mark{color:inherit;background:linear-gradient(var(--hl),var(--hl)) 0 0/100% 100% no-repeat}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.read mark{animation:sweep linear both;animation-timeline:view();animation-range:entry 100% cover 55%}}}
+@keyframes sweep{from{background-size:0 100%}to{background-size:100% 100%}}
+.flt{display:flex;gap:8px;margin-bottom:12px}.flt button{border:0;background:#fff;padding:8px 14px;border-radius:99px}.flt [aria-pressed=true]{background:var(--ink);color:#fff}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:186px;align-content:start}.set li{background:#fff;padding:12px;border-radius:6px;font-weight:600;font-size:.95rem}
+.sun{margin-top:auto;border-radius:6px;padding:22px;background:#fff;color:var(--ink);min-height:230px;display:flex;flex-direction:column;justify-content:space-between;align-items:start;border:0;text-align:left}.sun.n{background:#131c33;color:#fff}.sun b{font-size:1.5rem;line-height:1.15;letter-spacing:-.02em}
+.scroll{overflow-x:auto;margin-top:26px}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;padding:13px 18px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin-top:28px}.two h3{font-weight:600;font-size:1.15rem;margin-bottom:8px}.two li{padding:10px 0;border-top:1px solid var(--line)}
+footer{background:var(--ink);color:#fff;padding:clamp(48px,6vw,88px) 0}footer h2+p{color:#cfd7e4}footer ul{margin-top:22px}footer li{padding:6px 0 6px 20px;position:relative}footer li::before{content:"";position:absolute;left:0;top:16px;width:9px;height:9px;background:var(--hl)}
+@media (max-width:860px){.lk,.kit,.two{grid-template-columns:1fr}}
+</style></head><body>
+<header class="w"><h1>Four new looks for your site, and a place to edit it</h1><p>Each one moves for real and uses your own projects. Open it full size, click things, and drag things. The cloth pattern is gone from all four.</p></header>
+<div class="w looks" id="looks"></div>
+
+<section><div class="w"><h2>Side by side</h2><p>All four are plain CSS and JavaScript. None needs an animation library or a build step.</p>
+<div class="scroll"><table><thead><tr><th>Look</th><th>What people will remember</th><th>Best thing</th><th>Risk</th></tr></thead><tbody>
+<tr><td><b>Papers</b></td><td>You find the proof in a mess</td><td>It shows what you do in five seconds</td><td>Needs new project pictures in the same style</td></tr>
+<tr><td><b>Map</b></td><td>They searched your work by meaning</td><td>Feels most like AI, and helps people find things</td><td>Closest to what other AI sites do, and harder to read on a phone</td></tr>
+<tr><td><b>River</b></td><td>The water, and Bangladesh</td><td>The most beautiful to look at</td><td>Uses the graphics chip, and says less about your job</td></tr>
+<tr><td><b>Letters</b></td><td>Throwing the letters around</td><td>The most fun</td><td>May feel too playful for auditors and hiring teams</td></tr></tbody></table></div></div></section>
+
+<section><div class="w"><h2>Small motion for every other page</h2><p>These work with any look. Each one answers something the visitor does.</p>
+<div class="kit">
+<div><h3>Key lines light up</h3><p>For blog posts. Scroll inside the box.</p><div class="read" tabindex="0" role="region" aria-label="Sample post"><p>Most RAG systems answer even when the search came back with the wrong pages.</p><p>A second model decides whether those pages are relevant, and whether they’re enough.</p><p><mark>If they aren’t, it searches the web and answers from what it finds there.</mark></p><p>The extra search only runs when it’s needed, so easy questions stay cheap.</p><p>I asked it about agentic architecture when its only document was the Transformer paper.</p><p><mark>It saw that the paper wasn’t enough, searched the web, and answered from that.</mark></p><p>That is the whole idea: check first, then speak.</p></div></div>
+<div><h3>Projects slide into place</h3><p>For the work page. Pick a type.</p><div class="flt" role="group" aria-label="Type of project"><button data-f="">All</button><button data-f="t">Text</button><button data-f="v">Images</button></div><ul class="set"><li data-k="t">AskTuring</li><li data-k="v">Kidney scans</li><li data-k="t">Inument</li><li data-k="v">Emotion</li><li data-k="t">EasyQuery</li><li data-k="v">Fashion</li></ul></div>
+<div><h3>Light spreads from your click</h3><p>For light and dark mode. Press the card.</p><button class="sun" aria-pressed="false"><b>Good morning, Dhaka</b><span>Switch to night</span></button></div>
+</div></div></section>
+
+<section><div class="w"><h2>Your admin page</h2><p>Try it: write a post, move a project, or change the colours and watch the site update. This is a preview, so nothing is saved.</p>
+<div class="fr" style="margin-top:28px"><iframe data-src="admin.html#look" title="Admin preview"></iframe></div><p><a class="open" href="admin.html">Open the admin preview</a></p>
+<div class="two"><div><h3>How the real one would work</h3><ul><li>It lives at <b>/admin/</b> on your own site.</li><li>You sign in with GitHub. Other people can open the page, but only someone with write access to your repo can save.</li><li>Publish saves to GitHub, and GitHub Pages rebuilds the site.</li><li>Every change is kept in Git, so you can always go back.</li></ul></div>
+<div><h3>What to build it with</h3><ul><li><b>Sveltia CMS (my pick).</b> Free, runs inside your site, and has a Jekyll guide. You sign in with a GitHub token, so there’s no server to run.</li><li><b>Pages CMS.</b> Free and simple, but you edit on their website, or you run your own server.</li><li><b>Built from scratch.</b> Looks exactly like the preview, but it takes the longest and you have to look after it.</li></ul><p style="margin-top:12px">Sveltia covers posts, projects, pages, pictures and settings. Its screens won’t look exactly like this preview. The live look preview is the one extra part we’d build ourselves.</p></div></div></div></section>
+
+<section><div class="w"><h2>What I learned from other sites</h2><div class="two"><ul>
+<li><b>One big idea beats many effects.</b> <a href="https://www.awwwards.com/brunos-portfolio-case-study.html">Bruno Simon</a> built one 3D world you drive a car through. People remember that one thing.</li>
+<li><b>Let people touch it.</b> <a href="https://discourse.threejs.org/t/futamura-dev-personal-portfolio-where-every-page-is-a-different-webgl-experiment/93642">futamura.dev</a> reacts to dragging, holding and hovering on each page. That idea led to Map.</li>
+<li><b>Text can be the show.</b> <a href="https://tympanus.net/codrops/2025/07/22/interactive-text-destruction-with-three-js-webgpu-and-tsl/">Codrops</a> has a demo where letters break apart. That idea led to Letters.</li></ul><ul>
+<li><b>Many AI portfolios look the same.</b> Dark page, glowing dots, chatbot. I tried to stay away from that.</li>
+<li><b>Browsers can do more alone now.</b> <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@view-transition">Page-to-page moves</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline">scroll motion</a> work in new versions of Chrome, Safari and Firefox. Older ones just show the page without them.</li>
+<li><b>Motion needs an off switch.</b> <a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html">Accessibility rules</a> ask for a way to pause it. Every look has one.</li></ul></div></div></section>
+
+<footer><div class="w"><h2>My advice: choose Papers</h2><p>Your headline says you turn messy documents into answers people can check. Papers shows exactly that, and nobody else’s site would fit it.</p><ul><li>Use Papers on the homepage and for the project pictures.</li><li>Use the three small motions on the other pages.</li><li>Keep Map’s search idea for the work page later.</li><li>Then build the admin with Sveltia CMS.</li></ul></div></footer>
+<script>
+const L=[['papers','Papers','Messy pages fly around, then file themselves. One comes forward, the proof lights up, and a line joins it to the answer.','Press a question, or move the mouse through the pages.',1],['map','Map','Your projects float in space. Things that mean the same sit close together, the way a search model sees them.','Search “medical images”, then drag the map.'],['river','River','Bangladesh from above. Rivers and silt drift past, and the water parts around your words.','Move the mouse through the water, then hover a project.'],['letters','Letters','No pictures. The headline falls in a heap, then sorts itself into a sentence.','Throw a letter, or press “Make a mess”.']];
+const box=document.querySelector('#looks');
+for(const[id,n,t,d,best]of L){const a=document.createElement('article');a.className='lk';a.innerHTML=`<div class="fr"><iframe data-src="${id}.html?embed" title="${n}, live preview"></iframe></div><div><h2>${n}${best?' <mark>My pick</mark>':''}</h2><p>${t}</p><dl><dt>Try this</dt><dd>${d}</dd></dl><a class="open" href="${id}.html">Open ${n}</a></div>`;box.append(a)}
+/* previews load as you reach them */
+const io=new IntersectionObserver((es)=>es.forEach((e)=>{if(e.isIntersecting){e.target.src=e.target.dataset.src;io.unobserve(e.target)}}),{rootMargin:'200px'});
+const fit=new ResizeObserver((es)=>es.forEach((e)=>e.target.firstElementChild.style.transform=`scale(${e.contentRect.width/1280})`));
+document.querySelectorAll('.fr').forEach((f)=>{fit.observe(f);io.observe(f.firstElementChild)});
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const li=[...document.querySelectorAll('.set li')],fb=[...document.querySelectorAll('.flt button')];
+const flt=(k)=>{li.forEach((l)=>l.hidden=!!k&&l.dataset.k!==k);fb.forEach((b)=>b.setAttribute('aria-pressed',b.dataset.f===k))};flt('');
+fb.forEach((b)=>b.onclick=()=>{if(calm.matches)return flt(b.dataset.f);const was=new Map(li.filter((l)=>!l.hidden).map((l)=>[l,l.getBoundingClientRect()]));flt(b.dataset.f);li.filter((l)=>!l.hidden).forEach((l)=>{const o=was.get(l),r=l.getBoundingClientRect();l.animate(o?[{transform:`translate(${o.x-r.x}px,${o.y-r.y}px)`},{transform:'none'}]:[{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.9,.25,1)'})})});
+const sun=document.querySelector('.sun');sun.onclick=(e)=>{const on=!sun.classList.contains('n'),r=sun.getBoundingClientRect(),x=e.detail?e.clientX-r.x:r.width/2,y=e.detail?e.clientY-r.y:r.height/2;const set=()=>{sun.classList.toggle('n',on);sun.setAttribute('aria-pressed',on);sun.querySelector('b').textContent=on?'Good night, Dhaka':'Good morning, Dhaka';sun.querySelector('span').textContent=on?'Switch to day':'Switch to night'};
+ if(calm.matches)return set();const old=sun.cloneNode(true);old.removeAttribute('aria-pressed');old.setAttribute('aria-hidden','true');old.tabIndex=-1;old.style.cssText=`position:absolute;inset:0;margin:0;pointer-events:none;width:100%`;const wrap=sun.parentElement;wrap.style.position='relative';old.style.inset=`${sun.offsetTop}px auto auto ${sun.offsetLeft}px`;old.style.width=r.width+'px';old.style.height=r.height+'px';sun.before(old);set();sun.style.position='relative';sun.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${Math.hypot(r.width,r.height)}px at ${x}px ${y}px)`]},{duration:600,easing:'cubic-bezier(.3,0,.2,1)'}).finished.finally(()=>old.remove())};
+</script></body></html>
