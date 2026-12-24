@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - **Run Server (Local)**: `bundle exec jekyll serve -l -H localhost` (serves at localhost:4000)
 - **Run Server (Docker)**: `docker compose up`
-- **Install Dependencies**: `bundle install` (Ruby) and `npm install` (Node)
-- **Build Assets**: `npm run build:js`
+- **Install Dependencies**: `bundle install` (Ruby 3.1; newer versions fail)
+- CSS and JavaScript have no build step
 
 ## Content Management
 
@@ -128,11 +128,9 @@ location: "City, Country"
 
 ## Configuration Reference
 
-> **Changing how a *section* of the site looks or reads** — the scrolling
-> "Currently" banner, the nav, a homepage section, the footer, colors or type —
-> is covered section-by-section in **`docs/10-customizing-the-site.md`**. It
-> names the copy, markup and style file for each one. The reference below
-> covers site-wide configuration only.
+> **Changing how the site looks or reads** — words, projects, colours, pixel
+> pictures — is covered in **`docs/10-customizing-the-site.md`**. The reference
+> below covers site-wide configuration only.
 
 ### 1. Site Identity & SEO (`_config.yml`)
 - **Title/Name**: `title`, `name`, `description`.
@@ -171,10 +169,9 @@ location: "City, Country"
 - **Type**: Jekyll static site using "Academic Pages" theme.
 - **Structure**:
   - `_pages/`: Static pages like About, CV.
-  - `_includes/`: Reusable HTML components (head, masthead, footer, status strip).
-  - `_layouts/`: Page templates (default, archive, single).
-  - `assets/`:
-    - `css/`: Generated CSS.
-    - `images/`: Static images.
-  - `_sass/`: SCSS source files (edit `_themes.scss` for colors/fonts).
+  - `_includes/`: Reusable HTML components (head, masthead, footer, pic, tile, jobs, ask).
+  - `_layouts/`: Page templates (default, home, project, post, about, archive, single).
+  - `assets/css/site.css`: All styles. Colours are variables at the top.
+  - `assets/js/site/`: Pixel pictures, cloth, and page behaviour (ES modules).
+  - `_sass/`, `assets/css/main.scss`, `assets/js/main.min.js`: Old theme, unused.
   - `markdown_generator/`: Scripts to auto-generate content from CSV/BibTeX.

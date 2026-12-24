@@ -2,11 +2,8 @@
 layout: archive
 title: "Teaching"
 permalink: /teaching/
-last_modified_at: 2025-12-14
+sitemap: false
+last_modified_at: 2026-12-24
 ---
-
-{% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+{% if site.teaching.size == 0 %}<p>Nothing here yet.</p>{% endif %}
+{% for post in site.teaching reversed %}{% include archive-single.html %}{% endfor %}

@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sadhin portfolio mock, version 3</title>
+<meta name="claude:search" content="Clickable design mock of a personal portfolio for an AI engineer, with motion and a question box. A knotted thread is slowly worked loose and becomes rows of stitches, standing for problems being solved, and the same stitch draws the charts in each project. Includes project pages, two full blog posts, experience and contact. One typeface.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600&family=Anek+Latin:wght@350..600&display=swap">
+<style>
+:root{color-scheme:light dark;--red:light-dark(#c2161d,#a01219);--bg:light-dark(#fff,#170b0b);--ink:light-dark(#1c0f0f,#f8eeee);--soft:light-dark(#6b5a5a,#bda9a9);--line:light-dark(#d9cfcf,#463030);--thread:light-dark(#c2161d,#ff7d78);--loose:light-dark(#b9a9a9,#7d6464)}
+:root{--red:light-dark(#f0f1f3,#1b1d26);--on:light-dark(#14161f,#f3f3f1);--sew:light-dark(#2b3a78,#aab6f0);--shade:light-dark(rgba(20,25,60,.14),rgba(0,0,0,.4));--thread:light-dark(#2b3a78,#aab6f0);--ink:light-dark(#14161f,#f3f3f1);--bg:light-dark(#fff,#101119);--soft:light-dark(#5d5f68,#b8b9c2);--line:light-dark(#d3d5de,#3f4152);--loose:light-dark(#a7aab8,#7a7d8c)}
+:root[data-needle=off] #run{display:none!important}:root[data-links=off] .u{background:none}:root[data-links=off] a:hover .u,:root[data-links=off] .u:hover{text-decoration:underline;text-decoration-thickness:1px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;scroll-padding-top:28px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.55 "Anek Latin","Anek Bangla",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;font-weight:400}ul,ol{padding:0;list-style:none}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+a:active,button:active{opacity:.55}
+.w{width:min(1280px,100% - 2*clamp(20px,4vw,56px));margin-inline:auto}
+.g{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:32px}
+.xl{font-size:clamp(2.15rem,5vw,4.6rem);line-height:1.03;letter-spacing:-.032em}
+.l{font-size:clamp(1.75rem,3.1vw,2.75rem);line-height:1.1;letter-spacing:-.022em}
+.m{font-size:1.375rem;line-height:1.4;letter-spacing:-.006em;max-width:34em}
+.s{font-size:1rem;color:var(--soft);line-height:1.45}
+nav{padding:20px 0}nav .w{display:flex;justify-content:space-between;gap:16px}nav a,nav button{display:inline-block;padding:10px 0;text-decoration:none}nav div div{display:flex;gap:clamp(14px,2.6vw,36px)}
+nav a:hover,nav div div [aria-current]{text-decoration:underline}nav i{font-style:normal}.tall{display:none!important}
+.home nav,.red{background:var(--red);color:var(--on)}canvas{color:var(--sew);outline-color:var(--shade)}
+canvas{display:block;width:100%;touch-action:pan-y}
+.home header.red{margin-top:-1px}#cloth{height:clamp(230px,46vh,500px)}
+.red .xl{max-width:19em;padding:44px 0 56px}
+/* motion */
+.u{background:repeating-linear-gradient(90deg,var(--thread) 0 11px,transparent 11px 19px) 0 100%/0 2.5px no-repeat;padding-bottom:.08em;transition:background-size .5s cubic-bezier(.2,.7,.2,1)}
+a:hover .u,a:focus-visible .u,.u:hover{background-size:100% 2.5px}
+.herofoot{display:flex;justify-content:space-between;align-items:end;gap:32px}#cloth{cursor:grab}#cloth.held{cursor:grabbing}.hf{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:1rem;margin-bottom:46px}.herofoot button{padding:10px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+#view{position:relative}#run{position:absolute;top:0;left:0;overflow:visible;pointer-events:none;display:none}
+@media(min-width:821px){.home .g{column-gap:88px}.home #run{display:block}}
+.kn path{fill:none;stroke:var(--soft);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}.kn .on{stroke:var(--thread)}.sq path{transform-box:fill-box;transform-origin:center}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pair b{font-variant-numeric:tabular-nums}
+.flow .st{transition:stroke-dashoffset 1.5s cubic-bezier(.2,.7,.2,1)}
+::view-transition{pointer-events:none}::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+::view-transition-old(title),::view-transition-new(title){height:100%;width:auto}::view-transition-old(title){display:none}::view-transition-new(title){animation:none}
+.pg>h1{width:fit-content}
+/* ask */
+.ask form{display:flex;gap:20px;align-items:baseline;border-bottom:1px solid var(--ink)}.ask form:focus-within{border-color:var(--thread);box-shadow:0 1px var(--thread)}
+.ask input{flex:1;font:inherit;font-size:clamp(1.35rem,3.1vw,2.75rem);line-height:1.2;letter-spacing:-.02em;color:inherit;background:none;border:0;outline:0;padding:0 0 14px;border-radius:0}.ask input::placeholder{color:var(--soft);opacity:1}
+.ask form button{padding:12px 0;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.try{display:flex;flex-wrap:wrap;gap:2px 28px;margin-top:16px}.try button{padding:9px 0;color:var(--soft);text-align:left}.try button:hover{color:var(--ink)}
+.ans{min-height:14.5rem;padding-top:32px}.ans .sq{display:block;width:min(360px,100%);height:auto;margin-bottom:22px;overflow:visible}.ans ul{margin-top:20px}.ans li{display:flex;align-items:center;gap:14px;padding:5px 0}.ans li svg{flex:none;width:58px;height:6px}
+/* work */
+.sec{padding-top:clamp(72px,10vw,136px)}
+.job{padding:0 0 clamp(56px,7vw,96px)}.job h3 a{text-decoration:none}.job h3 a{display:inline-block}
+.job .m{margin-top:12px}.job figure{margin-top:36px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,72px)}.pair svg,.flow svg{display:block;width:100%;height:auto;overflow:visible}
+.pair b{display:block;font-weight:400;font-size:clamp(2.4rem,6vw,5rem);line-height:1;letter-spacing:-.04em;margin-bottom:18px}.pair div:first-child b{color:var(--soft)}
+figcaption{margin-top:20px;max-width:38em}
+.st{stroke:var(--thread);stroke-width:2.6;stroke-linecap:round;fill:none}.st.x{stroke:var(--loose)}
+.flow text{font-size:17px;fill:var(--ink)}.flow g{transition:opacity .25s}
+.more li{border-top:1px solid var(--line)}.more a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) 4rem;gap:4px 32px;padding:15px 0;text-decoration:none}.more a>:last-child{text-align:right}
+.essay{padding-bottom:48px}.essay a{text-decoration:none}.essay p{margin-top:10px;max-width:36em}
+.life li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr);gap:2px 32px;padding:14px 0;border-top:1px solid var(--line)}
+.stack>*+*{margin-top:1em}
+/* pages */
+.pg{padding-top:clamp(36px,6vw,80px)}.pg>.xl{max-width:15em}.pg>.m{margin-top:20px}
+.pg figure{margin:clamp(40px,6vw,76px) 0 0}
+.body{margin-top:clamp(48px,7vw,88px)}.body h2{margin:1.7em 0 .5em}.body .t>h2:first-child{margin-top:0}.t{max-width:41rem}
+.facts dt{color:var(--soft);font-size:1rem}.facts dd{margin-bottom:18px}
+.art li+li{margin-top:.3em}
+.add{margin-top:40px;color:var(--soft);font-size:1rem}
+.sw{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:24px}.sw button{padding:10px 0;color:var(--soft)}.sw [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;text-decoration-color:var(--thread)}
+.nx{display:block;margin-top:clamp(72px,9vw,120px);padding-top:20px;border-top:1px solid var(--line);text-decoration:none}.nx h2{width:fit-content}
+.toc{position:sticky;top:28px;align-self:start;font-size:1rem;line-height:1.3;max-height:calc(100vh - 56px);overflow:auto;padding-right:12px}.toc button{display:block;text-align:left;padding:7px 0;color:var(--soft)}.toc .on{color:var(--thread)}.toc summary{padding:7px 0;cursor:pointer}
+.art{font-size:1.25rem;line-height:1.6}.art>*+*{margin-top:1.05em}.art h2{font-size:1.95rem;line-height:1.12;letter-spacing:-.02em;margin-top:2.1em}.art h3{font-size:1.4rem;line-height:1.25;letter-spacing:-.008em;margin-top:1.7em}
+.art strong,.art b{font-weight:550}.art a{color:var(--thread)}.art ul,.art ol{padding-left:1.15em;list-style:disc}.art ol{list-style:decimal}.art hr{display:none}
+.art blockquote{margin:1.7em 0;font-size:1.65rem;line-height:1.28;letter-spacing:-.014em;color:var(--thread)}.art blockquote p{margin:0}
+.art pre{overflow-x:auto;padding:18px 0;border-block:1px solid var(--line);font:.92rem/1.6 ui-monospace,Menlo,monospace}.art :not(pre)>code{font:.84em ui-monospace,Menlo,monospace;overflow-wrap:anywhere;color:var(--thread)}
+footer{margin-top:clamp(88px,12vw,168px);padding:clamp(48px,6vw,80px) 0 0}footer .xl a{text-decoration-thickness:2px;overflow-wrap:anywhere}footer .m{margin:18px 0 0}
+.end{display:flex;flex-wrap:wrap;gap:4px 28px;padding:44px 0 28px;font-size:1rem}.end a,.end button{padding:8px 0}.end span{padding:8px 0;margin-right:auto}
+#hem{height:150px}
+@media(max-width:820px){.g,.life li{grid-template-columns:minmax(0,1fr);row-gap:18px}.more a{grid-template-columns:minmax(0,1fr) 3.2rem}.more a>:nth-child(2){grid-row:2;grid-column:1/-1}.toc{position:static;max-height:none;border-block:1px solid var(--line)}.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.red .xl{padding:32px 0 44px}.life li{row-gap:2px}.wide{display:none!important}.tall{display:block!important;max-width:320px}}@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr);gap:32px}.pair b{font-size:3.4rem}nav i{display:none}.herofoot{display:block}.hf{flex-direction:row;align-items:center;gap:22px;margin:-22px 0 22px}.red .xl{padding-bottom:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<nav aria-label="Main"><div class="w"><a href="#home" aria-label="Shanjidul Islam Sadhin, home"><i>Shanjidul Islam </i>Sadhin</a><div><a href="#work">Work</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#ask">Ask</a></div></div></nav>
+<main id="view" tabindex="-1" style="outline:0"></main>
+<footer class="red" id="foot"><div class="w"><h2 class="xl"><a href="mailto:sadhin.aiub.cse@gmail.com">sadhin.aiub.cse@gmail.com</a></h2><p class="m">Write to me about AI engineering roles, research, or a system that keeps getting things wrong.</p>
+<div class="end"><span>Dhaka, Bangladesh</span><button id="copy">Copy email</button><a href="https://github.com/sadhiin">GitHub</a><a href="https://scholar.google.com/citations?user=u8gTAlQAAAAJ">Google Scholar</a><a href="https://www.kaggle.com/alphapii">Kaggle</a><button id="theme">Light or dark</button></div></div><canvas id="hem" aria-hidden="true"></canvas></footer>
+<template id="p-crag"><p>Building reliable Retrieval-Augmented Generation (RAG) systems is not just about retrieving more documents — it is about knowing <strong>when retrieval is wrong</strong> and <strong>how to correct it</strong>.</p>
+
+<p>A few weeks ago, I completed a project where I implemented a <strong>Corrective Retrieval-Augmented Generation (c-RAG)</strong> pipeline — an extension of standard RAG that actively <strong>evaluates retrieval quality</strong> and <strong>adapts the system behavior</strong> when the retrieved context is insufficient.</p>
+
+<p>This post documents my process and learnings. The complete implementation is available on <a href="https://github.com/sadhiin/cRag-application">GitHub</a>.</p>
+
+<hr />
+
+<h2>Why Standard RAG Was Not Enough</h2>
+
+<p>Retrieval-Augmented Generation (RAG) has become a common pattern for grounding large language models with external knowledge. The typical pipeline looks like this:</p>
+
+<ol>
+  <li>User query</li>
+  <li>Retrieve top-k documents from a vector store</li>
+  <li>Inject retrieved context into the prompt</li>
+  <li>Generate an answer</li>
+</ol>
+
+<p>In practice, I repeatedly observed a core issue:</p>
+
+<blockquote>
+  <p>If retrieval fails silently, generation still proceeds confidently.</p>
+</blockquote>
+
+<p>Some failure patterns I encountered:</p>
+<ul>
+  <li>Retrieved documents were semantically close but factually irrelevant</li>
+  <li>Partial context led to confident hallucinations</li>
+  <li>There was no feedback loop to question retrieval quality</li>
+  <li>Missing knowledge was treated the same as incorrect knowledge</li>
+</ul>
+
+<p>Standard RAG assumes retrieval is “good enough.”<br />
+In real systems, that assumption breaks quickly.</p>
+
+<p>This motivated me to explore <strong>Corrective RAG (c-RAG)</strong>.</p>
+
+<hr />
+
+<h2>What Is Corrective RAG (c-RAG)?</h2>
+
+<p>Corrective RAG extends standard RAG by introducing <strong>decision-making between retrieval and generation</strong>.</p>
+
+<p>Instead of blindly trusting retrieved documents, c-RAG:</p>
+
+<ul>
+  <li>Evaluates the relevance and sufficiency of retrieved context</li>
+  <li>Decides whether generation should proceed</li>
+  <li>Triggers corrective actions (e.g., web search) if needed</li>
+</ul>
+
+<p>At a high level, c-RAG treats retrieval as a <em>hypothesis</em>, not a fact.</p>
+
+<hr />
+
+<h2>High-Level Architecture</h2>
+
+<p>The guiding principle of my implementation is simple:</p>
+
+<blockquote>
+  <p>Generation should only happen if the system is confident in its context.</p>
+</blockquote>
+
+<h3>Standard RAG</h3>
+
+<div><div><pre><code>
+Query → Vector Retrieval → LLM → Answer
+
+</code></pre></div></div>
+
+<h3>Corrective RAG</h3>
+
+<div><div><pre><code>
+Query
+↓
+Vector Retrieval
+↓
+Retrieval Evaluation (LLM-as-Judge)
+↓
+Decision Node
+├─ If sufficient → Generate Answer
+└─ If insufficient → Web Search → Re-rank → Generate Answer
+
+</code></pre></div></div>
+
+<p>This decision node is the core improvement.</p>
+
+<hr />
+
+<h2>Key Components of My c-RAG Pipeline</h2>
+
+<h3>Vector Retrieval Layer</h3>
+
+<p>Documents are embedded and stored in a vector database.<br />
+Initial retrieval returns the top-k candidates.</p>
+
+<p>This layer focuses on <strong>recall</strong>, not trust.</p>
+
+<hr />
+
+<h3>Retrieval Evaluation (LLM as Judge)</h3>
+
+<p>After retrieval, the system evaluates the quality of the context before generation.</p>
+
+<p>Inputs:</p>
+<ul>
+  <li>User query</li>
+  <li>Retrieved documents</li>
+</ul>
+
+<p>The evaluator answers questions such as:</p>
+<ul>
+  <li>Are the retrieved documents relevant?</li>
+  <li>Is the information sufficient?</li>
+  <li>Is critical information missing?</li>
+</ul>
+
+<p>The evaluator does <strong>not</strong> generate the final answer.<br />
+Its only role is to <strong>judge the context</strong>.</p>
+
+<p>Typical outputs:</p>
+<ul>
+  <li><code>SUFFICIENT</code></li>
+  <li><code>INSUFFICIENT</code></li>
+</ul>
+
+<p>This simple step significantly improves reliability.</p>
+
+<hr />
+
+<h3>Conditional Routing (Correction Logic)</h3>
+
+<p>Based on the evaluator’s decision:</p>
+
+<p><strong>If context is sufficient</strong></p>
+<ul>
+  <li>Proceed directly to generation</li>
+  <li>Keep latency low</li>
+</ul>
+
+<p><strong>If context is insufficient</strong></p>
+<ul>
+  <li>Trigger a web search</li>
+  <li>Retrieve external information</li>
+  <li>Merge and re-rank context</li>
+  <li>Then generate the answer</li>
+</ul>
+
+<p>This prevents hallucinations when the local knowledge base is incomplete.</p>
+
+<hr />
+
+<h3>Web Search as a Corrective Tool</h3>
+
+<p>Web search is not always used — only when needed.</p>
+
+<p>This keeps the system:</p>
+<ul>
+  <li>Cost-aware</li>
+  <li>Fast for known queries</li>
+  <li>Reliable for open-world questions</li>
+</ul>
+
+<p>The system adapts dynamically instead of treating all queries equally.</p>
+
+<hr />
+
+<h2>Why This Design Matters</h2>
+
+<p>Through building and testing this system, several insights became clear.</p>
+
+<h3>Hallucinations Are Often Retrieval Failures</h3>
+
+<p>Most hallucinations were not model failures — they were <strong>context failures</strong>.</p>
+
+<p>c-RAG shifts responsibility from:</p>
+<blockquote>
+  <p>“The model should know better”</p>
+</blockquote>
+
+<p>to:</p>
+<blockquote>
+  <p>“The system should know when it does not know.”</p>
+</blockquote>
+
+<hr />
+
+<h3>Simple Decisions Can Have Large Impact</h3>
+
+<p>Even a binary retrieval gate (<code>sufficient</code> vs <code>insufficient</code>) dramatically improved output quality.</p>
+
+<p>A single well-placed decision node often matters more than complex prompts.</p>
+
+<hr />
+
+<h3>Cost Control Improves with Intelligence</h3>
+
+<p>Because corrective actions are conditional:</p>
+<ul>
+  <li>Easy queries stay cheap</li>
+  <li>Hard queries get more resources</li>
+  <li>Random questions do not trigger unnecessary validation</li>
+</ul>
+
+<hr />
+
+<h2>Example Behavior</h2>
+
+<p><strong>Query:</strong><br />
+<em>What is agentic architecture?</em></p>
+
+<p><strong>Local Knowledge Base:</strong><br />
+Contains only the Transformer paper.</p>
+
+<p><strong>System Behavior:</strong></p>
+<ol>
+  <li>Retrieval returns irrelevant documents</li>
+  <li>Evaluator flags context as insufficient</li>
+  <li>Web search is triggered</li>
+  <li>Updated context is merged</li>
+  <li>Answer is generated with proper grounding</li>
+</ol>
+
+<p>Without c-RAG, this would likely hallucinate.</p>
+
+<hr />
+
+<h2>Comparison With Other RAG Variants</h2>
+
+<ul>
+  <li><strong>Standard RAG:</strong> Assumes retrieval is correct</li>
+  <li><strong>Self-RAG:</strong> Focuses on self-critique during generation</li>
+  <li><strong>Corrective RAG (this project):</strong> Fixes problems <em>before</em> generation</li>
+</ul>
+
+<p>I intentionally focused on retrieval correctness, because once bad context enters the prompt, recovery becomes difficult.</p>
+
+<hr />
+
+<h2>Limitations and Future Work</h2>
+
+<p>This project is a foundation, not an endpoint.</p>
+
+<p>Planned improvements:</p>
+<ul>
+  <li>More granular retrieval scoring</li>
+  <li>Better evaluator prompt calibration</li>
+  <li>Caching evaluator decisions</li>
+  <li>Structured confidence metrics</li>
+  <li>Vision-RAG extension for document images</li>
+</ul>
+
+<hr />
+
+<h2>Final Thoughts</h2>
+
+<p>Corrective RAG has fundamentally changed how I approach building LLM systems.</p>
+
+<p>The core lesson is shifting focus from <em>making the model smarter</em> to <em>preventing the system from being confidently wrong</em>. Instead of treating retrieval as a perfect source of truth, c-RAG forces us to build systems that are aware of their own knowledge gaps.</p>
+
+<p>This project was a practical step in that direction. The complete implementation is available on <a href="https://github.com/sadhiin/cRag-application">GitHub</a> for those who want to explore the code.</p></template><template id="p-silent"><p>I rebuilt this site over the last few weeks — new design system, new
+information architecture, new templates. What I did not expect was that the
+most useful part of the exercise would have nothing to do with design.</p>
+
+<p>Rebuilding forced me to actually look at every page. And once I did, I found
+seven bugs. Not one of them had ever produced an error. <code>jekyll build</code> was
+green the whole time. No console exception, no failed deploy, no broken-link
+warning. The site was quietly wrong, and had been for months.</p>
+
+<p>That pattern is familiar. When I built a <a href="/posts/2025/12/corrective-rag/">Corrective RAG
+pipeline</a> last year, the
+lesson was that hallucinations are usually retrieval failures — the system
+proceeds confidently because nothing told it to stop. A static site has the
+same failure mode, just with less glamour attached.</p>
+
+<hr />
+
+<h2>The publications page listed zero publications</h2>
+
+<p>This is the one that stung.</p>
+
+<p>My <code>/publications/</code> page had a working layout, a heading, and no
+publications. The generator script that turns a spreadsheet into markdown
+files was writing this into every entry’s front matter:</p>
+
+<div><div><pre><code><span>collection</span><span>:</span> <span>manuscripts</span>
+</code></pre></div></div>
+
+<p><code>collection</code> is a Jekyll concept — it has to be the name of the collection,
+which is <code>publications</code>. The <code>books</code> / <code>manuscripts</code> / <code>conferences</code> grouping
+is a completely separate <code>category</code> field, which the page template reads to
+decide which section an entry belongs under.</p>
+
+<p>So every generated publication had a <code>collection</code> that meant nothing and no
+<code>category</code> at all. The template looped over the known categories, found
+nothing matching, and moved on. An empty page is a perfectly valid page.</p>
+
+<p>Two things came out of this:</p>
+
+<ol>
+  <li>The script now writes <code>collection: publications</code> plus a real <code>category</code>
+read from the source data.</li>
+  <li>The template lists anything uncategorised under <strong>Other</strong> instead of
+skipping it.</li>
+</ol>
+
+<p>The second fix matters more than the first. The first one fixes today’s bug;
+the second one makes the same class of bug <strong>visible</strong> next time instead of
+silent.</p>
+
+<blockquote>
+  <p>If your rendering code can drop a record, it will eventually drop a record.
+Make the fallback loud.</p>
+</blockquote>
+
+<hr />
+
+<h2>Every job on my CV rendered as a table</h2>
+
+<p>My CV had lines like this:</p>
+
+<div><div><pre><code><span>**Askturing.ai**</span> <span>\|</span> <span>*June 2025 - Present*</span>
+</code></pre></div></div>
+
+<p>I had escaped the pipe, which is exactly what you do when you want a literal
+<code>|</code> character. Kramdown looked at a line containing a pipe, decided it was
+looking at a GitHub-flavoured markdown table, and rendered each employer as
+its own one-row <code>&lt;table&gt;</code>.</p>
+
+<p>The escape was correct in isolation and wrong in context. There is no error
+here to catch — it is markdown doing precisely what markdown is specified to
+do, on input that looked fine to me.</p>
+
+<hr />
+
+<h2>The CV had eight <code>&lt;h1&gt;</code> elements</h2>
+
+<p>The same file used Setext-style headings:</p>
+
+<div><div><pre><code><span>Work experience
+======
+</span></code></pre></div></div>
+
+<p>Those <code>======</code> underlines produce <code>&lt;h1&gt;</code>, not <code>&lt;h2&gt;</code>. Under a layout that
+already emits the page title as an <code>&lt;h1&gt;</code>, the CV shipped with eight of them.</p>
+
+<p>Nothing breaks. The page looks right. But document outline is what screen
+readers navigate by, and it is one of the few structural signals search
+engines still read literally. Every page on the site now has exactly one
+<code>&lt;h1&gt;</code>, and that is now something I check rather than assume.</p>
+
+<hr />
+
+<h2>Two buttons that went nowhere</h2>
+
+<p>A “View Markdown CV” button pointed at `` — the site root.
+Click it, land on the homepage. It looked like a working button because it
+<em>was</em> a working link; it just pointed at the wrong place.</p>
+
+<p>A second button offered a PDF download at a path where no PDF had ever
+existed. The fix was not to add the file — it was to render the button only
+when the file is actually present. Now it appears on its own the day I drop a
+PDF in, and cannot 404 in the meantime.</p>
+
+<blockquote>
+  <p>A link that 404s tells you something is wrong. A link that silently goes
+to the wrong page tells you nothing.</p>
+</blockquote>
+
+<hr />
+
+<h2>A theme toggle that referenced an undefined variable</h2>
+
+<p>Buried in the inherited JavaScript:</p>
+
+<div><div><pre><code><span>return</span> <span>(</span><span>userPref</span> <span>&amp;&amp;</span> <span>userPref</span><span>(</span><span>"</span><span>(prefers-color-scheme: dark)</span><span>"</span><span>).</span><span>matches</span><span>)</span>
+  <span>?</span> <span>"</span><span>dark</span><span>"</span> <span>:</span> <span>"</span><span>light</span><span>"</span><span>;</span>
+</code></pre></div></div>
+
+<p><code>userPref</code> is never defined anywhere in that file. Referencing an undeclared
+identifier throws a <code>ReferenceError</code> — the <code>&amp;&amp;</code> guard does not save you,
+because evaluating the left-hand side is itself the thing that throws. Ten
+lines below, the same file correctly uses <code>window.matchMedia</code> for the same
+purpose.</p>
+
+<p>This never surfaced because the function was only reachable on one code path
+I had not exercised. Dead-ish code is still code, and it will eventually stop
+being dead.</p>
+
+<hr />
+
+<h2>A link colour that failed contrast</h2>
+
+<p>The accent colour I picked for body links measured <strong>4.04:1</strong> against the
+page background. WCAG AA wants 4.5:1 for body text. Close enough to look
+completely fine, far enough to fail.</p>
+
+<p>Worse, the visited-link colour was <em>lightening</em> the accent against a
+light background, landing at 2.93:1 — a state that could never reach AA no
+matter how I tuned it.</p>
+
+<p>Fixes: drop the accent’s lightness by 3% (<code>#C4571F</code> → <code>#B24F1C</code>, same hue and
+saturation) to reach 4.75:1, and darken the visited colour instead of
+lightening it, which takes it to 7.88:1.</p>
+
+<p>The lesson is that contrast is arithmetic, not taste. I cannot eyeball a
+ratio, and neither can you. It takes ten seconds to measure and I had spent
+months not measuring.</p>
+
+<hr />
+
+<h2>What these have in common</h2>
+
+<p>Sorting through them afterwards, the seven bugs fall into two buckets:</p>
+
+<p><strong>Wrong-but-valid input.</strong> The escaped pipe, the Setext headings, the
+<code>collection: manuscripts</code>. In each case I wrote something the tool accepted
+and interpreted differently than I meant. No validator will catch these,
+because there is nothing invalid about them.</p>
+
+<p><strong>Never-executed paths.</strong> The undefined variable, the button pointing at the
+site root, the missing PDF. Code and links that nobody had walked in the
+specific way needed to notice.</p>
+
+<p>Neither bucket produces an error, which means neither bucket is caught by
+“does it build?” — the only check I was actually running.</p>
+
+<p>What I do differently now:</p>
+
+<ul>
+  <li><strong>Check the output, not the build.</strong> After every build I now crawl the
+rendered site: every route returns 200, every internal link resolves, every
+page has exactly one <code>&lt;h1&gt;</code>. That crawl is what found four of these seven.</li>
+  <li><strong>Make fallbacks visible.</strong> An “Other” bucket beats a <code>continue</code>. A button
+that hides itself beats a button that 404s.</li>
+  <li><strong>Measure the things that are numbers.</strong> Contrast ratios, heading counts,
+link counts. If it can be counted, do not eyeball it.</li>
+</ul>
+
+<p>None of this is sophisticated. It is the static-site equivalent of the
+<a href="/posts/2025/12/corrective-rag/">c-RAG</a> decision node: put
+one cheap check between “I produced something” and “I shipped it,” and
+insist the system tell you when it does not know.</p>
+
+<p>The full rebuild — design system, layouts, information architecture — is
+documented in the repo. But the redesign was the excuse. Looking at every
+page was the actual work.</p></template>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><path class="st x probe" d="M0 0"/></svg>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)');
+const rnd=s=>()=>((s=Math.imul(s^s>>>15,2246822519)+0x6D2B79F5|0)>>>0)/4294967296;
+/* stitch field. Every pattern is made of the same stitches, so changing pattern moves them from one to the next.
+   settle: loose threads become rows; lotus: turning nakshi kantha flowers; wave: rows of cloth moving; search: stitches turn to a query, which ties itself to the nearest five */
+/* a problem, as one long knotted thread: a scribble whose loops drift, change size and turn back on themselves */
+const tangle=(rx,ry,loops,seed,ds)=>{const R=rnd(seed);R();const a=[0,1,2,3,4].map(()=>R()*6.283),n=loops*70,P=[];let lx,ly,left=0;for(let i=0;i<=n;i++){const u=i/n,h=u*6.283*loops,g=h+1.9*Math.sin(h*.17+a[3]),q=.4+.2*Math.sin(h*.37+a[2]);let w=Math.min(1,u/.1,(1-u)/.1);w=w*w*(3-2*w);const e=u<.5?-1:1,
+X=rx*(e*(1-w)+w*(.5*Math.sin(h*.23+a[0])+q*Math.cos(g))),Y=ry*w*(.4*Math.sin(h*.31+a[1])+(q+.06)*Math.sin(g+.5*Math.sin(h*.11+a[4])));
+if(!i){P.push(X,Y);lx=X;ly=Y;continue}let d=Math.hypot(X-lx,Y-ly);while(left+d>=ds){const k=(ds-left)/d;lx+=(X-lx)*k;ly+=(Y-ly)*k;P.push(lx,ly);d=Math.hypot(X-lx,Y-ly);left=0}left+=d;lx=X;ly=Y}for(let q=0;q<14;q++)for(let i=2;i<P.length-2;i++)P[i]+=((P[i-2]+P[i+2])/2-P[i])*.6;return P};
+/* the work: pull the thread, hit a snag, ease back, carry on. A solved tangle is laid down as a row of stitches, and the next one comes in. */
+function problem(W,H,keep){const small=W<700,rx=small?W*.4:Math.min(W*.27,400),rows0=5,gapY=small?13:15,cy=(H-rows0*gapY)*.5+4,ry=cy*.98,ds=8,cx=small?W*.5:W*.4;
+const K=keep||{seed:11,rows:3,phase:'pull',a:0,frac:1,v:0,snag:0,next:0,mx:0,my:0,mf:0};const load=()=>{K.P=tangle(rx,ry,small?8:12,K.seed,ds);K.N=K.P.length/2;K.f=K.frac*K.N};load();const SN=[.76,.5,.24];
+K.pull=px=>{if(K.phase!='pull')return;K.f=Math.min(K.N,K.f-px*5/ds);K.snag=0};
+K.step=(dt,px,py)=>{const on=px>-900;if(on){if(K.mf<.02){K.mx=px;K.my=py}K.mx+=(px-K.mx)*.18;K.my+=(py-K.my)*.18}K.mf+=((on?1:0)-K.mf)*.08;if(!dt)return;
+if(K.phase=='in'){K.a+=dt/2.4;if(K.a>=1){K.phase='pull';K.v=0;K.next=0}}
+else if(K.phase=='pull'){const full=K.N/15;K.snag=Math.max(0,K.snag-dt);K.v+=((K.snag?-.16:1)*full-K.v)*Math.min(1,dt*(K.snag?7:1.6));K.f-=K.v*dt;const z=K.f/K.N;if(K.next<3&&z<SN[K.next]){K.snag=.95;K.next++}if(K.f<=1){K.f=0;K.phase='hold';K.a=0}}
+else if(K.phase=='hold'){K.a+=dt/.7;if(K.a>=1){K.phase='lay';K.a=0}}
+else{K.a+=dt/1.2;if(K.a>=1){K.rows=Math.min(rows0,K.rows+1);K.seed+=17;K.frac=1;load();K.phase='in';K.a=0}}K.frac=K.f/K.N};
+K.draw=(x,cs,ground,t,g)=>{const lw=(small?2.6:3.1)*Math.sqrt(g),ease=k=>1-Math.pow(1-k,3),lay=K.phase=='lay'?K.a*K.a*(3-2*K.a):0,full=K.rows==rows0,slot=i=>H-10-i*gapY;x.strokeStyle=x.fillStyle=cs.color;x.lineCap='round';x.lineJoin='round';
+/* cloth so far */
+const seam=(y,o,k)=>{const dot=M.stitch=='dot',on=dot?.1:11*g,off=(dot?9:9)*g;x.lineWidth=(dot?4.2*Math.sqrt(g):lw)*(1-.14*k);x.setLineDash([on+(1-k)*off,off*k]);x.lineDashOffset=o;x.beginPath();x.moveTo(-20,y);x.lineTo(W+20,y);x.stroke();x.setLineDash([])};
+for(let i=0;i<K.rows;i++)seam(slot(i)+(full?lay*gapY:0),((K.rows-i)%2)*10*g,1);
+if(K.phase=='lay'||K.phase=='hold'){const y1=slot(full?rows0-1:K.rows);seam(cy+(y1-cy)*lay,0,lay);return}
+const f=K.f,k=Math.max(.16,Math.pow(f/K.N,.42)),sh=K.phase=='in'?-(1-ease(K.a))*(cx+rx*1.3):0,ox=cx+sh,n=Math.floor(f),B=Math.min(46,n),X=[-30],Y=[cy],ex=ox+rx*k,wob=1.6;
+for(let i=0;i<=n&&i<K.N;i++){let a=ox+K.P[2*i]*k+wob*Math.sin(t*.8+i*.031),b=cy+K.P[2*i+1]*k+wob*Math.cos(t*.7+i*.027);if(K.mf>.02){const dx=a-K.mx,dy=b-K.my,d=Math.hypot(dx,dy)||1,p=K.mf*30*Math.exp(-d*d/9000);a+=dx/d*p;b+=dy/d*p}const e=(i-(n-B))/B;if(e>0&&f<K.N-1){const w=e*e*(3-2*e);a+=(ex-(n-i)*5-a)*w;b+=(cy-b)*w}if(i<16){let w=1-i/16;w*=w;b+=(cy-b)*w}X.push(a);Y.push(b)}
+const end=ex+52+(K.N-f)*ds;X.push(ex+4,Math.min(end,W+40));Y.push(cy,cy);
+/* later loops pass over earlier ones, with a sliver of cloth showing at each crossing */
+const seg=7,line=(i,j)=>{x.beginPath();x.moveTo(X[i],Y[i]);for(let q=i+1;q<=j;q++)x.lineTo(X[q],Y[q]);x.stroke()};
+for(let i=0;i<X.length-1;i+=seg){const j=Math.min(X.length-1,i+seg);if(j-i>2){x.lineCap='butt';x.strokeStyle=ground;x.lineWidth=lw+5;line(i+1,j)}x.lineCap='round';x.strokeStyle=cs.color;x.lineWidth=lw;line(i,j)}
+if(end<W+40){x.save();x.translate(end,cy);x.beginPath();x.moveTo(-3,0);x.bezierCurveTo(0,-4.6,16,-4,44,0);x.bezierCurveTo(16,4,0,4.6,-3,0);x.fill();x.strokeStyle=ground;x.lineWidth=1.8;x.beginPath();x.moveTo(3,0);x.lineTo(12,0);x.stroke();x.restore()}};
+return K}
+const M={hero:'untangle',speed:1,size:1,stitch:'dash',needle:true,charts:true,glide:true,links:true};let still=false;
+function cloth(cv,hero){const x=cv.getContext('2d'),A={},B={};let S=[],W=0,H=0,run=0,px=-999,py=-999,seen=true,t=0,last=0,span=0,g=0,cur=hero?M.hero:'rows',old=null,mix=1,qx=0,qy=0,K=null,drag=null;
+function build(force){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width||force!==true&&r.width==W&&r.height==H)return;W=r.width;H=r.height;g=M.size;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+const R=rnd(71),gx=(W<700?17:21)*g,gy=(W<700?13:15)*g,n=Math.ceil(W/gx)+3;span=n*gx;S=[];
+for(let j=0,y=gy;y<H-4;y+=gy,j++){const v=8+R()*5;for(let i=0;i<n;i++)S.push({x:i*gx+(j%2)*gx/2,v,y:y+(R()-.5)*1.4,ox:(R()-.5)*30*g,oy:(R()-.5)*34*g,a:(R()-.5)*Math.PI*2.1,b:(R()-.5)*.09,l:gx*.3+R()*1.6,p:hero&&!calm.matches?1.5:1,q:0,w:R()*6.3,s:null})}
+/* flower slots, matched to stitches by how far across they are */
+const c=Math.max(1,Math.round(W/(H*1.08))),rad=Math.min(H/2,W/c/2)*.97/1.14,cell=c*Math.PI*rad*rad/S.length,al=Math.max(gx*.92,Math.sqrt(cell/.7)),gap=Math.max(gy*.86,Math.sqrt(cell*.7)),F=[];
+for(let f=0;f<c;f++)for(let q=gap*.8,k=0;q<=rad;q+=gap,k++){const m=Math.max(3,Math.floor(6.2832*q/al));for(let i=0;i<m;i++){const h=i/m*6.2832;F.push({cx:(f+.5)*W/c,r:q,h,d:k%2?1:-1,f:f%2?1:-1,x:(f+.5)*W/c+q*Math.cos(h)})}}
+S.sort((a,b)=>a.x-b.x);while(F.length>S.length)F.splice(R()*F.length|0,1);F.sort((a,b)=>a.x-b.x);const e=S.length/F.length;F.forEach((f,i)=>S[Math.floor(i*e)].s=f);if(hero){K=problem(W,H,K);if(calm.matches){K.f=K.N*.42}}draw();kick()}
+function pos(k,s,o){const f=1-s.p;o.l=s.l;
+if(k=='lotus'){const c=s.s;if(!c){o.x=s.x;o.y=s.y;o.a=0;o.l=0;return}const h=c.h+t*.11*c.d,ph=8*(h-t*.05*c.f),q=c.r*(1+.14*Math.cos(ph)),dq=-c.r*1.12*Math.sin(ph),C=Math.cos(h),N=Math.sin(h);o.x=c.cx+q*C;o.y=H/2+q*N;o.a=Math.atan2(dq*N+q*C,dq*C-q*N)+f*1.1;return}
+if(k=='search'){const m=.75;o.x=s.x+s.ox*m;o.y=s.y+s.oy*m;const dx=qx-o.x,dy=qy-o.y,w=Math.exp(-(dx*dx+dy*dy)/26000),b=Math.atan2(dy,dx);let d=(b-s.a)%Math.PI;if(d>Math.PI/2)d-=Math.PI;if(d<-Math.PI/2)d+=Math.PI;o.a=s.a+d*Math.min(1,w*1.5)+Math.sin(t*.55+s.w)*.12;return}
+const X=((s.x+(k=='rows'?0:t*s.v))%span+span)%span-21*g;
+if(k=='wave'){const y=s.y,z=X*.0085+t*.55+y*.012,e=15*Math.sin(t*.13+1)+17;o.x=X;o.y=y+Math.sin(z)*e*.6;o.a=Math.atan(Math.cos(z)*e*.6*.0085)+f*1.1+s.b;return}
+if(k=='rows'){o.x=X;o.y=s.y;o.a=f*Math.sin(s.x*.05+s.y*.09)*1.1+s.b;return}
+const u=X/W,j=Math.pow(Math.max(0,1-u*1.18+.16*Math.sin(s.y/H*5+1)),1.25),m=j*s.p;o.x=X+s.ox*m;o.y=s.y+s.oy*m;o.a=s.a*Math.min(1,j*1.3)*s.p+Math.sin(t*.55+s.w)*.16*Math.min(1,m)+s.b}
+function draw(){x.clearRect(0,0,W,H);x.globalAlpha=1;x.lineCap='round';const cs=getComputedStyle(cv);
+if(hero&&(cur=='untangle'||mix<1&&old=='untangle')){const w=mix<.5?old:cur;if(mix<1)x.globalAlpha=Math.abs(mix-.5)*2;if(w=='untangle'){K.draw(x,cs,getComputedStyle(cv.closest('.red')).backgroundColor,t,g);return}field(cs,w,1);return}field(cs,cur,mix<1?mix*mix*(3-2*mix):1)}
+function field(cs,cur,e){const P=[],dot=M.stitch=='dot',cross=M.stitch=='cross',near=[];
+if(cur=='search'||old=='search'){const on=px>-900;const tx=on?px:W*(.5+.36*Math.sin(t*.3)),ty=on?py:H*(.5+.32*Math.sin(t*.47+1.1)),z=calm.matches?1:.07;qx+=(tx-qx)*z;qy+=(ty-qy)*z}
+for(const s of S){pos(cur,s,A);if(e<1&&old){pos(old,s,B);let d=(A.a-B.a)%Math.PI;if(d>Math.PI/2)d-=Math.PI;if(d<-Math.PI/2)d+=Math.PI;A.x=B.x+(A.x-B.x)*e;A.y=B.y+(A.y-B.y)*e;A.a=B.a+d*e;A.l=B.l+(A.l-B.l)*e}
+if(A.l<.4)continue;if(cur=='search'&&e==1){const d=(A.x-qx)**2+(A.y-qy)**2;if(near.length<5||d<near[4][0]){near.push([d,A.x,A.y]);near.sort((a,b)=>a[0]-b[0]);near.length>5&&near.pop()}}
+if(dot){P.push(A.x,A.y,A.x+.01,A.y);continue}const l=cross?A.l*.62:A.l,a=cross?A.a+.785:A.a,q=Math.cos(a)*l,z=Math.sin(a)*l;P.push(A.x-q,A.y-z,A.x+q,A.y+z);if(cross)P.push(A.x+z,A.y-q,A.x-z,A.y+q)}
+const lw=(dot?4.4:cross?1.7:2.1)*Math.sqrt(g);
+for(const o of[1.6,0]){x.strokeStyle=o?cs.outlineColor:cs.color;x.lineWidth=lw;x.beginPath();for(let i=0;i<P.length;i+=4){x.moveTo(P[i]+o*.4,P[i+1]+o);x.lineTo(P[i+2]+o*.4,P[i+3]+o)}x.stroke()}
+if(near.length){x.lineWidth=3;x.setLineDash([11,8]);x.beginPath();for(const n of near){x.moveTo(qx,qy);x.lineTo(n[1],n[2])}x.stroke();x.setLineDash([]);x.fillStyle=cs.color;x.beginPath();for(const n of near){x.moveTo(n[1]+4,n[2]);x.arc(n[1],n[2],4,0,6.3)}x.moveTo(qx+8,qy);x.arc(qx,qy,8,0,6.3);x.fill()}}
+function step(now){const dt=Math.min(.05,(now-last)/1000||0),k=Math.min(2,dt*60||1),go=hero&&!still&&M.speed>0;last=now;if(go)t+=dt*M.speed;if(mix<1)mix=Math.min(1,mix+dt/1.3);let m=0;if(hero&&cur=='untangle'){K.step(go?dt*M.speed:0,px,py);m=K.mf>.02&&K.mf<.98||px>-900?1:0;if(mix==1){draw();run=(m||go)&&seen&&cv.isConnected?requestAnimationFrame(step):0;return}}
+for(const s of S){const dx=s.x-px,dy=s.y-py,f=Math.exp(-(dx*dx+dy*dy)/15000);s.q+=(1-f-s.p)*.035*k;s.q*=Math.pow(.74,k);s.p+=s.q*k;m=Math.max(m,Math.abs(s.q),Math.abs(1-f-s.p)*.2)}
+draw();run=(m>.002||go||mix<1||cur=='search'&&px>-900)&&seen&&cv.isConnected?requestAnimationFrame(step):0}
+function kick(){if(!run&&!calm.matches&&S.length){last=performance.now();run=requestAnimationFrame(step)}}
+const mv=e=>{const r=cv.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;kick()};cv.addEventListener('pointermove',e=>{if(drag!=null&&K&&cur=='untangle'){K.pull(e.clientX-drag);drag=e.clientX}mv(e)});cv.addEventListener('pointerdown',e=>{mv(e);if(hero&&cur=='untangle'&&!calm.matches){drag=e.clientX;cv.setPointerCapture(e.pointerId);cv.classList.add('held')}});
+for(const n of['pointerup','pointercancel','pointerleave'])cv.addEventListener(n,e=>{drag=null;cv.classList.remove('held');if(n!='pointerup'||e.pointerType!='mouse')px=py=-999;kick()});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)kick()}).observe(cv);new ResizeObserver(build).observe(cv);
+addEventListener('tint',()=>{if(!cv.isConnected)return;const w=hero?M.hero:'rows';if(hero){const h=$('#hint');if(h)h.hidden=w!='untangle'||calm.matches;cv.style.cursor=w=='untangle'&&!calm.matches?'':'auto'}if(w!=cur){old=cur;cur=w;mix=calm.matches?1:0;for(const s of S)s.p=1}if(M.size!=g)build(true);draw();kick()});
+build();qx=W/2;qy=H/2;if(hero)dispatchEvent(new Event('tint'));return kick}
+/* one thread sews the page together as you scroll; scrolling back unpicks it */
+let sewn=null;
+function runner(){const g=$('#run'),v=$('#view');if(!g)return;let P=[],L=0,C=[],top=0,cur=0,raf=0,knots=[];const kg=$('.kn',g);const line=$('path',g),nd=$('g',g);
+const at=l=>{let a=0,b=P.length-1;while(b-a>1){const m=a+b>>1;P[m].l<l?a=m:b=m}const p=P[a],q=P[b],k=(l-p.l)/(q.l-p.l||1);return[p.x+(q.x-p.x)*k,p.y+(q.y-p.y)*k]};
+function build(){const col=$('.job>div',v);if(!col||innerWidth<821){P=[];return}const o=v.getBoundingClientRect(),X=col.getBoundingClientRect().left-o.left-48,H=v.offsetHeight+$('#foot').offsetTop-v.offsetTop-v.offsetHeight;top=$('header',v).offsetHeight;
+const stops=$$('.job h3,.ask h2,.essay h3',v).map(e=>{const r=e.getBoundingClientRect();return r.top-o.top+Math.min(r.height,48)/2});P=[];let l=0,s=0;knots=stops.map((y,i)=>({y,x:0,p:0,P:tangle(17,15,4,31+i*7,3)}));const add=(x,y)=>{const p=P[P.length-1];if(p)l+=Math.hypot(x-p.x,y-p.y);P.push({x,y,l,m:Math.max(p?p.m:0,y)})},wx=y=>X+9*Math.sin((y-top)/150);
+for(let y=top;y<=H;y+=6){add(wx(y),y);if(s<stops.length&&y>=stops[s]){const q=knots[s++];q.x=wx(y);q.l=l}}L=l;
+kg.innerHTML=knots.map(()=>'<path/>').join('');
+C=[];for(let q=2;q+11<L;q+=20){const a=at(q),b=at(q+5.5),c=at(q+11);C.push(`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}L${c[0].toFixed(1)} ${c[1].toFixed(1)}`)}
+if(calm.matches){line.setAttribute('d',C.join(''));nd.style.display='none';knots.forEach(k=>k.p=1)}else{cur=Math.min(cur,L);knots.forEach(k=>k.p=cur>k.l?1:0);paint();go()}tie()}
+function tie(){[...kg.children].forEach((e,i)=>{const k=knots[i],q=1-k.p;if(k.p>=1){e.setAttribute('d','');return}const n=Math.floor(k.P.length/2*q),z=.35+.65*Math.sqrt(q);let d='';for(let j=0;j<n;j++)d+=(j?'L':'M')+(k.x+k.P[2*j+1]*z).toFixed(1)+' '+(k.y+k.P[2*j]*z).toFixed(1);e.setAttribute('d',d?d+`L${k.x.toFixed(1)} ${(k.y+17*z).toFixed(1)}`:'');e.classList.toggle('on',k.p>0)})}
+const goal=()=>{const y=scrollY-v.offsetTop+innerHeight*.62;if(y<=top)return 0;let a=0,b=P.length-1;while(b-a>1){const m=a+b>>1;P[m].m<y?a=m:b=m}return P[b].l};
+function paint(){cur=Math.min(cur,L);line.setAttribute('d',C.slice(0,Math.round(cur/20)).join(''));if(cur<4){nd.style.display='none';return}nd.style.display='';const e=at(cur),f=at(Math.max(0,cur-5));nd.setAttribute('transform',`translate(${e[0].toFixed(1)} ${e[1].toFixed(1)}) rotate(${(Math.atan2(e[1]-f[1],e[0]-f[0])*57.3).toFixed(1)})`)}
+function tick(){raf=0;if(!g.isConnected||!P.length)return;const d=goal()-cur;cur+=Math.abs(d)<.4?d:d*.13;let busy=0;for(const k of knots){const w=cur>k.l-6?1:0;if(k.p!=w){k.p=w>k.p?Math.min(1,k.p+.022):Math.max(0,k.p-.06);busy=1}}paint();if(busy)tie();if(Math.abs(d)>.4||busy)raf=requestAnimationFrame(tick)}
+function go(){if(!raf&&!calm.matches&&P.length)raf=requestAnimationFrame(tick)}
+const ro=new ResizeObserver(()=>g.isConnected?build():ro.disconnect());ro.observe(v);build();cur=calm.matches?0:P.length?goal():0;if(P.length&&!calm.matches)paint();return go}
+/* charts: one stitch per unit */
+const sew=(n,ok,cols=20,from)=>{const F=from||{n,ok},N=Math.max(n,F.n),all=Math.ceil(N),R=rnd(all+3),rows=Math.ceil(N/cols),bad=[],J=[];while(bad.length<Math.max(n-ok,F.n-F.ok))  {const i=R()*all|0;bad.includes(i)||bad.push(i)}const b1=new Set(bad.slice(0,Math.round(n-ok))),b0=new Set(bad.slice(0,Math.round(F.n-F.ok)));let h='';
+for(let i=0;i<all;i++){const lo=(R()<.5?1:-1)*(.65+R()*.85),st=(R()-.5)*.1,on=i<n,was=i<F.n,x=(i%cols)*15+2.5,y=(i/cols|0)*13+7,w=n-i<1&&on?5:10,t=b1.has(i)?lo:st,f=b0.has(i)?lo:st,ch=from&&(on!=was||b1.has(i)!=b0.has(i));h+=`<path class="st${b1.has(i)?' x':''}" d="M${x} ${y}h${w}" style="transform:rotate(${t.toFixed(2)}rad)${on?'':' scale(0)'}"${ch?` data-f="${f.toFixed(2)},${was?1:0},${b0.has(i)?1:0}"`:''}/>`}
+return`<svg class="sq" viewBox="0 0 ${cols*15} ${rows*13+2}" aria-hidden="true">${h}</svg>`};
+const pair=(a,b,x,y,cap)=>`<figure><div class="pair"><div><b>${a}</b>${x}</div><div class="after" data-a="${a}" data-b="${b}"><b><span aria-hidden="true">${b}</span><span class="vh">${b}</span></b>${y}</div></div><figcaption class="s">${cap}</figcaption></figure>`;
+/* the final state is what is in the page; the animation only runs from "before" up to it, once, when you reach it */
+const ease='cubic-bezier(.2,.8,.2,1)';
+function loosen(svg,step,dur){const c=getComputedStyle(document.documentElement),lo=c.getPropertyValue('--loose');return $$('[data-f]',svg).map((p,i)=>{const[f,was,b]=p.dataset.f.split(',').map(Number),k=[{transform:`rotate(${f}rad) scale(${was})`}, {transform:p.style.transform.includes('scale')?p.style.transform:p.style.transform+' scale(1)'}];if(b){k[0].stroke=getComputedStyle($('.probe')).stroke;k[1].stroke=getComputedStyle(p).stroke}const a=p.animate(k,{duration:dur,delay:i*step,easing:ease,fill:'backwards'});a.pause();return a})}
+function reveal(){if(calm.matches||!M.charts)return;$$('.after').forEach(el=>{const sp=$('b span',el),{a,b}=el.dataset,va=parseFloat(a),vb=parseFloat(b),suf=b.replace(/[\d.]/g,''),dec=(b.split('.')[1]||'').replace(/\D/g,'').length;let an=null,done=false;
+const io=new IntersectionObserver(([e])=>{if(!el.isConnected)return io.disconnect();if(e.isIntersecting&&!an){const n=$$('[data-f]',el).length;an=loosen(el,Math.min(26,900/n),620);sp.textContent=a}
+if(e.intersectionRatio>=.75&&an&&!done){done=true;io.disconnect();an.forEach(x=>x.play());const t0=performance.now(),D=1300;(function c(t){const k=Math.min(1,Math.max(0,(t-t0)/D)),q=1-Math.pow(1-k,3);sp.textContent=k<1?Math.round(va+(vb-va)*q)+suf:b;if(k<1)requestAnimationFrame(c)})(t0)}},{threshold:[0,.75]});io.observe(el)})}
+const line=(d)=>`<path class="st" d="${d}" stroke-dasharray="11 9"/>`;
+const X={cite:()=>pair('62%','88%',sew(100,62),sew(100,88,20,{n:100,ok:62}),'Out of 100 citations, before and after. A straight stitch points to the right place in the document; a loose one doesn’t.'),
+tok:()=>pair('208k','104.5k',sew(208,208,26),sew(104.5,104.5,26,{n:208,ok:208}),'Tokens for one query, before and after. Each stitch is a thousand tokens.'),
+sign:()=>pair('100','170',sew(100,100).replace(/300 \d+"/,'300 119"'),sew(170,170,20,{n:100,ok:100}),'Sign-ups before and after self-serve onboarding, with the starting level set to 100.'),
+flow:()=>`<figure><div class="flow"><svg class="wide" viewBox="0 0 900 210" role="img" aria-label="Question, search, then a check. Enough context goes to the answer; otherwise a web search comes first.">${line('M92 60H196')}${line('M280 60H374')}<g class="ry">${line('M560 60H770')}</g><g class="rn">${line('M466 82V164H590')}${line('M700 164H822V82')}</g><text x="0" y="66">Question</text><text x="210" y="66">Search</text><text x="388" y="66">Is this enough?</text><text x="786" y="66">Answer</text><text x="604" y="170">Search web</text></svg><svg class="tall" viewBox="0 0 320 330" role="img" aria-label="Question, search, then a check. Enough context goes to the answer; otherwise a web search comes first.">${line('M8 28V72')}${line('M8 108V152')}<g class="ry">${line('M8 188V290')}</g><g class="rn">${line('M130 170H196V212')}${line('M196 246V310H78')}</g><text x="0" y="18">Question</text><text x="0" y="96">Search</text><text x="0" y="176">Is this enough?</text><text x="152" y="235">Search web</text><text x="0" y="316">Answer</text></svg></div><div class="sw" role="group" aria-label="What the search found"><button data-r="y" aria-pressed="true">It found enough</button><button data-r="n" aria-pressed="false">It didn’t</button></div></figure>`};
+/* content */
+const J=[
+{id:'askturing',g:0,n:'AskTuring',o:'Questions and answers for financial auditors',l:'Auditors ask questions about long financial documents. I led the team that built the answering system, and more than 100 auditors use it.',f:'cite',y:'2026',role:'Applied AI Engineer L2',when:'June 2025 to March 2026',st:'LangGraph, vision-language models, Dramatiq, Redis',
+t:[['Reading the page','Retrieval used to run on OCR text, and 62% of citations were accurate. We moved it to vision-language models with layout-aware embeddings. Accuracy rose to 88%.'],['Sending less','I cut what reaches the model with adaptive chunking, context pruning and query-aware ranking.','tok'],['Keeping it running','More than 300 question jobs run at once in a queue that keeps each customer separate, so no one waits behind someone else’s batch. We also measured retrieval precision and answer quality continuously.']],add:'a screenshot you’re allowed to share. Check the token figure too: your CV says 41.6% less, but 208k to 104.5k is about 50%.'},
+{id:'inument',g:0,n:'Inument',o:'Interview scores with their evidence',l:'An AI hiring platform. When it scores a candidate, it shows the words in the interview that led to the score.',f:'sign',y:'Now',role:'Mid-AI Engineer',when:'April 2026 to now',st:'LLM evaluation, Stripe, AppSumo webhooks',
+t:[['Scores you can question','Every score is tied to evidence in the interview transcript, and each organization sets its own rubric and criteria.'],['Letting people in','I built self-serve onboarding from end to end, with duplicate-account checks and verification links that expire after 30 minutes. Sign-ups rose 70%.'],['Billing and compliance','I built the Stripe billing and the AppSumo integration, and delivered the GDPR and NYC Local Law 144 work for AI hiring evaluation.']],add:'a screenshot you’re allowed to share.'},
+{id:'crag',g:0,n:'Corrective RAG',o:'Checks what it found before it answers',l:'Most RAG systems answer even when the search came back with the wrong pages. This one checks first, and searches the web if it needs to.',f:'flow',y:'2025',role:'Personal project',when:'December 2025',st:'Vector search, LLM as judge, web search',
+t:[['How it behaves','I asked it about agentic architecture when its only document was the Transformer paper. It saw that the paper wasn’t enough, searched the web, and answered from that.'],['What it costs','The extra search only runs when it’s needed, so easy questions stay cheap.']],repo:'https://github.com/sadhiin/cRag-application',add:'a measured comparison with standard RAG.'},
+{id:'easyquery',n:'EasyQuery',o:'Ask a SQL database questions in plain English',y:'2025',st:'FastAPI, LangChain, SQLAlchemy, PostgreSQL',l:'It turns a question into SQL, runs it, and gives the result back in words, so people who don’t write SQL can use their own data.'},
+{id:'deepcrawl',n:'DeepCrawl-Chat',o:'Crawl a website, then ask it questions',y:'2025',st:'FastAPI, LangChain, FAISS, Redis, Docker',l:'It crawls the sites you choose, builds a knowledge base from them and answers questions from it.'},
+{id:'youtube',n:'YouTube summarizer',o:'Search inside a video and ask about it',y:'2025',st:'FastAPI, Streamlit, FAISS, Groq',l:'It downloads and transcribes a video, writes a summary, and lets you search or chat with what was said.'},
+{id:'medichat',n:'MediChat',o:'Medical questions, answered from a knowledge base',y:'2024',st:'Llama-2, FastAPI, LangChain',l:'A chatbot on Llama-2 7B that answers from a medical knowledge base and can trace each answer to a document.'},
+{id:'spectra',n:'SpectraClassify',o:'Train an image classifier without code',y:'2023',st:'TensorFlow, Flask, GitHub Actions',l:'Upload images in the browser and train a model on them. It’s also a Python package on PyPI.'},
+{id:'kidney',n:'Kidney scan classifier',o:'Tumors and stones, with a repeatable pipeline',y:'2023',st:'TensorFlow, DVC, DagsHub',l:'A medical image classifier with versioned data and automated training and deployment.'},
+{id:'emotion',n:'Emotion recognition',o:'Facial expressions in real time',y:'2023',st:'TensorFlow, OpenCV, Flask',l:'A custom model served through a Flask API and a web page.'},
+{id:'aig',n:'AIG',o:'A career site for AIUB students',y:'2023',st:'ASP.NET, C#, Entity Framework',l:'Resume building, job search and networking for students at my university.'},
+{id:'podcast',n:'Podcast app',o:'Find, manage and play podcasts',y:'2023',st:'PHP, JavaScript, Bootstrap',l:'A full-stack web app on a LAMP stack.'},
+{id:'fashion',n:'Fashion recommender',o:'Finds clothes that look alike',y:'2022',st:'TensorFlow, Scikit-learn, Streamlit',l:'ResNet-50 describes each image, and nearest neighbours finds similar ones.'},
+{id:'runner',n:'Endless runner',o:'A small 2D game in C++ and OpenGL',y:'2022',st:'C++, freeglut',l:'A side-scrolling runner written from scratch.'}];
+const B=[{id:'silent',t:'Silent failures I found while rebuilding this site',d:'August 2026',x:'A full redesign surfaced seven bugs on this site. Every one of them built clean, rendered without an error, and had been live for months.'},{id:'crag',t:'Implementing Corrective RAG for more reliable LLM systems',d:'December 2025',x:'Standard RAG assumes retrieval worked. c-RAG adds a decision node that judges the retrieved context first, and only then generates.'}];
+const E=[['2026 to now','Inument, Mid-AI Engineer'],['2025 to 2026','AskTuring, Applied AI Engineer L2'],['2024 to 2025','TechnyX, AI Engineer. Virtual try-on and vision-language models'],['2024','Upwork, freelance. Image super-resolution'],['2024','CRTVAI, Junior AI Developer. Speech-to-text and quality control'],['2023 to 2024','Computer Vision and Bio-Robotics, Research Assistant. A dataset of 12,000+ labeled images'],['2020 to 2023','American International University-Bangladesh, BSc in Computer Science & Engineering']];
+const by=i=>J.find(j=>j.id==i),big=j=>`<article class="g job"><p class="s">${j.o}</p><div><h3 class="l"><a class="u" href="#work-${j.id}">${j.n}</a></h3><p class="m">${j.l}</p>${X[j.f]()}</div></article>`;
+const more=a=>`<ul class="more">${a.map(j=>`<li><a href="#work-${j.id}"><span><span class="u">${j.n}</span></span><span class="s">${j.o}</span><span class="s">${j.y}</span></a></li>`).join('')}</ul>`;
+const essays=()=>B.map(b=>`<article class="g essay"><p class="s">${b.d}</p><a href="#post-${b.id}"><h3 class="l"><span class="u">${b.t}</span></h3><p>${b.x}</p></a></article>`).join('');
+const life=()=>`<ul class="life">${E.map(e=>`<li><span class="s">${e[0]}</span><span>${e[1]}</span></li>`).join('')}</ul>`;
+/* ask: a stand-in for the real thing. Answers are the site's own sentences, picked by keyword. */
+const Q=['What did you build at AskTuring?','How do you stop AI from making things up?','Which project should I read first?','Are you open to work?'];
+const ask=big=>`<div class="ask"><h${big?1:2} class="${big?'xl':'l'}" style="margin-bottom:${big?48:32}px">Ask about my work</h${big?1:2}><form><input name="q" aria-label="Your question" placeholder="Type a question" autocomplete="off" maxlength="160"><button>Ask</button></form><div class="try">${Q.map(q=>`<button type="button">${q}</button>`).join('')}</div><div class="ans" aria-live="polite"><p class="s">In this mock the answers are picked by keyword. Nothing you type is sent anywhere.</p></div></div>`;
+const W=i=>[by(i).n,'work-'+i],K=[
+[/open to|hire|hiring you|available|job|role|freelance|contact|email|reach/i,'Yes, write to me about AI engineering roles, research, or a system that keeps getting things wrong.',[['Email me','mail'],['About','about']]],
+[/making things up|make things up|hallucinat|trust|wrong|reliab|cite|citation|source|evidence/i,'Corrective RAG checks whether the search found enough before it answers, and searches the web if it didn’t. At AskTuring, moving from OCR text to vision-language models took citation accuracy from 62% to 88%.',[W('crag'),W('askturing')]],
+[/first|start|best|favou?rite|proud|recommend/i,'Start with AskTuring. Auditors ask questions about long financial documents, I led the team that built the answering system, and more than 100 auditors use it.',[W('askturing')]],
+[/token|cost|cheap|afford|expensive/i,'I cut what reaches the model with adaptive chunking, context pruning and query-aware ranking. One query went from 208k tokens to 104.5k.',[W('askturing')]],
+[/stack|tools?\b|tech|language|framework|use\b/i,'Mostly LangGraph, LangChain and FastAPI, with vision-language models, FAISS, Redis and PostgreSQL around them.',[W('askturing'),W('easyquery'),W('deepcrawl')]],
+[/research|paper|publi|speech|bengali|bangla/i,'I spend time on datasets, image segmentation and speech emotion recognition in English and Bengali. There is one pre-print, from 2023.',[['About','about']]],
+[/stud(y|ied)|universit|degree|education|aiub/i,'I studied Computer Science & Engineering at American International University-Bangladesh, from 2020 to 2023.',[['About','about']]],
+[/where|based|live|dhaka|location/i,'I’m an AI engineer in Dhaka.',[['About','about']]],
+[/write|writing|blog|post|bug/i,'Two posts so far: one on seven bugs I found while rebuilding this site, and one on implementing Corrective RAG.',[['Silent failures','post-silent'],['Implementing Corrective RAG','post-crag']]],
+[/now|current|today|inument/i,'I’m at Inument, an AI hiring platform. When it scores a candidate, it shows the words in the interview that led to the score.',[W('inument')]],
+[/who|about you|yourself|experience|background/i,'I’m an AI engineer in Dhaka. I like taking a system from a research notebook to something people use every day, then finding out what breaks.',[['About','about']]]];
+function reply(q){const j=J.find(j=>q.toLowerCase().includes(j.n.toLowerCase()));if(j)return[j.id=='askturing'?j.l+' '+j.t[0][1]:j.l,[W(j.id)]];const k=K.find(k=>k[0].test(q));return k?[k[1],k[2]]:['That isn’t on this site, so I won’t guess. Email me and I’ll answer it myself.',[['Email me','mail']]]}
+let asked=0;
+function answer(box,q){const me=++asked,out=$('.ans',box),[text,src]=reply(q);out.innerHTML=sew(48,48,24,{n:48,ok:4});const an=calm.matches?[]:loosen(out,14,520);an.forEach(a=>a.play());
+setTimeout(()=>{if(me!=asked||!out.isConnected)return;const p=document.createElement('p');p.className='m';p.textContent=text;const u=document.createElement('ul');u.innerHTML=src.map(([n,h])=>`<li><svg viewBox="0 0 58 6" aria-hidden="true"><path class="st" d="M2 3h11M23 3h11M44 3h11"/></svg><a href="${h=='mail'?'mailto:sadhin.aiub.cse@gmail.com':'#'+h}">${n}</a></li>`).join('');out.append(p,u);if(!calm.matches)[p,u].forEach((e,i)=>e.animate([{opacity:0},{opacity:1}],{duration:260,delay:i*140,fill:'backwards',easing:'ease-out'}))},calm.matches?0:950)}
+const V={
+home:()=>`<header class="red"><canvas id="cloth" aria-hidden="true"></canvas><div class="w herofoot"><h1 class="xl">I build AI that answers questions from messy documents, and shows you where each answer came from.</h1><div class="hf"><span id="hint">Drag to pull the thread</span><button id="still" aria-pressed="false">Pause motion</button></div></div></header><svg id="run" width="1" height="1" aria-hidden="true"><path class="st"/><g><path d="M-2 0C0-3.6 12-3 34 0 12 3 0 3.6-2 0Z" style="fill:var(--ink)"/><path d="M2 0h7" style="stroke:var(--bg);stroke-width:1.5;stroke-linecap:round"/></g><g class="kn"></g></svg>
+<section class="w sec" aria-label="Work">${['askturing','inument','crag'].map(i=>big(by(i))).join('')}<div class="g"><p class="s">Built to learn</p><div>${more(J.slice(3,7))}<p style="margin-top:22px"><a href="#work">Everything I’ve made</a></p></div></div></section>
+<section class="w sec g" aria-label="Ask"><p class="s">Answers from this site, with the page each one came from</p>${ask()}</section>
+<section class="w sec" aria-label="Writing">${essays()}</section>
+<section class="w sec g"><p class="s">About</p><div class="stack"><p class="m">I’m an AI engineer in Dhaka. I like taking a system from a research notebook to something people use every day, then finding out what breaks.</p><p><a href="#about">More about me</a></p></div></section>`,
+work:()=>`<div class="w pg"><h1 class="xl">Work</h1><div class="body">${['askturing','inument','crag'].map(i=>big(by(i))).join('')}<div class="g"><p class="s">Everything else</p>${more(J.slice(3))}</div></div></div>`,
+writing:()=>`<div class="w pg"><h1 class="xl">Writing</h1><div class="body">${essays()}</div></div>`,
+ask:()=>`<div class="w pg"><div class="body" style="margin-top:0">${ask(1)}</div></div>`,
+about:()=>`<div class="w pg"><h1 class="xl">I’m an AI engineer in Dhaka.</h1><div class="body g"><p class="s">Now</p><div class="stack t"><p class="m">I work on retrieval, vision-language models and agents, and on the serving work that keeps them affordable.</p><p>I like taking a system from a research notebook to something people use every day, then finding out what breaks. I also spend time on research: datasets, image segmentation and speech emotion recognition in English and Bengali.</p></div></div><div class="body g"><p class="s">Before that</p>${life()}</div><div class="body g"><p class="s">Research</p><div class="t"><p><a href="https://scholar.google.com/citations?user=u8gTAlQAAAAJ">Speech Emotion Recognition using Transfer Learning Approach and Real-Time Evaluation in English and Bengali Language</a>, pre-print, 2023</p><p class="add">To add: the paper’s own link, a photo, and your CV as a PDF.</p></div></div></div>`,
+job:j=>{const n=J[(J.indexOf(j)+1)%J.length];return`<article class="w pg"><h1 class="xl">${j.n}</h1><p class="m">${j.l}</p>${j.f?X[j.f]():''}<div class="body g"><dl class="facts">${[['Role',j.role],['When',j.when||j.y],['Built with',j.st]].filter(f=>f[1]).map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}${j.repo?`<div><dt>Links</dt><dd><a href="${j.repo}">Code</a>, <a href="#post-crag">write-up</a></dd></div>`:''}</dl><div class="t">${(j.t||[]).map(([h,p,f])=>`<h2 class="l">${h}</h2><p>${p}</p>${f?X[f]():''}`).join('')}<p class="add"${j.t?'':' style="margin-top:0"'}>To add: ${j.add||'a link to the code, a screenshot, and what you learned from building it.'}</p></div></div><a class="nx" href="#work-${n.id}"><span class="s">Next</span><h2 class="l"><span class="u">${n.n}</span></h2></a></article>`},
+post:b=>{const o=B.find(x=>x!=b);return`<article class="w pg"><h1 class="xl">${b.t}</h1><p class="s" style="margin-top:20px">${b.d}</p><div class="body g"><details class="toc" open><summary>Contents</summary></details><div class="t art"></div></div><a class="nx" href="#post-${o.id}"><span class="s">Read next</span><h2 class="l"><span class="u">${o.t}</span></h2></a></article>`}};
+function toc(id){const a=$('.art');a.append($('#p-'+id).content.cloneNode(true));$$('a',a).forEach(l=>{if(/corrective-rag/.test(l.getAttribute('href')||''))l.setAttribute('href','#post-crag')});const t=$('.toc');$$('h2',a).forEach(h=>{const b=document.createElement('button');b.textContent=h.textContent;b.onclick=()=>h.scrollIntoView({behavior:calm.matches?'auto':'smooth'});t.append(b)});if(innerWidth<821)t.open=false;spy()}
+function spy(){let n=-1;$$('.art h2').forEach((h,i)=>{if(h.getBoundingClientRect().top<140)n=i});$$('.toc button').forEach((b,i)=>b.classList.toggle('on',i==n))}
+let pull=0;function route(r,first){if(!first){pull-=140;$$('.flow .st').forEach(e=>e.style.strokeDashoffset=pull)}$$('.ry').forEach(e=>e.style.opacity=r=='y'?1:.18);$$('.rn').forEach(e=>e.style.opacity=r=='n'?1:.18);$$('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==r))}
+const pos={};let at='',pop=false;
+function draw(){const h=location.hash.slice(1)||'home',[k,id]=h.split('-'),j=k=='work'&&id&&by(id),b=k=='post'&&B.find(x=>x.id==id),pg=!id&&['work','writing','about','ask'].includes(k)?k:'home';
+if(parent!=self)parent.postMessage({site:'at',at:h},'*');$('#view').innerHTML=j?V.job(j):b?V.post(b):V[pg]();at=h;document.body.className=!j&&!b&&pg=='home'?'home':'';if($('#cloth')){const k=cloth($('#cloth'),true),b=$('#still');b.hidden=calm.matches;const lab=()=>{b.textContent=still?'Play motion':'Pause motion'};lab();b.removeAttribute('aria-pressed');b.onclick=()=>{still=!still;lab();k()}}sewn=runner();reveal();if(b)toc(b.id);if($('.flow'))route('y',1);
+$$('nav a').forEach(a=>{const m=a.getAttribute('href').slice(1);m==k||m=='writing'&&b?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
+history.scrollRestoration='manual';addEventListener('popstate',()=>pop=true);let clicked=false;
+addEventListener('hashchange',()=>{const h=location.hash.slice(1)||'home';if(h==at)return;const back=pop&&!clicked,was=at,go=()=>{draw();scrollTo(0,back?pos[h]||0:0);$('#view').focus({preventScroll:true})};pop=clicked=false;
+const link=k=>{const a=$$(`#view a[href="#${k}"]`).find(a=>a.matches('.u')||$('.u',a));if(!a)return;const e=a.matches('.u')?a:$('.u',a),r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight?e:null},head=()=>{const e=$('.pg>h1'),r=e&&e.getBoundingClientRect();return r&&r.bottom>0?e:null};
+if(!document.startViewTransition||calm.matches||!M.glide)return go();
+const deep=k=>/^(work|post)-/.test(k);let a=deep(h)&&link(h),fwd=!!a;if(!a&&deep(was))a=head();if(a)a.style.viewTransitionName='title';let z;
+const vt=document.startViewTransition(()=>{if(a)a.style.viewTransitionName='';go();z=a&&(fwd?head():link(was));if(z)z.style.viewTransitionName='title'});vt.finished.finally(()=>{if(z)z.style.viewTransitionName=''});vt.ready.catch(()=>{})});
+document.addEventListener('submit',e=>{const b=e.target.closest('.ask');if(!b)return;e.preventDefault();const q=e.target.q.value.trim();q?answer(b,q):e.target.q.focus()});
+document.addEventListener('click',e=>{const t=e.target.closest('.try button');if(t){const b=t.closest('.ask');$('input',b).value=t.textContent;answer(b,t.textContent)}const a=e.target.closest('a[href^="#"]');if(a){if(a.getAttribute('href').slice(1)==at){e.preventDefault();scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})}else{pos[at]=scrollY;clicked=true}}const r=e.target.closest('.sw button');if(r)route(r.dataset.r)});
+addEventListener('scroll',()=>{pos[at]=scrollY;spy();if(sewn)sewn()},{passive:true});
+$('#copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('sadhin.aiub.cse@gmail.com');b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}setTimeout(()=>b.textContent='Copy email',2000)};
+$('#theme').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';dispatchEvent(new Event('tint'))};
+/* settings arrive from the studio page that frames this one */
+addEventListener('message',e=>{if(e.data&&e.data.ping)parent.postMessage({site:'ready'},'*');const c=e.data&&e.data.studio;if(!c)return;const R=document.documentElement;for(const k in c.vars)if(/^--[a-z]+$/.test(k))R.style.setProperty(k,c.vars[k]);Object.assign(M,c.motion);R.dataset.theme=c.theme=='dark'?'dark':'light';R.dataset.needle=M.needle?'on':'off';R.dataset.links=M.links?'on':'off';dispatchEvent(new Event('tint'));
+if(c.go&&c.go!=at)location.hash=c.go;if(c.demo){const f=()=>{const a=$('.after');if(!a)return;scrollTo({top:scrollY+a.getBoundingClientRect().top-innerHeight*.45,behavior:calm.matches?'auto':'smooth'});if(c.demo=='charts')reveal()};f()}if(c.top)scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})});
+draw();cloth($('#hem'),false);if(parent!=self)parent.postMessage({site:'ready'},'*');
+}
+</script></body></html>

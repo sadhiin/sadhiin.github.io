@@ -2,6 +2,14 @@
 title: "SpectraClassify: No-Code Custom Image Classification"
 excerpt: "Created and published a web-based application and PyPI package that allows users to train custom image classification models without writing any code."
 collection: portfolio
+name: "SpectraClassify"
+art: spectra
+kind: vis
+order: 8
+home: tile
+one_liner: "Train an image classifier without code"
+summary: "Upload images in the browser and train a model on them. It’s also a Python package on PyPI."
+repo: https://github.com/sadhiin/spectraclassify
 date: 2023-12-01
 tech_stack:
   - "Python"

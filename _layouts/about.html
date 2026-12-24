@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<div class="w pg">
+  <div class="two" style="align-items:end">
+    <div class="me"><img src="{{ '/images/sadhin.jpg' | relative_url }}" width="560" height="700" alt="Shanjidul Islam Sadhin, smiling, in glasses and a black T-shirt"></div>
+    <div>
+      <h1 class="big">{{ page.heading }}</h1>
+      <div class="txt prose" style="margin-top:20px">{{ content }}</div>
+    </div>
+  </div>
+  <div class="body two">
+    <h2 class="h">Where I’ve worked</h2>
+    <div>{% include jobs.html %}</div>
+  </div>
+  <div class="body two">
+    <h2 class="h">Study and research</h2>
+    <ul class="dots txt">{% for item in page.study %}<li>{{ item | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}</ul>
+  </div>
+</div>

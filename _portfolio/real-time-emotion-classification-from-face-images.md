@@ -2,6 +2,13 @@
 title: "Real-Time Emotion Classification from Facial Expressions"
 excerpt: "Built a real-time emotion classification system by training a custom deep learning model and serving it via a Flask API and web interface."
 collection: portfolio
+name: "Emotion recognition"
+art: emotion
+kind: vis
+order: 10
+home: tile
+one_liner: "Reads expressions from a webcam"
+summary: "A custom model that reads facial expressions in real time, served through a Flask API and a web page."
 date: 2023-06-01
 tech_stack:
   - "Python"

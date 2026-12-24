@@ -1,76 +1,16 @@
-# The following is the order of the links in the header of the website.
-#
-# Changing the order here will adjust the order and you can also add additional
-# links. Removing a link prevents it from showing in the header, but does not
-# prevent it from being included in the site.
-#
-# NOTE that only one of the CV options should be selected, the first is for the
-#      Markdown formatted page while the second is generated using JSON.
-
-# Top navigation — the 5-item list from docs/04-information-architecture.md.
-#
-# "About" is deliberately absent: it's reached from the homepage #about section
-# and the footer, so the nav stays short and every item is a destination a
-# recruiter or collaborator actually wants.
+# The bar at the top. Keep it short: three words fit a phone.
 main:
   - title: "Work"
     url: /portfolio/
-
   - title: "Writing"
     url: /blog/
+  - title: "About"
+    url: /about/
 
-  - title: "Publications"
-    url: /publications/
-
-  # - title: "Talks"
-  #   url: /talks/
-
-  # - title: "Teaching"
-  #   url: /teaching/
-
+# The last row of the footer, on every page. Profile links after these come
+# from `author:` in _config.yml.
+footer:
   - title: "CV"
     url: /cv/
-
-  # - title: "CV"
-  #   url: /cv-json/
-
-  - title: "Contact"
-    url: /contact/
-
-  # - title: "Guide"
-  #   url: /markdown/
-
-# Numbered quick links in the footer (docs/04-information-architecture.md).
-# Rendered by _includes/footer/nav.html, which picks the list based on layout.
-
-# Shown on every page except the homepage — real page links.
-footer_pages:
-  - title: "Work"
-    url: /portfolio/
-
-  - title: "Writing"
-    url: /blog/
-
   - title: "Publications"
     url: /publications/
-
-  - title: "Contact"
-    url: /contact/
-
-# Shown on the homepage only — in-page anchor jumps to the sections that
-# _layouts/home.html renders, matching the reference site's one-pager rhythm.
-footer_home:
-  - title: "Now"
-    url: "#now"
-
-  - title: "Work"
-    url: "#work"
-
-  - title: "Writing"
-    url: "#writing"
-
-  - title: "About"
-    url: "#about"
-
-  - title: "Contact"
-    url: "#contact"

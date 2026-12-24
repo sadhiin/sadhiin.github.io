@@ -1,0 +1,6 @@
+{% for job in site.data.experience %}
+<details class="job" name="job">
+  <summary><b>{{ job.company }}</b><span>{{ job.role }}</span><span class="s">{{ job.when }}</span><i aria-hidden="true"></i></summary>
+  <ul>{% for item in job.did %}<li>{{ item }}</li>{% endfor %}</ul>
+</details>
+{% endfor %}

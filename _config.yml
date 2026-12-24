@@ -18,24 +18,9 @@ url                      : https://sadhiin.github.io # The base hostname & proto
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "sadhiin/sadhiin.github.io"
 
-# Single-line "currently" band under the masthead, rendered by
-# _includes/status-strip.html. Any page can override it with `status_line` in
-# its own front matter. It scrolls, so it no longer has to fit a phone's width
-# — but keep it to one sentence's worth anyway: a longer line takes longer to
-# come back around.
-status_line              : "AI Engineer · Dhaka, Bangladesh · Open to AI/ML & Research Engineer roles"
 
-# Site Author - Identity and contact details, read from three places now that the
-#               author sidebar is gone:
-#                 * the social row in /_includes/footer.html — email, github,
-#                   googlescholar, orcid, researchgate, linkedin, twitter, kaggle.
-#                   A blank field drops its icon and link.
-#                 * the "Currently" strip, /_includes/status-strip.html — employer,
-#                   location.
-#                 * /_layouts/home.html and /_includes/structured-data-post.html —
-#                   bio (hero/about fallback) and name.
-#               `avatar`, `pronouns` and `uri` are kept for reference but nothing
-#               renders them: the sidebar was their only consumer.
+# Site Author - contact details. The footer and /contact/ read these; a blank
+#               field drops its link.
 author:
   # Biographic information
   avatar           : "profile.png"
@@ -82,7 +67,7 @@ author:
   keybase          : # Username
   instagram        : # Username
   lastfm           : # Username
-  linkedin         : # Username
+  linkedin         : "sadhiin"
   mastodon         : # URL
   medium           : # URL
   pinterest        : # Username
@@ -179,6 +164,7 @@ social:
   name                   : "Shanjidul Islam Sadhin" # If the user or organization name differs from the site's name
   links: # An array of links to social media profiles
     - "https://github.com/sadhiin"
+    - "https://www.linkedin.com/in/sadhiin/"
     - "https://scholar.google.com/citations?user=u8gTAlQAAAAJ"
     - "https://orcid.org/0009-0004-2862-7777"
     - "https://www.researchgate.net/profile/Md-Shanjidul-Sadhin"
@@ -237,6 +223,7 @@ exclude:
   # are publicly fetchable. Phase 6 (see docs/09-migration-tracker.md).
   - docs
   - scripts
+  - skills-lock.json
 keep_files:
   - .git
   - .svn
@@ -287,7 +274,7 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
+      layout: post
       read_time: true
       comments: true
       share: true
@@ -319,7 +306,7 @@ defaults:
       path: ""
       type: portfolio
     values:
-      layout: single
+      layout: project
       share: true
       comment: true
   # _talks
@@ -327,7 +314,7 @@ defaults:
       path: ""
       type: talks
     values:
-      layout: talk
+      layout: single
       share: true
 
 

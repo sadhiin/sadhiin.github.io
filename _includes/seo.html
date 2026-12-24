@@ -6,7 +6,10 @@
 {% endif %}
 {% assign seo_url = seo_url | default: site.github.url %}
 
-{% if page.title %}
+{% comment %} Skip the site name when the page title already has it. {% endcomment %}
+{% if page.title contains site.title %}
+  {% assign seo_title = page.title %}
+{% elsif page.title %}
   {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
 {% endif %}
 

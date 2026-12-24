@@ -1,16 +1,2 @@
-{% include base_path %}
-
-{% comment %}
-  One talk line on /cv/. Same shape and same invalid-nesting fix as
-  archive-single-cv.html; kept as a separate include because a talk's meta line
-  is type/venue/location rather than venue/citation.
-{% endcomment %}
-
-<li class="e-cv-list__item" itemscope itemtype="http://schema.org/CreativeWork">
-  <a class="e-cv-list__title" href="{{ base_path }}{{ post.url }}" rel="permalink" itemprop="headline">{{ post.title }}</a>
-  <span class="e-cv-list__meta">
-    {%- if post.type %}{{ post.type }} &middot; {% endif -%}
-    {%- if post.venue %}{{ post.venue }}{% if post.location %}, {{ post.location }}{% endif %} &middot; {% endif -%}
-    {{ post.date | default: "1900-01-01" | date: "%Y" }}
-  </span>
-</li>
+{% comment %} One talk on /cv/, inside a <ul>. {% endcomment %}
+<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><br><span class="s">{% if post.venue %}{{ post.venue }}, {% endif %}{{ post.date | date: "%Y" }}</span></li>

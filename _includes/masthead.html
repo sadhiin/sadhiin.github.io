@@ -1,50 +1,14 @@
-{% include base_path %}
-
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav" aria-label="Main">
-        <button type="button" aria-label="Toggle menu"><span class="navicon"></span></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="{{ base_path }}/">{{ site.title }}</a></li>
-          {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-            {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            {% comment %}
-              Mark the section the visitor is currently in — matching a detail
-              page (/portfolio/some-project/) to its section too, not just the
-              index. Written as nested ifs on purpose: Liquid has no
-              parentheses and resolves and/or right-to-left, so a combined
-              condition here would be easy to misread and easier to break.
-            {% endcomment %}
-            {% assign nav_url = link.url | prepend: domain %}
-            {% assign nav_current = false %}
-            {% if page.url == link.url %}
-              {% assign nav_current = true %}
-            {% elsif link.url != '/' %}
-              {% if page.url contains link.url %}
-                {% assign nav_current = true %}
-              {% endif %}
-            {% endif %}
-            <li class="masthead__menu-item{% if nav_current %} masthead__menu-item--current{% endif %}"><a href="{{ nav_url }}"{% if nav_current %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
-          {% endfor %}
-          <li id="theme-toggle" class="masthead__menu-item persist tail">
-            <button type="button" aria-pressed="false" aria-label="Switch to dark theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i></button>
-          </li>
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<nav id="bar" aria-label="Main">
+  <div class="w">
+    <a href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">{% assign names = site.title | split: " " %}<em>{% for n in names %}{% unless forloop.last %}{{ n }} {% endunless %}{% endfor %}</em>{{ names | last }}</a>
+    {% for link in site.data.navigation.main %}
+      {% comment %} A detail page belongs to its section: a project to Work, a post to Writing. {% endcomment %}
+      {% assign current = false %}
+      {% if page.url contains link.url %}{% assign current = true %}{% endif %}
+      {% if link.url == "/blog/" and page.collection == "posts" %}{% assign current = true %}{% endif %}
+      <a href="{{ link.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+    {% endfor %}
+    <button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v3H0zM6 2h1v3H6zM1 5h1v1H1zM5 5h1v1H5zM2 6h3v1H2zM3 1h2v1h1v3H5v1H3z"/></svg></button>
   </div>
-
-  {% comment %}
-    Inside .masthead on purpose: the masthead is position:fixed and
-    jquery.greedy-navigation.js sets body padding-top from its measured
-    height, so the strip has to be part of that measurement or it ends up
-    hidden under the header.
-  {% endcomment %}
-  {% include status-strip.html %}
-</div>
+</nav>

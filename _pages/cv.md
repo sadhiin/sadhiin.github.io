@@ -1,12 +1,14 @@
 ---
 layout: archive
 title: "CV – Shanjidul Islam Sadhin"
+heading: "CV"
 excerpt: "Curriculum vitae of Shanjidul Islam Sadhin – AI Engineer with experience in LLMs, computer vision, RAG systems, and scalable ML infrastructure."
 permalink: /cv/
 archive_variant: cv
-last_modified_at: 2026-08-08
+last_modified_at: 2026-12-24
 redirect_from:
   - /resume
+  - /resume-json
 ---
 
 {% include base_path %}
@@ -25,8 +27,8 @@ redirect_from:
 {% endcomment %}
 {% assign cv_pdf = site.static_files | where: "path", "/files/cv.pdf" | first %}
 {% if cv_pdf %}
-<div class="e-actions e-cv-actions">
-  <a class="e-btn e-btn--accent" href="{{ base_path }}/files/cv.pdf">Download PDF</a>
+<div class="go">
+  <a class="btn on-page" href="{{ base_path }}/files/cv.pdf">Download PDF</a>
 </div>
 {% endif %}
 
@@ -103,19 +105,19 @@ redirect_from:
 {% if site.publications.size > 0 %}
 ## Publications
 
-<ul class="e-cv-list">{% for post in site.publications reversed %}{% include archive-single-cv.html %}{% endfor %}</ul>
+<ul>{% for post in site.publications reversed %}{% include archive-single-cv.html %}{% endfor %}</ul>
 {% endif %}
 
 {% if site.talks.size > 0 %}
 ## Talks
 
-<ul class="e-cv-list">{% for post in site.talks reversed %}{% include archive-single-talk-cv.html %}{% endfor %}</ul>
+<ul>{% for post in site.talks reversed %}{% include archive-single-talk-cv.html %}{% endfor %}</ul>
 {% endif %}
 
 {% if site.teaching.size > 0 %}
 ## Teaching
 
-<ul class="e-cv-list">{% for post in site.teaching reversed %}{% include archive-single-cv.html %}{% endfor %}</ul>
+<ul>{% for post in site.teaching reversed %}{% include archive-single-cv.html %}{% endfor %}</ul>
 {% endif %}
 
 ## Service and Leadership

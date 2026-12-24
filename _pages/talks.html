@@ -13,5 +13,5 @@ last_modified_at: 2026-01-25
 
 {% assign talks = site.talks | sort: 'date' | reverse %}
 {% for post in talks %}
-  {% include archive-single-talk.html %}
+  {% include archive-single.html %}
 {% endfor %}

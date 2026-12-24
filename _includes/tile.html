@@ -1,0 +1,3 @@
+{% comment %} Small project card. `level` is the heading level: h3 under a section heading, h2 on /portfolio/. {% endcomment %}
+{% assign tag = include.level | default: "h3" %}
+<li data-kind="{{ include.project.kind }}"><a class="card" href="{{ include.project.url | relative_url }}">{% include pic.html project=include.project %}<{{ tag }}><span class="u">{{ include.project.name | default: include.project.title }}</span></{{ tag }}><p class="s">{{ include.project.one_liner }}</p></a></li>

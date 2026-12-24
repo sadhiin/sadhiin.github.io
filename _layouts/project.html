@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{% comment %} One project. Every fact comes from its front matter; see _portfolio/askturing.md for all of them. {% endcomment %}
+{% assign projects = site.portfolio | sort: "order" %}
+{% assign next = projects | first %}
+{% for p in projects %}{% if p.url == page.url %}{% unless forloop.last %}{% assign next = projects[forloop.index] %}{% endunless %}{% endif %}{% endfor %}
+
+<article class="w pg">
+  <h1>{{ page.name | default: page.title }}</h1>
+  <p class="l">{{ page.summary | default: page.excerpt | strip_html }}</p>
+  {% include pic.html project=page class="hero" %}
+  {% if page.steps %}<div class="steps" role="group" aria-label="How it works">{% for step in page.steps %}<button type="button" data-until="{{ step.until }}" aria-pressed="false"><b>{{ step.title }}</b><span>{{ step.text }}</span></button>{% endfor %}</div>{% endif %}
+
+  <div class="body two">
+    <dl class="facts">
+      {% if page.role %}<div><dt>Role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+      <div><dt>When</dt><dd>{% if page.when %}{{ page.when }}{% else %}{{ page.date | date: "%Y" }}{% endif %}</dd></div>
+      {% if page.tech_stack %}<div><dt>Built with</dt><dd>{{ page.tech_stack | join: ", " }}</dd></div>{% endif %}
+      {% if page.repo %}<div><dt>Code</dt><dd><a href="{{ page.repo }}">GitHub</a></dd></div>{% endif %}
+      {% if page.writeup %}<div><dt>Write-up</dt><dd><a href="{{ page.writeup | relative_url }}">How I built it</a></dd></div>{% endif %}
+    </dl>
+    <div class="txt prose">
+      {% if page.changes %}
+      <h2>What changed</h2>
+      <div class="chg">{% for c in page.changes %}<section><p>{{ c.label }}</p><div><span>{{ c.before }}</span><i style="--v:{{ c.before_width }}"></i><span>{{ c.after }}</span><i class="a" style="--v:{{ c.after_width }}"></i></div></section>{% endfor %}</div>
+      {% endif %}
+      {{ content }}
+    </div>
+  </div>
+
+  <a class="nx" href="{{ next.url | relative_url }}">{% include pic.html project=next %}<div>
+    <p class="s">Next project</p>
+    <h2 class="h"><span class="u">{{ next.name | default: next.title }}</span></h2>
+    <p class="s">{{ next.one_liner }}</p>
+  </div></a>
+</article>

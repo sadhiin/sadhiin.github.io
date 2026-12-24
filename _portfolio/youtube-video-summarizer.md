@@ -2,6 +2,13 @@
 title: "Intelligent YouTube Video Summarizer and QA System"
 excerpt: "Built a multi-interface application to download, transcribe, and summarize YouTube videos, enabling semantic search and conversational Q&A on video content."
 collection: portfolio
+name: "YouTube summarizer"
+art: youtube
+kind: llm
+order: 6
+one_liner: "Search inside a video"
+summary: "It downloads and transcribes a video, writes a summary, and lets you search or chat with what was said."
+repo: https://github.com/sadhiin/youtube-video-summarizer
 date: 2025-04-01
 tech_stack:
   - "FastAPI"

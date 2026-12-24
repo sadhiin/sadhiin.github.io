@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% assign category = page.categories | first %}
+{% include structured-data-post.html %}
+<article class="w pg">
+  <h1>{{ page.title | replace: "c-RAG", "<span class='nb'>c-RAG</span>" }}</h1>
+  <p class="s" style="margin-top:18px"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>, {% include minutes.html post=page %}{% if category %}, <a href="{{ '/categories/' | relative_url }}#{{ category | slugify }}">{{ category }}</a>{% endif %}</p>
+  <div class="body two">
+    <div><details class="toc" hidden><summary>Contents</summary></details></div>
+    <div class="art prose">
+      {{ content }}
+      {% if page.tags.size > 0 %}<p class="s tags">Tagged {% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>{% endif %}
+    </div>
+  </div>
+  {% if site.comments.provider and page.comments %}{% include comments.html %}{% endif %}
+  {% for post in site.posts %}{% unless post.url == page.url %}
+  <div class="sec"><p class="s" style="margin-bottom:14px">Read next</p>{% include post-link.html post=post level="h2" %}</div>
+  {% break %}{% endunless %}{% endfor %}
+</article>

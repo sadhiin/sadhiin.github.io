@@ -1,25 +1,2 @@
-{% include base_path %}
-
-{% comment %}
-  One publication/teaching line on /cv/. Used only by _pages/cv.md (and the copy
-  of it embedded in scripts/update_site_from_resume.py).
-
-  Emits a bare `<li>`, because the caller wraps these in a `<ul>`. The Academic
-  Pages original wrapped the `<li>` in a `<div>` and an `<article>` *inside* the
-  list, which is invalid nesting — a `<ul>` may only contain `<li>` — and left
-  the browser to reparent the elements.
-{% endcomment %}
-
-<li class="e-cv-list__item" itemscope itemtype="http://schema.org/CreativeWork">
-  <a class="e-cv-list__title" href="{{ base_path }}{{ post.url }}" rel="permalink" itemprop="headline">{{ post.title }}</a>
-  {% if post.venue or post.date %}
-    <span class="e-cv-list__meta">
-      {%- if post.type %}{{ post.type }} &middot; {% endif -%}
-      {%- if post.venue %}{{ post.venue }} &middot; {% endif -%}
-      {{ post.date | default: "1900-01-01" | date: "%Y" }}
-    </span>
-  {% endif %}
-  {% if post.citation %}
-    <span class="e-cv-list__citation" itemprop="description">{{ post.citation }}</span>
-  {% endif %}
-</li>
+{% comment %} One publication on /cv/, inside a <ul>. {% endcomment %}
+<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><br><span class="s">{% if post.venue %}{{ post.venue }}, {% endif %}{{ post.date | date: "%Y" }}</span></li>

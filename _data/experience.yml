@@ -1,0 +1,47 @@
+# Work history on the homepage and About page, newest first.
+# The full version with every bullet is _pages/cv.md.
+- company: "Inument"
+  role: "Mid-AI Engineer"
+  when: "April 2026 to now"
+  did:
+    - "Tied every candidate score to evidence in the interview transcript."
+    - "Built self-serve onboarding from end to end. Sign-ups rose 70%."
+    - "Built Stripe billing, credits and the AppSumo integration."
+    - "Delivered the GDPR and NYC Local Law 144 work for AI hiring evaluation."
+
+- company: "AskTuring"
+  role: "Applied AI Engineer L2"
+  when: "June 2025 to March 2026"
+  did:
+    - "Led the team behind an audit question-and-answer platform used by more than 100 auditors."
+    - "Moved retrieval from OCR to vision-language models. Citation accuracy went from 62% to 88%."
+    - "Built a queue that runs 300+ question jobs at once and keeps customers separate."
+    - "Built automation over uploads, schedules and email. Onboarding completion rose 30%."
+
+- company: "TechnyX"
+  role: "AI Engineer"
+  when: "December 2024 to May 2025"
+  did:
+    - "Designed an image generation and virtual try-on system."
+    - "Set up and tuned NVIDIA Triton Inference Server."
+    - "Deployed vision-language models behind an in-house API."
+
+- company: "Upwork"
+  role: "Freelance"
+  when: "October 2024"
+  did:
+    - "Built an image super-resolution model by changing the architecture of the Dual Attention Transformer."
+
+- company: "CRTVAI"
+  role: "Junior AI Developer"
+  when: "April to September 2024"
+  did:
+    - "Designed the system and API for automated quality control."
+    - "Fine-tuned speech-to-text models and served them without fixed servers."
+    - "Cut GPT API costs by 25%."
+
+- company: "Computer Vision and Bio-Robotics"
+  role: "Research Assistant"
+  when: "September 2023 to January 2024"
+  did:
+    - "Helped build a research dataset of more than 12,000 labelled images."
