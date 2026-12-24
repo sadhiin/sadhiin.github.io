@@ -3,65 +3,9 @@ layout: archive
 title: "Publications"
 excerpt: "Academic publications by Shanjidul Islam Sadhin, including research in speech emotion recognition, computer vision, and applied deep learning."
 permalink: /publications/
-last_modified_at: 2026-08-08
+last_modified_at: 2026-12-24
 ---
-
-{% comment %}
-  Publications index (docs/04-information-architecture.md — URL and collection
-  unchanged, template restyled in Phase 4).
-
-  Category grouping still comes from `publication_category` in _config.yml. Two
-  changes over the Academic Pages original:
-
-  1. The `<h2>` + `<hr />` pair per category is now one `.archive__subtitle`,
-     which carries its own hairline — the design system draws dividers with
-     borders, not with `<hr>` elements (docs/03-design-system.md).
-  2. An entry whose `category` matches none of the configured keys is now
-     listed under "Other" instead of being dropped. The original `continue`d
-     past it in every category pass, so it rendered nowhere at all — which is
-     how this page came to show an empty list: the one publication carried
-     `collection: manuscripts` (written by markdown_generator/publications.py)
-     rather than `category: manuscripts`, matched no category, and vanished
-     without any build warning. The generator and the file are both fixed, but
-     the template should not fail silently again.
-{% endcomment %}
-
-{% include base_path %}
-
-{% assign publications = site.publications | sort: 'date' | reverse %}
-
-{% if publications.size > 0 %}
-  {% assign categorised = 0 %}
-
-  {% for category in site.publication_category %}
-    {% assign in_category = publications | where: "category", category[0] %}
-    {% if in_category.size > 0 %}
-      {% assign categorised = categorised | plus: in_category.size %}
-      <h2 class="archive__subtitle">{{ category[1].title }}</h2>
-      {% for post in in_category %}
-        {% include archive-single.html %}
-      {% endfor %}
-    {% endif %}
-  {% endfor %}
-
-  {% assign uncategorised = publications.size | minus: categorised %}
-  {% if uncategorised > 0 %}
-    <h2 class="archive__subtitle">{% if categorised > 0 %}Other{% else %}Publications{% endif %}</h2>
-    {% for post in publications %}
-      {% assign is_known = false %}
-      {% for category in site.publication_category %}
-        {% if post.category == category[0] %}{% assign is_known = true %}{% endif %}
-      {% endfor %}
-      {% unless is_known %}
-        {% include archive-single.html %}
-      {% endunless %}
-    {% endfor %}
-  {% endif %}
-{% endif %}
-
-{% if site.author.googlescholar %}
-  <p class="e-archive-note">
-    A full, always-current list — including citation counts — lives on
-    <a class="e-link" href="{{ site.author.googlescholar }}">Google Scholar</a>.
-  </p>
-{% endif %}
+{% comment %} One flat list, newest first, so no entry can be dropped for having the wrong category. {% endcomment %}
+{% assign publications = site.publications | sort: "date" | reverse %}
+{% for post in publications %}{% include archive-single.html %}{% endfor %}
+{% if site.author.googlescholar %}<p class="s">Citation counts are on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.</p>{% endif %}

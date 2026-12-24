@@ -2,8 +2,15 @@
 title: "EasyQuery: A Conversational Database Query System"
 excerpt: "Designed and implemented an AI-powered conversational interface to enable natural language querying of SQL databases, abstracting away the complexity of SQL."
 collection: portfolio
+name: "EasyQuery"
+art: easyquery
+kind: llm
+order: 4
+home: tile
+one_liner: "Ask a database questions in plain English"
+summary: "It turns a question into SQL, runs it, and gives the result back in words, so people who don’t write SQL can use their own data."
+repo: https://github.com/sadhiin/EasyQuery
 date: 2025-08-01
-featured: true
 tech_stack:
   - "FastAPI"
   - "LangChain"

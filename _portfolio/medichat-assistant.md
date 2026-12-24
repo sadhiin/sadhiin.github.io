@@ -2,8 +2,14 @@
 title: "MediChat: A RAG-Powered Medical Chatbot"
 excerpt: "Developed a specialized medical chatbot using Llama-2 and a RAG pipeline to provide accurate, source-based responses to medical queries."
 collection: portfolio
+name: "MediChat"
+art: medichat
+kind: llm
+order: 7
+one_liner: "Medical answers from a knowledge base"
+summary: "A chatbot on Llama-2 7B that answers from a medical knowledge base and can trace each answer to a document."
+repo: https://github.com/sadhiin/Medical-Chatbot
 date: 2024-10-01
-featured: true
 tech_stack:
   - "Llama-2"
   - "RAG"

@@ -1,34 +1,45 @@
-{% include base_path %}
-
 <meta charset="utf-8">
-
-{% if site.site_theme == "editorial" %}
-<link rel="preload" href="{{ base_path }}/assets/fonts/editorial/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ base_path }}/assets/fonts/editorial/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-{% endif %}
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 {% include seo.html %}
 
-<link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
+<link href="{{ site.atom_feed.path | default: '/feed.xml' | relative_url }}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+{% comment %}
+  Runs before first paint: the stored light/dark choice, and the arriving half
+  of the page-to-page picture (the leaving half is in assets/js/site/site.js).
+  Use only block comments in here. The production build joins every line into
+  one, so a line comment would switch off the rest of the script.
+{% endcomment %}
 <script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  document.documentElement.classList.replace('no-js', 'js');
+  try {
+    var stored = localStorage.getItem('theme');
+    if (stored === 'dark' || stored === 'light') { document.documentElement.dataset.theme = stored; }
+  } catch (e) { /* storage blocked: follow the system */ }
 
-  // Apply the stored/system theme before first paint so a dark-mode visitor
-  // never sees a flash of the light palette. The toggle button, its icon, and
-  // the OS-preference listener are wired up later in assets/js/theme-toggle.js.
-  (function () {
-    try {
-      var stored = localStorage.getItem('theme');
-      var theme = (stored === 'dark' || stored === 'light')
-        ? stored
-        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      if (theme === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); }
-    } catch (e) { /* private mode / storage disabled — fall through to light */ }
-  })();
+  /* The picture two pages share: a card that links to the other page, or this page's own big one. */
+  window.pictureFor = function (path) {
+    var seen = function (el) {
+      if (!el) { return null; }
+      var r = el.getBoundingClientRect();
+      return r.bottom > 70 && r.top < innerHeight ? el : null;
+    };
+    var card = Array.prototype.find.call(document.querySelectorAll('a .pic'), function (p) {
+      return p.closest('a').pathname === path && seen(p);
+    });
+    return card || seen(document.querySelector('.pic.hero'));
+  };
+  addEventListener('pagereveal', function (e) {
+    if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) { return; }
+    var pic = window.pictureFor(new URL(navigation.activation.from.url).pathname);
+    if (!pic) { return; }
+    pic.style.viewTransitionName = 'pic';
+    e.viewTransition.finished.finally(function () { pic.style.viewTransitionName = ''; });
+  });
 </script>
 
-<!-- For all browsers -->
-<link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">
+<link rel="preload" href="{{ '/assets/fonts/site/schibsted-grotesk.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<script type="module" src="{{ '/assets/js/site/site.js' | relative_url }}"></script>
+{% assign modules = "cloth,pixels,scenes" | split: "," %}{% for module in modules %}<link rel="modulepreload" href="{{ '/assets/js/site/' | append: module | append: '.js' | relative_url }}">{% endfor %}

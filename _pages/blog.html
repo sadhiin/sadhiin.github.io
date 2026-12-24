@@ -1,71 +1,18 @@
 ---
-layout: archive
 title: "Writing"
 excerpt: "Notes on retrieval-augmented generation, LLM agents, vision-language models, and taking ML systems to production."
 permalink: /blog/
-last_modified_at: 2026-08-08
+layout: default
+last_modified_at: 2026-12-24
 ---
-
-{% comment %}
-  Primary writing index (docs/04-information-architecture.md). Replaces
-  /year-archive/ as the nav entry point; /year-archive/ stays as the secondary
-  date-based view, linked from the bottom of this page rather than from nav.
-
-  Tag browsing is deliberately plain links into the existing /tags/ archive
-  rather than a JS filter — with the current post count a filter UI would be
-  more machinery than content, and links work with JavaScript disabled.
-{% endcomment %}
-
-{% include base_path %}
-
-{% comment %}
-  Category strip (Phase 5). docs/06-blogging-workflow.md defines a deliberately
-  small four-item taxonomy — Learning Log, Deep Dive, Project Notes, Field
-  Notes — and this is where it surfaces. Same plain-links-not-JS reasoning as
-  the tag strip below: with this post count a filter UI would be more
-  machinery than content.
-
-  Driven off `site.categories` rather than a hardcoded list, so a category
-  only appears once a post actually uses it — an empty chip pointing at an
-  empty archive is worse than no chip.
-{% endcomment %}
-{% if site.categories.size > 0 %}
-  <nav class="e-tag-nav" aria-label="Browse posts by category">
-    <p class="e-label e-tag-nav__label">Browse by category</p>
-    <ul class="e-tag-nav__list">
-      {% assign categories_by_name = site.categories | sort %}
-      {% for category in categories_by_name %}
-        <li>
-          <a class="e-tag" href="{{ base_path }}/categories/#{{ category[0] | slugify }}">
-            {{ category[0] }}<span class="e-tag__count" aria-hidden="true">{{ category[1].size }}</span>
-          </a>
-        </li>
-      {% endfor %}
-    </ul>
-  </nav>
-{% endif %}
-
-{% if site.tags.size > 0 %}
-  <nav class="e-tag-nav" aria-label="Browse posts by tag">
-    <p class="e-label e-tag-nav__label">Browse by tag</p>
-    <ul class="e-tag-nav__list">
-      {% assign tags_by_name = site.tags | sort %}
-      {% for tag in tags_by_name %}
-        <li>
-          <a class="e-tag" href="{{ base_path }}/tags/#{{ tag[0] | slugify }}">
-            {{ tag[0] }}<span class="e-tag__count" aria-hidden="true">{{ tag[1].size }}</span>
-          </a>
-        </li>
-      {% endfor %}
-    </ul>
-  </nav>
-{% endif %}
-
-{% for post in site.posts %}
-  {% include archive-single.html %}
-{% endfor %}
-
-<p class="e-archive-note">
-  Prefer to browse by date? The <a class="e-link" href="{{ base_path }}/year-archive/">year archive</a>
-  lists every post chronologically.
-</p>
+<div class="w pg">
+  <h1>Writing</h1>
+  <div class="body two">
+    <div class="s">
+      <p>What I learned building things, including the parts that broke.</p>
+      {% assign categories = site.categories | sort %}
+      <p class="links" style="margin-top:14px">{% for c in categories %}<a href="{{ '/categories/' | relative_url }}#{{ c[0] | slugify }}">{{ c[0] }}</a>{% endfor %}<a href="{{ '/tags/' | relative_url }}">All tags</a></p>
+    </div>
+    <div>{% for post in site.posts %}{% include post-link.html post=post level="h2" %}{% endfor %}</div>
+  </div>
+</div>

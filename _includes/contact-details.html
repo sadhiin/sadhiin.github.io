@@ -1,50 +1,11 @@
-{% include base_path %}
-
-{% comment %}
-  Shared contact block — rendered by the homepage's #contact section and by
-  the standalone /contact/ page (docs/04-information-architecture.md), so the
-  two can't drift apart.
-
-  Every row is sourced from _config.yml's `author:` block and skipped when its
-  field is blank, which is the behaviour that block is already documented to
-  have ("If a field is blank the icon and link will not appear").
-
-  Params:
-    include.cta — pass "false" to render the links only, without the buttons.
-{% endcomment %}
-
-<ul class="e-contact-list">
-  {% if site.author.email %}
-    <li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
-  {% endif %}
-  {% if site.author.github %}
-    <li><a href="https://github.com/{{ site.author.github }}" rel="me">github.com/{{ site.author.github }}</a></li>
-  {% endif %}
-  {% if site.author.linkedin %}
-    <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" rel="me">LinkedIn</a></li>
-  {% endif %}
-  {% if site.author.googlescholar %}
-    <li><a href="{{ site.author.googlescholar }}" rel="me">Google Scholar</a></li>
-  {% endif %}
-  {% if site.author.orcid %}
-    <li><a href="{{ site.author.orcid }}" rel="me">ORCID</a></li>
-  {% endif %}
-  {% if site.author.researchgate %}
-    <li><a href="{{ site.author.researchgate }}" rel="me">ResearchGate</a></li>
-  {% endif %}
-  {% if site.author.kaggle %}
-    <li><a href="https://www.kaggle.com/{{ site.author.kaggle }}" rel="me">Kaggle</a></li>
-  {% endif %}
-  {% if site.author.twitter %}
-    <li><a href="https://twitter.com/{{ site.author.twitter }}" rel="me">@{{ site.author.twitter }}</a></li>
-  {% endif %}
+{% comment %} The /contact/ list. Each row comes from _config.yml `author:` and is skipped when blank. {% endcomment %}
+<ul class="lines">
+  {% if site.author.email %}<li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>{% endif %}
+  {% if site.author.linkedin %}<li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" rel="me">LinkedIn</a></li>{% endif %}
+  {% if site.author.github %}<li><a href="https://github.com/{{ site.author.github }}" rel="me">GitHub</a></li>{% endif %}
+  {% if site.author.googlescholar %}<li><a href="{{ site.author.googlescholar }}" rel="me">Google Scholar</a></li>{% endif %}
+  {% if site.author.orcid %}<li><a href="{{ site.author.orcid }}" rel="me">ORCID</a></li>{% endif %}
+  {% if site.author.researchgate %}<li><a href="{{ site.author.researchgate }}" rel="me">ResearchGate</a></li>{% endif %}
+  {% if site.author.kaggle %}<li><a href="https://www.kaggle.com/{{ site.author.kaggle }}" rel="me">Kaggle</a></li>{% endif %}
+  {% if site.author.twitter %}<li><a href="https://x.com/{{ site.author.twitter }}" rel="me">X</a></li>{% endif %}
 </ul>
-
-{% unless include.cta == "false" %}
-  <div class="e-actions">
-    {% if site.author.email %}
-      <a class="e-btn e-btn--accent" href="mailto:{{ site.author.email }}">Get in touch</a>
-    {% endif %}
-    <a class="e-btn" href="{{ base_path }}/cv/">Read the CV</a>
-  </div>
-{% endunless %}

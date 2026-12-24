@@ -1,4 +1,5 @@
 ---
+published: false # theme sample, not real teaching
 title: "Teaching experience 2"
 collection: teaching
 type: "Workshop"

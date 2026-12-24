@@ -1,0 +1,70 @@
+# The "In a hurry?" box on the homepage. No AI and no server: a question is
+# matched against `match` from top to bottom, and the first hit gives the answer.
+# Naming a project always answers with that project's `summary`, before these rules.
+#
+# match  a regular expression, case ignored
+# links  the pages that back the answer up; their squares light up
+try:
+  - "What did you build at AskTuring?"
+  - "How do you stop AI from making things up?"
+  - "Are you open to work?"
+
+unknown: "That isn’t on this site, so I won’t guess. Email me and I’ll answer it myself."
+
+answers:
+  - match: "open to|hire|hiring you|available|\\bjobs?\\b|freelance|contact|email|reach"
+    text: "Yes, write to me about AI engineering roles, research, or a system that keeps getting things wrong."
+    links: [{ label: "Contact", url: /contact/ }, { label: "About", url: /about/ }]
+
+  - match: "making things up|make things up|hallucinat|trust|wrong|reliab|\\bcit(e|ation)|source|evidence"
+    text: "Corrective RAG checks whether the search found enough before it answers, and searches the web if it didn’t. At AskTuring, moving from OCR text to vision-language models took citation accuracy from 62% to 88%."
+    links: [{ label: "Corrective RAG", url: /portfolio/corrective-rag/ }, { label: "AskTuring", url: /portfolio/askturing/ }]
+
+  - match: "\\bfirst\\b|\\bstart\\b|\\bbest\\b|favou?rite|proud|recommend"
+    text: "Start with AskTuring. I led the team that built the answering system, and more than 100 auditors use it."
+    links: [{ label: "AskTuring", url: /portfolio/askturing/ }]
+
+  - match: "token|\\bcosts?\\b|cheap|afford|expensive"
+    text: "I cut what reaches the model with adaptive chunking, context pruning and query-aware ranking. One question went from 208k tokens to 104.5k."
+    links: [{ label: "AskTuring", url: /portfolio/askturing/ }]
+
+  - match: "stack|\\btools?\\b|\\btech|language|framework|\\buse\\b"
+    text: "Mostly LangGraph, LangChain and FastAPI, with vision-language models, FAISS, Redis and PostgreSQL around them."
+    links:
+      - { label: "AskTuring", url: /portfolio/askturing/ }
+      - { label: "EasyQuery", url: /portfolio/easyquery-conversational-database-query-system/ }
+      - { label: "DeepCrawl-Chat", url: /portfolio/deepcrawl-chat-intelligent-web-crawler-and-rag-system/ }
+
+  - match: "vision|image|\\bscans?\\b|photo"
+    text: "I’ve built classifiers for medical scans, facial expressions and clothes, and a tool that trains one without code."
+    links:
+      - { label: "Kidney scan classifier", url: /portfolio/kidney-tumors-and-stones-classification/ }
+      - { label: "Emotion recognition", url: /portfolio/real-time-emotion-classification-from-face-images/ }
+      - { label: "Fashion recommender", url: /portfolio/fashion-recommendation-system-using-resnet-50/ }
+      - { label: "SpectraClassify", url: /portfolio/spectraclassify/ }
+
+  - match: "research|paper|publi|speech|bengali|bangla"
+    text: "I spend time on datasets, image segmentation and speech emotion recognition in English and Bengali. There is one pre-print, from 2023."
+    links: [{ label: "Publications", url: /publications/ }, { label: "About", url: /about/ }]
+
+  - match: "\\bstud(y|ied)|universit|degree|education|aiub"
+    text: "I studied Computer Science & Engineering at American International University-Bangladesh, from 2020 to 2023."
+    links: [{ label: "About", url: /about/ }]
+
+  - match: "\\bwhere\\b|\\bbased\\b|\\blive\\b|dhaka|location"
+    text: "I’m an AI engineer in Dhaka."
+    links: [{ label: "About", url: /about/ }]
+
+  - match: "\\bwrit(e|ing|ten)|blog|\\bposts?\\b|\\bbugs?\\b"
+    text: "I’ve written about seven bugs I found while rebuilding this site, and about implementing Corrective RAG."
+    links:
+      - { label: "Silent failures", url: /posts/2026/08/silent-failures-rebuilding-this-site/ }
+      - { label: "Implementing Corrective RAG", url: /posts/2025/12/corrective-rag/ }
+
+  - match: "\\bnow\\b|current|today"
+    text: "I’m at Inument, an AI hiring platform. When it scores a candidate, it shows the words in the interview that led to the score."
+    links: [{ label: "Inument", url: /portfolio/inument/ }]
+
+  - match: "\\bwho\\b|about you|yourself|experience|background"
+    text: "I’m an AI engineer in Dhaka. I like taking a system from a research notebook to something people use every day, then finding out what breaks."
+    links: [{ label: "About", url: /about/ }]

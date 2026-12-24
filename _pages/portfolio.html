@@ -1,38 +1,21 @@
 ---
-layout: archive
-title: "Portfolio"
+title: "Work"
 excerpt: "AI and machine learning projects by Shanjidul Islam Sadhin — RAG systems, LLM agents, computer vision, and production ML infrastructure."
 permalink: /portfolio/
-last_modified_at: 2026-08-08
+layout: default
+last_modified_at: 2026-12-24
+# One button each. `kind` matches `kind:` in _portfolio/*.md.
+filters:
+  - { kind: llm, label: "Language models" }
+  - { kind: vis, label: "Computer vision" }
+  - { kind: app, label: "Apps and games" }
 ---
-
-{% comment %}
-  Project index (docs/04-information-architecture.md). Restyled in Phase 4 from
-  a flat archive list to the design system's card grid.
-
-  Featured projects (`featured: true`, the same flag the homepage reads) are
-  hoisted to the top rather than given a separate section — one grid keeps the
-  page scannable, and the "Featured" flag on the card carries the distinction.
-  Within each band, newest first.
-{% endcomment %}
-
-{% include base_path %}
-
-{% assign all_projects = site.portfolio | sort: "date" | reverse %}
-{% assign featured_projects = all_projects | where: "featured", true %}
-{% assign other_projects = all_projects | where_exp: "p", "p.featured != true" %}
-
-<div class="e-project-grid">
-  {% for project in featured_projects %}
-    {% include portfolio-card.html project=project featured=true %}
-  {% endfor %}
-  {% for project in other_projects %}
-    {% include portfolio-card.html project=project %}
-  {% endfor %}
+{% assign projects = site.portfolio | sort: "order" %}
+<div class="w pg">
+  <h1>Work</h1>
+  <div class="fl" role="group" aria-label="Show">
+    <button type="button" data-kind-filter="" aria-pressed="true">All {{ projects.size }}</button>
+    {% for f in page.filters %}<button type="button" data-kind-filter="{{ f.kind }}" aria-pressed="false">{{ f.label }}</button>{% endfor %}
+  </div>
+  <ul class="tiles" id="grid">{% for p in projects %}{% include tile.html project=p level="h2" %}{% endfor %}</ul>
 </div>
-
-<p class="e-archive-note">
-  Source for most of these lives on
-  <a class="e-link" href="https://github.com/{{ site.author.github }}" rel="me">GitHub</a>.
-  For the research side, see <a class="e-link" href="{{ base_path }}/publications/">publications</a>.
-</p>

@@ -2,8 +2,15 @@
 title: "DeepCrawl-Chat: An Intelligent Web Crawler and RAG System"
 excerpt: "Architected and built an intelligent system for advanced web crawling, information extraction, and Retrieval-Augmented Generation (RAG) to enable conversational querying of web content."
 collection: portfolio
+name: "DeepCrawl-Chat"
+art: deepcrawl
+kind: llm
+order: 5
+home: tile
+one_liner: "Crawl a website, then talk to it"
+summary: "It crawls the sites you choose, builds a knowledge base from them and answers questions from it."
+repo: https://github.com/sadhiin/DeepCrawl-Chat
 date: 2025-03-01
-featured: true
 tech_stack:
   - "FastAPI"
   - "LangChain"
