@@ -1,4 +1,4 @@
 {% comment %}
-  A pixel picture of a project. `project` is a _portfolio entry, `class` is optional.
-  `art` picks the scene in assets/js/site/scenes.js; `dark: true` puts it on green.
-{% endcomment %}<span class="pic{% if include.project.dark %} d{% endif %}{% if include.class %} {{ include.class }}{% endif %}" data-pic="{{ include.project.art | default: 'fallback' }}"><canvas aria-hidden="true"></canvas></span>
+  The moving picture of a project. `project` is a _portfolio entry, `class` is optional.
+  `art` picks the drawing in assets/js/site/scenes.js.
+{% endcomment %}<span class="pic{% if include.class %} {{ include.class }}{% endif %}" data-pic="{{ include.project.art | default: 'fallback' }}"><canvas aria-hidden="true"></canvas></span>

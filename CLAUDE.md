@@ -128,7 +128,7 @@ location: "City, Country"
 
 ## Configuration Reference
 
-> **Changing how the site looks or reads** — words, projects, colours, pixel
+> **Changing how the site looks or reads** — words, projects, colours,
 > pictures — is covered in **`docs/10-customizing-the-site.md`**. The reference
 > below covers site-wide configuration only.
 
@@ -169,9 +169,12 @@ location: "City, Country"
 - **Type**: Jekyll static site using "Academic Pages" theme.
 - **Structure**:
   - `_pages/`: Static pages like About, CV.
-  - `_includes/`: Reusable HTML components (head, masthead, footer, pic, tile, jobs, ask).
+  - `_includes/`: Reusable HTML components (head, masthead, footer, pic, tile, jobs, agent-lines).
   - `_layouts/`: Page templates (default, home, project, post, about, archive, single).
   - `assets/css/site.css`: All styles. Colours are variables at the top.
-  - `assets/js/site/`: Pixel pictures, cloth, and page behaviour (ES modules).
+  - `assets/js/site/`: Pictures, flying sheets, question box, and page behaviour (ES modules).
+  - `agent/`: The AI agent behind the question box (Cloudflare Worker, deployed by hand,
+    not part of the Jekyll build). See `agent/README.md` and `docs/11-papers-and-agent.md`.
+    After editing `_data/ask.yml`, build and run `node --no-warnings agent/check-answers.mjs _site`.
   - `_sass/`, `assets/css/main.scss`, `assets/js/main.min.js`: Old theme, unused.
   - `markdown_generator/`: Scripts to auto-generate content from CSV/BibTeX.

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin preview</title>
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 600;src:url("schibsted-grotesk.woff2") format("woff2")}
+:root{--bg:#f4f6f9;--ink:#17202e;--soft:#566277;--line:#d8dee7;--act:#2453d6;--ok:#127a4b;--warn:#a14b00}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.app{display:grid;grid-template-columns:224px 1fr;min-height:100vh}
+aside{background:var(--ink);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+aside b{padding:0 12px 18px;font-weight:600}
+aside button{background:none;border:0;color:#cdd5e2;text-align:left;padding:10px 12px;border-radius:6px;cursor:pointer}
+aside button:hover{background:#ffffff14}aside [aria-current]{background:#fff;color:var(--ink);font-weight:600}
+aside p{margin-top:auto;padding:12px;color:#a8b3c5;font-size:.875rem}aside a{color:#fff}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;padding:14px clamp(18px,3vw,40px)}
+.top span{margin-right:auto;color:var(--soft)}.top .has{color:var(--warn);font-weight:600}
+.btn{background:var(--act);color:#fff;border:0;border-radius:6px;padding:10px 18px;font-weight:600;cursor:pointer}
+.btn:hover{background:#1b43b3}.btn:active{transform:scale(.98)}.btn:disabled{background:#c3cad6;cursor:default;transform:none}
+.btn.q{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.btn.q:hover{background:#eaeef4}
+main{padding:clamp(20px,3vw,40px);max-width:1240px}
+h1{font-size:1.9rem;letter-spacing:-.02em;font-weight:600;line-height:1.15}h1+p{color:var(--soft);margin:6px 0 26px;max-width:62ch}
+h2{font-size:1.15rem;font-weight:600;margin-bottom:12px}
+.hd{display:flex;justify-content:space-between;gap:16px;align-items:start}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.rows{background:#fff;border-radius:8px;box-shadow:0 0 0 1px var(--line)}
+.rows li{display:flex;gap:14px;align-items:center;padding:13px 18px;border-top:1px solid var(--line)}.rows li:first-child{border:0}
+.rows .t{flex:1}.rows .t b{font-weight:600;display:block}.rows small{color:var(--soft);font-size:.9rem}
+.st{font-size:.9rem;color:var(--ok);white-space:nowrap}.st.d{color:var(--warn)}
+.lk{background:none;border:0;color:var(--act);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;padding:6px 4px}
+.mv{display:flex}.mv button{width:34px;height:34px;border:0;background:none;cursor:pointer;border-radius:6px}.mv button:hover{background:#eaeef4}.mv button:disabled{opacity:.25}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+label,.f{display:block;font-weight:600;margin-bottom:16px}label small,.f small{font-weight:400;color:var(--soft);float:right}
+input[type=text],textarea,select{display:block;width:100%;margin-top:6px;background:#fff;border:1px solid #b6c0cf;border-radius:6px;padding:10px 12px;font-weight:400}
+textarea{resize:vertical;line-height:1.55}
+.paper{background:#fff;border-radius:8px;box-shadow:0 0 0 1px var(--line);padding:clamp(20px,3vw,40px);position:sticky;top:84px}
+.paper h3{font-size:1.8rem;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}.paper .x{color:var(--soft);margin-bottom:20px}.paper h4{font-size:1.2rem;margin:20px 0 6px}.paper p+p{margin-top:12px}.paper code{background:#eef1f6;padding:.1em .35em;border-radius:4px}
+.chk li{padding:3px 0;color:var(--warn)}.chk li::before{content:"○ "}.chk .y{color:var(--ok)}.chk .y::before{content:"✓ "}
+.looks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.looks button{background:#fff;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:8px;padding:12px 14px;text-align:left;cursor:pointer;font-weight:600;display:flex;gap:10px;align-items:center}
+.looks i{width:26px;height:26px;border-radius:50%;flex:none}[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--act)!important}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.sw button{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer}.sw [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--act)!important}
+.seg{display:inline-flex;margin-top:8px;background:#e3e8f0;border-radius:8px;padding:3px}.seg button{border:0;background:none;padding:8px 18px;border-radius:6px;cursor:pointer}.seg [aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #0002!important;font-weight:600}
+.frame{position:sticky;top:84px;aspect-ratio:16/11;overflow:hidden;border-radius:8px;box-shadow:0 0 0 1px var(--line);background:#dde3ec}
+.frame iframe{border:0;width:1280px;height:880px;transform-origin:0 0;position:absolute}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}.pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;background:#dde3ec}
+.drop{border:2px dashed #b6c0cf;border-radius:8px;padding:30px;text-align:center;color:var(--soft);margin-bottom:22px}
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 90px;background:var(--ink);color:#fff;padding:13px 20px;border-radius:8px;transition:translate .35s cubic-bezier(.2,.9,.25,1);z-index:9;max-width:90vw}#toast.on{translate:-50% 0}
+@media (max-width:900px){.app{display:block}aside{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:10px}aside b,aside p{display:none}aside button{white-space:nowrap;flex:none}.split{grid-template-columns:1fr}.paper,.frame{position:relative;top:0}.hd{flex-wrap:wrap}.rows li{flex-wrap:wrap}.rows .t{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style></head><body>
+<div class="app">
+<aside><b>sadhiin.github.io</b><nav aria-label="Admin" style="display:contents"></nav><p>Preview only. Nothing here is saved. <a href="index.html">Back to the board</a></p></aside>
+<div><div class="top"><span id="state" role="status">Everything is live</span><button class="btn" id="publish" disabled>Publish</button></div><main id="view" tabindex="-1"></main></div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=(s)=>String(s).replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const D={
+ posts:[{t:'Silent Failures I Found While Rebuilding This Site',c:'Learning Log',e:'A full redesign surfaced seven bugs on this site. Every one of them built clean, rendered without an error, and had been live for months.',g:'Jekyll',b:'## What went wrong\n\nEvery bug **built clean**. Nothing warned me.',live:true},{t:'Implementing Corrective RAG (c-RAG) for More Reliable LLM Systems',c:'Deep Dive',e:'Standard RAG assumes retrieval worked. c-RAG adds a decision node that judges the retrieved context first, and only then generates.',g:'RAG',b:'## The problem\n\nStandard RAG assumes the search worked.',live:true}],
+ projects:[['AskTuring','Big, on the homepage'],['Inument','Big, on the homepage'],['Corrective RAG','Big, on the homepage'],['EasyQuery','Small, on the homepage'],['DeepCrawl-Chat','Small, on the homepage'],['YouTube summarizer','Work page only'],['MediChat','Work page only'],['SpectraClassify','Small, on the homepage'],['Kidney scan classifier','Work page only'],['Emotion recognition','Small, on the homepage'],['Fashion recommender','Work page only'],['AIG','Work page only'],['Podcast app','Work page only'],['Endless runner','Work page only']].map(([n,w])=>({n,w,l:''})),
+ pages:[['Home','/',0],['Work','/portfolio/',1],['Writing','/blog/',1],['About','/about/',1],['CV','/cv/',0],['Publications','/publications/',0],['Talks','/talks/',0],['Contact','/contact/',0]].map(([n,u,m])=>({n,u,m:!!m,live:true})),
+ look:{id:'papers',key:'#ffe04a',motion:'full',head:'I turn messy documents into answers you can check.'}};
+const V={},changes=new Set();let now='Overview',edit=null;
+const touch=(what)=>{changes.add(what);state()};
+function state(){const n=changes.size,s=$('#state');s.textContent=n?`${n} ${n===1?'change':'changes'} not published: ${[...changes].join(', ')}`:'Everything is live';s.className=n?'has':'';$('#publish').disabled=!n}
+let tt;const toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)};
+$('#publish').onclick=()=>{D.posts.forEach((p)=>p.ready&&(p.live=true));D.pages.forEach((p)=>p.live=true);changes.clear();state();toast('Published. On the real site this takes a minute or two.');if(!edit)go(now)};
+const go=(name)=>{now=name;edit=null;$$('aside button').forEach((b)=>b.textContent===name?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));V[name]($('#view'));scrollTo(0,0)};
+V.Overview=(v)=>{const d=D.posts.filter((p)=>!p.live).length;v.innerHTML=`<h1>What do you want to change?</h1><p>Pick a job. Nothing goes live until you press Publish.</p><div class="quick"><button class="btn" data-a="post">Write a post</button><button class="btn q" data-a="project">Add a project</button><button class="btn q" data-a="page">Add a page</button><button class="btn q" data-a="look">Change the look</button></div><h2>On your site now</h2><ul class="rows"><li><span class="t"><b>${D.posts.length} posts</b><small>${d?d+' still a draft':'All of them live'}</small></span><button class="lk" data-g="Writing">Open writing</button></li><li><span class="t"><b>${D.projects.length} projects</b><small>${D.projects.filter((p)=>p.w!=='Work page only').length} on the homepage</small></span><button class="lk" data-g="Projects">Open projects</button></li><li><span class="t"><b>${D.pages.length} pages</b><small>${D.pages.filter((p)=>p.m).length} in the top menu</small></span><button class="lk" data-g="Pages">Open pages</button></li></ul>`;
+ $$('[data-g]',v).forEach((b)=>b.onclick=()=>go(b.dataset.g));$$('[data-a]',v).forEach((b)=>b.onclick=()=>({post:newPost,project(){go('Projects');addProject()},page(){go('Pages');addPage()},look(){go('Look and motion')}})[b.dataset.a]())};
+V.Writing=(v)=>{v.innerHTML=`<div class="hd"><div><h1>Writing</h1><p>Drafts stay private until you publish them.</p></div><button class="btn">Write a post</button></div><ul class="rows">${D.posts.map((p,i)=>`<li><span class="t"><b>${esc(p.t||'Untitled')}</b><small>${esc(p.c)}</small></span><span class="st ${p.live?'':'d'}">${p.live?'Live':p.ready?'Ready to publish':'Draft'}</span><button class="lk" data-i="${i}">Edit</button></li>`).join('')}</ul>`;$('.btn',v).onclick=newPost;$$('[data-i]',v).forEach((b)=>b.onclick=()=>editor(D.posts[b.dataset.i]))};
+function newPost(){const p={t:'',c:'Learning Log',e:'',g:'',b:'',live:false};D.posts.unshift(p);go('Writing');editor(p)}
+const md=(s)=>esc(s).split(/\n{2,}/).map((b)=>/^## /.test(b)?`<h4>${b.slice(3)}</h4>`:b.trim()?`<p>${b.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`(.+?)`/g,'<code>$1</code>').replace(/\n/g,'<br>')}</p>`:'').join('');
+function editor(p){edit=p;const v=$('#view');v.innerHTML=`<div class="hd"><div><h1>${p.t?'Edit post':'New post'}</h1><p>The page on the right updates as you type.</p></div><button class="btn q" id="done">Back to writing</button></div><div class="split"><div><label>Title<small></small><input type="text" id="t" value="${esc(p.t)}"></label><label>Short summary<small></small><textarea id="e" rows="3">${esc(p.e)}</textarea></label><label>Type of post<select id="c">${['Learning Log','Deep Dive','Project Notes','Field Notes'].map((c)=>`<option ${c===p.c?'selected':''}>${c}</option>`).join('')}</select></label><label>Tags, separated by commas<input type="text" id="g" value="${esc(p.g)}"></label><label>Post<textarea id="b" rows="11" placeholder="Start writing. Use ## for a heading and **two stars** for bold.">${esc(p.b)}</textarea></label></div><div><div class="paper"><h3></h3><p class="x"></p><div class="bd"></div></div><h2 style="margin-top:24px">Before it goes live</h2><ul class="chk"></ul></div></div>`;
+ const draw=()=>{$('.paper h3').textContent=p.t||'Your title';$('.paper .x').textContent=p.e||'Your short summary';$('.bd').innerHTML=md(p.b);const sm=$$('label small');sm[0].textContent=`${p.t.length} of 60`;sm[1].textContent=`${p.e.length} of 155`;const c=[['A title of 60 letters or fewer',p.t&&p.t.length<=60],['A summary of 155 letters or fewer',p.e&&p.e.length<=155],['At least one tag',p.g.trim()],['Something written',p.b.trim()]];$('.chk').innerHTML=c.map(([t,y])=>`<li class="${y?'y':''}">${t}</li>`).join('');p.ready=c.every((x)=>x[1])};
+ for(const k of['t','e','c','g','b'])$('#'+k).oninput=(e)=>{p[k]=e.target.value;draw();touch('writing')};$('#done').onclick=()=>go('Writing');draw();if(!p.t)$('#t').focus()}
+V.Projects=(v)=>{v.innerHTML=`<div class="hd"><div><h1>Projects</h1><p>This order is the order on your site. Move the best work up.</p></div><button class="btn">Add a project</button></div><ul class="rows">${D.projects.map((p,i)=>`<li><span class="mv"><button aria-label="Move ${esc(p.n)} up" data-u="${i}" ${i?'':'disabled'}>↑</button><button aria-label="Move ${esc(p.n)} down" data-d="${i}" ${i<D.projects.length-1?'':'disabled'}>↓</button></span><span class="t"><b>${esc(p.n)}</b>${p.l?`<small>${esc(p.l)}</small>`:''}</span><select aria-label="Where ${esc(p.n)} shows" data-w="${i}" style="width:auto;margin:0">${['Big, on the homepage','Small, on the homepage','Work page only','Hidden'].map((w)=>`<option ${w===p.w?'selected':''}>${w}</option>`).join('')}</select></li>`).join('')}</ul>`;
+ $('.btn',v).onclick=addProject;const mv=(i,j)=>{const a=D.projects;[a[i],a[j]]=[a[j],a[i]];touch('project order');V.Projects(v)};$$('[data-u]',v).forEach((b)=>b.onclick=()=>{const i=+b.dataset.u;mv(i,i-1);($(`[data-u="${i-1}"]:enabled`)||$(`[data-d="${i-1}"]`)).focus()});$$('[data-d]',v).forEach((b)=>b.onclick=()=>{const i=+b.dataset.d;mv(i,i+1);($(`[data-d="${i+1}"]:enabled`)||$(`[data-u="${i+1}"]`)).focus()});$$('[data-w]',v).forEach((s)=>s.onchange=()=>{D.projects[s.dataset.w].w=s.value;touch('projects')})};
+function form(title,fields,ok){const v=$('#view'),el=document.createElement('form');el.className='rows';el.style.cssText='padding:22px;margin-bottom:22px;max-width:640px';el.innerHTML=`<h2>${title}</h2>${fields.map(([k,l])=>`<label>${l}<input type="text" name="${k}" required></label>`).join('')}<button class="btn">${title}</button> <button type="button" class="lk">Cancel</button>`;$('form',v)?.remove();$('.hd',v).after(el);$('input',el).focus();el.onsubmit=(e)=>{e.preventDefault();ok(Object.fromEntries(new FormData(el)))};$('.lk',el).onclick=()=>el.remove()}
+function addProject(){form('Add project',[['n','Name'],['l','What it does, in one line']],(d)=>{D.projects.unshift({...d,w:'Work page only'});touch('projects');V.Projects($('#view'));toast('Project added. Publish when you’re ready.')})}
+V.Pages=(v)=>{v.innerHTML=`<div class="hd"><div><h1>Pages</h1><p>Keep the top menu short. Three words fit on a phone.</p></div><button class="btn">Add a page</button></div><ul class="rows">${D.pages.map((p,i)=>`<li><span class="t"><b>${esc(p.n)}</b><small>${esc(p.u)}</small></span>${p.live?'':'<span class="st d">Not published</span>'}<label style="margin:0;font-weight:400"><input type="checkbox" data-m="${i}" ${p.m?'checked':''}> In the top menu</label></li>`).join('')}</ul>`;$('.btn',v).onclick=addPage;$$('[data-m]',v).forEach((c)=>c.onchange=()=>{D.pages[c.dataset.m].m=c.checked;touch('menu')})};
+function addPage(){form('Add page',[['n','Page name']],({n})=>{D.pages.push({n,u:'/'+(n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'page')+'/',m:false,live:false});touch('pages');V.Pages($('#view'));toast('Page added. Publish when you’re ready.')})}
+const LOOKS=[['papers','Papers','#2453d6','#ffe04a'],['map','Map','#231a66','#ffd15c'],['river','River','#0f3b36','#e2a35c'],['letters','Letters','#f6b3cb','#d5173f']];
+V['Look and motion']=(v)=>{const L=D.look;v.innerHTML=`<h1>Look and motion</h1><p>Change it here and watch it happen on the right.</p><div class="split"><div><div class="f">Look<div class="looks" style="margin-top:8px">${LOOKS.map(([id,n,c])=>`<button data-l="${id}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div><div class="f">Accent colour<div class="sw">${['','#c9b6ff','#ff8f5a','#7ce0b0','#7fc4ff','#ff9ee0'].map((c,i)=>`<button data-c="${c}" aria-label="${i?c:'The look’s own colour'}"></button>`).join('')}</div></div><div class="f">Movement<br><span class="seg">${[['full','Full'],['calm','Calm'],['off','Off']].map(([k,n])=>`<button data-m="${k}">${n}</button>`).join('')}</span></div><label>Homepage headline<small></small><textarea id="hl" rows="2" maxlength="90">${esc(L.head)}</textarea></label></div><div class="frame"><iframe title="Live preview of the look"></iframe></div></div>`;
+ const f=$('iframe',v),send=()=>f.contentWindow?.postMessage({type:'look',key:L.key,motion:L.motion,headline:L.head},'*');
+ const fit=()=>{const w=$('.frame')?.clientWidth;if(w)f.style.transform=`scale(${w/1280})`};new ResizeObserver(fit).observe($('.frame'));
+ const mark=()=>{const own=LOOKS.find((l)=>l[0]===L.id)[3];$$('[data-l]').forEach((b)=>b.setAttribute('aria-pressed',b.dataset.l===L.id));$('.sw button').style.background=own;$('.sw button').dataset.c=own;$$('[data-c]').forEach((b,i)=>{if(i)b.style.background=b.dataset.c;b.setAttribute('aria-pressed',b.dataset.c===L.key&&(i===0||own!==L.key))});$$('[data-m]').forEach((b)=>b.setAttribute('aria-pressed',b.dataset.m===L.motion));$('label small').textContent=`${L.head.length} of 90`};
+ f.onload=send;f.src=L.id+'.html?embed';
+ $$('[data-l]',v).forEach((b)=>b.onclick=()=>{L.id=b.dataset.l;L.key=LOOKS.find((l)=>l[0]===L.id)[3];f.src=L.id+'.html?embed';mark();touch('look')});
+ $$('[data-c]',v).forEach((b)=>b.onclick=()=>{L.key=b.dataset.c;mark();send();touch('colour')});$$('[data-m]',v).forEach((b)=>b.onclick=()=>{L.motion=b.dataset.m;mark();send();touch('movement')});
+ let h;$('#hl').oninput=(e)=>{L.head=e.target.value;mark();touch('headline');clearTimeout(h);h=setTimeout(send,350)};mark()};
+V.Pictures=(v)=>{v.innerHTML=`<h1>Pictures</h1><p>Every picture needs a short description, for people who can’t see it.</p><div class="drop">Drop pictures here, or choose them from your computer.<br>This part is switched off in the preview.</div><div class="pics"><figure style="margin:0"><img src="../../../images/sadhin.jpg" alt="Shanjidul Islam Sadhin, smiling, in glasses and a black T-shirt"><label style="margin:10px 0">Description<input type="text" value="Shanjidul Islam Sadhin, smiling, in glasses and a black T-shirt"></label></figure></div>`;$('input',v).oninput=()=>touch('picture description')};
+for(const n of Object.keys(V)){const b=document.createElement('button');b.textContent=n;b.onclick=()=>go(n);$('aside nav').append(b)}
+go({writing:'Writing',look:'Look and motion',projects:'Projects'}[location.hash.slice(1)]||'Overview');
+</script></body></html>

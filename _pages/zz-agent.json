@@ -1,0 +1,49 @@
+---
+layout: null
+permalink: /agent.json
+sitemap: false
+---
+{%- comment -%}
+  Every page the agent may read, as plain lines. The Worker in agent/ and the
+  homepage both load this, so it is the only copy of the site's text they know.
+  The file name matters: Jekyll renders pages in name order, and the CV, About
+  and Contact pages must be rendered before their text can be copied from here.
+{%- endcomment -%}
+{%- assign about = site.pages | where: "url", "/about/" | first -%}
+{%- assign cv = site.pages | where: "url", "/cv/" | first -%}
+{%- assign contact = site.pages | where: "url", "/contact/" | first -%}
+{%- assign projects = site.portfolio | sort: "order" -%}
+{"pages":[
+{"id":"about","title":"About","url":{{ about.url | relative_url | jsonify }},"about":"Who Sadhin is, every job with dates, study and research","lines":[{{ about.heading | jsonify }}
+{%- include agent-lines.html html=about.content -%}
+{%- for job in site.data.experience -%},{{ job.company | append: ", " | append: job.role | append: ", " | append: job.when | jsonify }}{%- for item in job.did -%},{{ item | jsonify }}{%- endfor -%}{%- endfor -%}
+{%- for item in about.study -%}{%- assign html = item | markdownify -%}{%- include agent-lines.html html=html -%}{%- endfor -%}
+]},
+{"id":"cv","title":"CV","url":{{ cv.url | relative_url | jsonify }},"about":"The long version: education, every job in detail, skills, languages, tools, talks","lines":["CV of Shanjidul Islam Sadhin"
+{%- include agent-lines.html html=cv.content -%}
+]},
+{"id":"contact","title":"Contact","url":{{ contact.url | relative_url | jsonify }},"about":"What Sadhin is open to, and how to get in touch","lines":["Contact"
+{%- include agent-lines.html html=contact.content -%}
+]}
+{%- for p in projects -%},
+{"id":{{ p.url | split: "/" | last | jsonify }},"title":{{ p.name | default: p.title | jsonify }},"url":{{ p.url | relative_url | jsonify }},"about":{{ p.one_liner | jsonify }},"lines":[{{ p.summary | default: p.excerpt | strip_html | normalize_whitespace | jsonify }}
+{%- if p.role -%},{{ "Role: " | append: p.role | jsonify }}{%- endif -%}
+{%- if p.when -%},{{ "When: " | append: p.when | jsonify }}{%- endif -%}
+{%- if p.tech_stack -%},{{ p.tech_stack | join: ", " | prepend: "Built with: " | jsonify }}{%- endif -%}
+{%- for r in p.results -%},{{ r.label | append: ": " | append: r.value | jsonify }}{%- endfor -%}
+{%- unless p.results -%}{%- for c in p.changes -%},{{ c.label | append: ": " | append: c.before | append: " to " | append: c.after | jsonify }}{%- endfor -%}{%- endunless -%}
+{%- for s in p.steps -%},{{ s.text | jsonify }}{%- endfor -%}
+{%- include agent-lines.html html=p.content -%}
+]}
+{%- endfor -%}
+{%- for p in site.posts -%},
+{"id":{{ p.url | split: "/" | last | prepend: "post-" | jsonify }},"title":{{ p.title | jsonify }},"url":{{ p.url | relative_url | jsonify }},"about":{{ p.excerpt | strip_html | normalize_whitespace | prepend: "Blog post. " | jsonify }},"lines":[{{ p.date | date: "%B %-d, %Y" | jsonify }}
+{%- include agent-lines.html html=p.content -%}
+]}
+{%- endfor -%}
+{%- for p in site.publications -%},
+{"id":{{ p.url | split: "/" | last | jsonify }},"title":{{ p.title | jsonify }},"url":{{ p.url | relative_url | jsonify }},"about":"Publication","lines":[{% assign year = p.date | date: "%Y" %}{{ p.venue | append: ", " | append: year | jsonify }}
+{%- include agent-lines.html html=p.content -%}
+]}
+{%- endfor -%}
+]}

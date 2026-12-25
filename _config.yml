@@ -172,6 +172,12 @@ social:
     - "https://www.kaggle.com/alphapii"
 
 
+# The question box on the homepage. Empty `url`: it uses the answers in
+# _data/ask.yml and no AI. To switch the AI on, see agent/README.md.
+agent:
+  url                    :
+  sitekey                : # Cloudflare Turnstile site key (public), optional
+
 # Analytics
 analytics:
   provider               :  "false" # false (default), "google", "google-universal", "google-analytics-4", "custom"
@@ -222,6 +228,7 @@ exclude:
   # e.g. /docs/09-migration-tracker.md and /scripts/update_site_from_resume.py
   # are publicly fetchable. Phase 6 (see docs/09-migration-tracker.md).
   - docs
+  - agent
   - scripts
   - skills-lock.json
 keep_files:

@@ -1,0 +1,6 @@
+# Copy to .dev.vars for trying the agent on this computer. Never commit .dev.vars.
+SITE=http://localhost:4000
+ORIGINS=http://localhost:4000
+ANTHROPIC_API_KEY=your-key
+# For the free pretend Claude (npm run fake), use this line and any key:
+# ANTHROPIC_BASE_URL=http://127.0.0.1:8788
