@@ -1,21 +1,13 @@
 /* Everything a visitor can press. Pages work without it; this adds the pictures and the feel. */
-import { BAYER, calm, picture } from './pixels.js';
-import { footerCloth, openingCloth } from './cloth.js';
+import { calm, picture } from './pictures.js';
+import { agent } from './agent.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
 
-/* ---------- opening and footer ---------- */
-const cloth = $('#cloth');
-if (cloth) {
-  openingCloth(cloth);
-  /* the bar is green while it sits on the green opening */
-  new IntersectionObserver((e) => $('#bar').classList.toggle('past', !e[0].isIntersecting), {
-    rootMargin: '-64px 0px 0px',
-  }).observe(cloth.parentElement);
-}
-footerCloth($('#jam'));
+const opening = $('#hero');
+if (opening) agent(opening);
 
 /* ---------- pictures ---------- */
 function card(box) {
@@ -204,65 +196,6 @@ if (toc && headings.length > 1) {
   spy();
 }
 
-/* ---------- ask ----------
-   The answers are written in _data/ask.yml and picked by keyword. Nothing leaves the page. */
-const ask = $('.ask');
-if (ask) {
-  const { projects, answers, unknown, email } = JSON.parse($('#ask-data').textContent);
-  const rules = answers.map((a) => ({ ...a, test: new RegExp(a.match, 'i') }));
-  const squares = $$('.shelf i', ask);
-  const out = $('.ans', ask);
-  let turn = 0;
-
-  const reply = (q) => {
-    const p = projects.find((p) => q.toLowerCase().includes(p.label.toLowerCase()));
-    if (p) return { text: p.text, links: [p] };
-    return rules.find((r) => r.test.test(q)) || { text: unknown, links: [{ label: 'Email me', url: 'mailto:' + email }] };
-  };
-  const answer = (q) => {
-    const me = ++turn;
-    const { text, links } = reply(q);
-    squares.forEach((s) => (s.className = ''));
-    out.textContent = '';
-    const done = () => {
-      squares.forEach((s) => (s.className = links.some((l) => l.url === s.dataset.url) ? 'hit' : ''));
-      const p = document.createElement('p');
-      p.textContent = text;
-      const ul = document.createElement('ul');
-      for (const l of links) {
-        const a = document.createElement('a');
-        a.href = l.url;
-        a.textContent = l.label;
-        ul.appendChild(document.createElement('li')).append(a);
-      }
-      out.append(p, ul);
-    };
-    if (calm.matches) return done();
-    let i = 0;
-    (function look() {
-      if (me !== turn) return;
-      if (i >= squares.length) return done();
-      squares[i].className = 'on';
-      if (i > 2) squares[i - 3].className = '';
-      i++;
-      setTimeout(look, 38);
-    })();
-  };
-
-  $('form', ask).addEventListener('submit', (e) => {
-    e.preventDefault();
-    const input = e.target.q;
-    if (input.value.trim()) answer(input.value.trim());
-    else input.focus();
-  });
-  $$('.try button', ask).forEach((b) =>
-    b.addEventListener('click', () => {
-      $('input', ask).value = b.textContent;
-      answer(b.textContent);
-    }),
-  );
-}
-
 /* ---------- copy email ---------- */
 $$('[data-copy]').forEach((b) => {
   const label = b.textContent;
@@ -280,13 +213,12 @@ $$('[data-copy]').forEach((b) => {
   });
 });
 
-/* ---------- light and dark, changed over pixel by pixel ---------- */
+/* ---------- light and dark ---------- */
 const system = matchMedia('(prefers-color-scheme: dark)');
 const tint = () => dispatchEvent(new Event('tint'));
 system.addEventListener('change', tint);
 
 $('#theme').addEventListener('click', () => {
-  if ($('#fade')) return;
   const dark = root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
   const flip = () => {
     root.dataset.theme = dark ? 'light' : 'dark';
@@ -297,34 +229,8 @@ $('#theme').addEventListener('click', () => {
     }
     tint();
   };
-  if (calm.matches) return flip();
-  const c = document.createElement('canvas');
-  const x = c.getContext('2d');
-  const k = innerWidth < 700 ? 14 : 20;
-  c.id = 'fade';
-  c.width = Math.ceil(innerWidth / k);
-  c.height = Math.ceil(innerHeight / k);
-  document.body.append(c);
-  x.fillStyle = dark ? '#ffffff' : '#0b1512';
-  let n = 0;
-  let clearing = false;
-  (function frame() {
-    const limit = (++n / 7) * 256;
-    for (let y = 0; y < c.height; y++) {
-      for (let q = 0; q < c.width; q++) {
-        if (BAYER[(y & 7) * 8 + (q & 7)] >= limit) continue;
-        if (clearing) x.clearRect(q, y, 1, 1);
-        else x.fillRect(q, y, 1, 1);
-      }
-    }
-    if (n >= 7) {
-      if (clearing) return c.remove();
-      flip();
-      clearing = true;
-      n = 0;
-    }
-    setTimeout(frame, 32);
-  })();
+  if (!document.startViewTransition || calm.matches) return flip();
+  document.startViewTransition(flip).ready.catch(() => {});
 });
 
 /* coming back with the back button: the page may have been kept from before the theme changed */

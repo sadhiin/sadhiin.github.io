@@ -39,7 +39,7 @@
   });
 </script>
 
-<link rel="preload" href="{{ '/assets/fonts/site/schibsted-grotesk.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/site/familjen-grotesk.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 <script type="module" src="{{ '/assets/js/site/site.js' | relative_url }}"></script>
-{% assign modules = "cloth,pixels,scenes" | split: "," %}{% for module in modules %}<link rel="modulepreload" href="{{ '/assets/js/site/' | append: module | append: '.js' | relative_url }}">{% endfor %}
+{% assign modules = "pictures,scenes,agent,desk,proof" | split: "," %}{% for module in modules %}<link rel="modulepreload" href="{{ '/assets/js/site/' | append: module | append: '.js' | relative_url }}">{% endfor %}

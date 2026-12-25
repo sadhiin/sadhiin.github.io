@@ -1,0 +1,3 @@
+# Points a local build of the site at a local agent. See README.md.
+agent:
+  url: http://localhost:8787

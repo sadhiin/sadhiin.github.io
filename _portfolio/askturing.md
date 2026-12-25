@@ -7,7 +7,6 @@ art: askturing
 kind: llm
 order: 1
 home: lead
-dark: true
 one_liner: "Answers for financial auditors, with the source line attached"
 summary: "Auditors ask questions about long financial documents. I led the team that built the answering system, and more than 100 auditors use it."
 role: "Applied AI Engineer L2, team lead"

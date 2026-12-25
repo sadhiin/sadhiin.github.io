@@ -1,0 +1,11 @@
+{%- comment -%}
+  Turns rendered HTML into JSON strings, one per paragraph, list item or heading.
+  Used by _pages/zz-agent.json. Always follows another line, so it starts with a comma.
+{%- endcomment -%}
+{%- capture newline %}
+{% endcapture -%}
+{%- assign cut = include.html | replace: newline, " " | replace: "<p", " <p" | replace: "<br", " <br" | replace: "</p>", "@@" | replace: "</li>", "@@" | replace: "<ul>", "@@" | replace: "<ol>", "@@" | replace: "</pre>", "@@" | replace: "</tr>", "@@" | replace: "</h1>", "@@" | replace: "</h2>", "@@" | replace: "</h3>", "@@" | replace: "</h4>", "@@" | replace: "</td>", " " | replace: "</th>", " " | split: "@@" -%}
+{%- for piece in cut -%}
+{%- assign line = piece | strip_html | replace: "&amp;", "&" | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | normalize_whitespace -%}
+{%- if line.size > 2 -%},{{ line | jsonify }}{%- endif -%}
+{%- endfor -%}

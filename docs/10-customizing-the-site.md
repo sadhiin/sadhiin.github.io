@@ -23,7 +23,8 @@ There is no CSS or JavaScript build step.
 | Work history (homepage and About) | `_data/experience.yml` |
 | Full CV | `_pages/cv.md` |
 | About text and study list | `_pages/about.md` |
-| "In a hurry?" questions and answers | `_data/ask.yml` |
+| The questions under the question box, and the answers written by hand | `_data/ask.yml` |
+| The AI agent: switching it on, limits, rules | `agent/README.md` |
 | Top menu and footer links | `_data/navigation.yml` |
 | Email and profile links | `author:` in `_config.yml` |
 | Posts | `_posts/` (rules in `CLAUDE.md`) |
@@ -40,8 +41,7 @@ There is no CSS or JavaScript build step.
 | `order` | Position on `/portfolio/`, and which project comes next |
 | `kind` | `llm`, `vis` or `app`: the filter it belongs to |
 | `home` | `lead` for the three big ones on the homepage, `tile` for the small row, or leave it out |
-| `art` | Which pixel picture to draw. Leave it out for a plain woven diamond |
-| `dark` | `true` draws the picture on green |
+| `art` | Which picture to draw. Leave it out for a plain pile of sheets |
 | `role`, `when`, `tech_stack`, `repo`, `writeup` | The facts beside the text |
 | `note`, `results` | Homepage only, for a `lead` project |
 | `steps` | Buttons under the big picture. `until` is where in the animation (0 to 1) each one stops |
@@ -52,20 +52,24 @@ The homepage layout expects three `lead` projects.
 ## Colours and type
 
 All of it is in `assets/css/site.css`. The variables at the top set the colours,
-as `light-dark(light, dark)`. The pixel pictures and the cloth read the same
+as `light-dark(light, dark)`. The pictures and the sheets read the same
 variables, so one change reaches everything. Check that text stays easy to read
 in both modes.
 
-Fonts are Schibsted Grotesk, and Literata for posts, served from `assets/fonts/site/`.
+Fonts are Familjen Grotesk, and Literata for posts, served from `assets/fonts/site/`.
 
 ## Pictures and motion
 
 | File in `assets/js/site/` | Holds |
 |---|---|
 | `scenes.js` | One small drawing per project. `p` runs from 0 to 1 through its story |
-| `pixels.js` | Turns a drawing into on/off pixels and plays it |
-| `cloth.js` | The jamdani cloth in the opening and the footer |
-| `site.js` | Buttons, filter, contents list, question box, light/dark, page transitions |
+| `pictures.js` | Plays a drawing, and stops it when it is done or off screen |
+| `desk.js` | The flying sheets in the opening |
+| `agent.js` | The question box, its steps and the marked line |
+| `proof.js` | Checks that a quote and the numbers are on a page. The agent's server uses it too |
+| `site.js` | Buttons, filter, contents list, light/dark, page transitions |
+
+Yellow only ever means "here is the proof", so don't use it for decoration.
 
 Motion runs when something is reached or touched, then stops. Visitors who ask
 their system for reduced motion get still pictures.

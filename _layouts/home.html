@@ -9,16 +9,34 @@ layout: default
 {% assign leads = projects | where: "home", "lead" %}
 {% assign tiles = projects | where: "home", "tile" %}
 
-<header id="top">
-  <canvas id="cloth" aria-hidden="true"></canvas>
-  <div class="w">
-    <h1>{{ page.headline }}</h1>
-    <p>{{ page.intro }}</p>
-    <div class="go">
-      <a class="btn" href="{{ '/portfolio/' | relative_url }}">See my work</a>
-      <button type="button" class="btn b" data-copy="{{ site.author.email }}">Copy my email</button>
+{% comment %} The question box. assets/js/site/agent.js runs it; the hand-written answers are in _data/ask.yml. {% endcomment %}
+<header id="hero">
+  <div class="w stage">
+    <div class="say">
+      <h1>{{ page.headline }}</h1>
+      <p>{{ page.intro }}</p>
+      <form class="ask"><input name="q" aria-label="Your question" placeholder="Ask about my work" autocomplete="off" maxlength="300"><button>Ask</button></form>
+      <div class="try" role="group" aria-label="Questions to try">{% for q in site.data.ask.try %}<button type="button">{{ q }}</button>{% endfor %}</div>
+    </div>
+    <div class="spot">
+      <div id="desk" aria-hidden="true"></div>
+      <a id="found" href="{{ '/portfolio/' | relative_url }}"><b></b><p></p><p class="hit"></p><p></p><span class="go">Open this page</span></a>
+    </div>
+    <div class="out">
+      <div aria-live="polite"><p class="asked"></p><ul class="did"></ul><p class="said"></p><p class="s note"></p></div>
+      {% if site.agent.url %}<p class="s">Your question goes to an AI (Claude, by Anthropic) that can only read this site. This site doesn’t save it, but Anthropic may keep it for 30 days. Please don’t type anything private.</p>{% endif %}
     </div>
   </div>
+  <noscript><style>.ask, .try { display: none; }</style></noscript>
+  <script type="application/json" id="ask-data">
+  {
+    "text": {{ '/agent.json' | relative_url | jsonify }},
+    "email": {{ site.author.email | jsonify }},
+    "agent": { "url": {{ site.agent.url | default: "" | jsonify }}, "sitekey": {{ site.agent.sitekey | default: "" | jsonify }} },
+    "unknown": {{ site.data.ask.unknown | jsonify }},
+    "answers": {{ site.data.ask.answers | jsonify }}
+  }
+  </script>
 </header>
 
 <section class="w sec" aria-labelledby="home-work">
@@ -48,9 +66,4 @@ layout: default
 <section class="w sec two">
   <h2 class="h">Writing</h2>
   <div>{% for post in site.posts limit: 3 %}{% include post-link.html post=post %}{% endfor %}</div>
-</section>
-
-<section class="w sec two">
-  <h2 class="h">In a hurry?</h2>
-  {% include ask.html %}
 </section>

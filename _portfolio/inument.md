@@ -7,7 +7,6 @@ art: inument
 kind: llm
 order: 2
 home: lead
-dark: true
 one_liner: "Interview scores that show their evidence"
 summary: "An AI hiring platform. When it scores a candidate, it shows the words in the interview that led to the score."
 note: "Sign-ups up 70% after self-serve onboarding"

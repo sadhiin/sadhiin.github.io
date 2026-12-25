@@ -1,0 +1,20 @@
+// The small server behind the question box. How to switch it on: README.md
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-agent",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    // Where the pages are read from, and which sites may ask.
+    "SITE": "https://sadhiin.github.io",
+    "ORIGINS": "https://sadhiin.github.io",
+    // claude-opus-5-6, claude-sonnet-5-6 or claude-haiku-5-5
+    "MODEL": "claude-opus-5-6",
+    // Limits. A day is a UTC day, a month is a calendar month.
+    "PER_VISITOR_A_DAY": 12,
+    "PER_DAY": 200,
+    "DOLLARS_A_MONTH": 5
+  },
+  "durable_objects": { "bindings": [{ "name": "GATE", "class_name": "Gate" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Gate"] }]
+}

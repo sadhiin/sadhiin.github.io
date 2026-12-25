@@ -1,9 +1,16 @@
-/* The little story each project picture tells.
-   Scenes are drawn small in two channels, and pixels.js turns them into on/off pixels:
-   red is tone in the ink colour, green is the one thing that matters, in marigold.
-   p runs 0 to 1 through the story and p = 1 is the still picture. The space is 200 x 130. */
-const T = (v) => `rgb(${Math.max(0, Math.min(255, v)) | 0},0,0)`,
-  K = (v) => `rgb(0,${Math.max(0, Math.min(255, v)) | 0},0)`;
+/* The little story each project picture tells, drawn as flat paper shapes in a 200 x 130 space.
+   T(v) is tone, from the desk (0) to the paper (255). K(v) is the highlighter: the one thing that matters.
+   p runs 0 to 1 through the story and p = 1 is the still picture. pictures.js sets the colours. */
+let desk = [0, 0, 0];
+let paper = [255, 255, 255];
+let key = [255, 224, 74];
+export const setInks = (inks) => ({ desk, paper, key } = inks);
+const mixed = (to, v) => {
+  const k = Math.max(0, Math.min(1, v / 255));
+  return `rgb(${desk.map((c, i) => Math.round(c + (to[i] - c) * k))})`;
+};
+const T = (v) => mixed(paper, v),
+  K = (v) => mixed(key, v);
 const S = (p, a, b) => {
     p = Math.max(0, Math.min(1, (p - a) / (b - a)));
     return p * p * (3 - 2 * p);
@@ -41,20 +48,25 @@ const part = (g, q, len, c, w = 2) => {
 };
 /* Keys match `art:` in _portfolio/*.md. A project without a scene gets `fallback`. */
 export const scenes = {
-  /* a woven diamond closes around its centre */
+  /* sheets land in a pile, and the top one has a marked line */
   fallback(g, p) {
-    for (let r = 4; r > 0; r--) {
-      const q = S(p, (4 - r) * 0.18, (4 - r) * 0.18 + 0.3) * r * 13;
-      g.fillStyle = r % 2 ? T(0) : T(150 + r * 25);
-      g.beginPath();
-      g.moveTo(100, 65 - q);
-      g.lineTo(100 + q * 1.4, 65);
-      g.lineTo(100, 65 + q);
-      g.lineTo(100 - q * 1.4, 65);
-      g.fill();
+    for (let i = 0; i < 4; i++) {
+      const q = S(p, i * 0.17, i * 0.17 + 0.3);
+      if (!q) continue;
+      g.save();
+      g.translate(100, 65 - (1 - q) * 90);
+      g.rotate([-0.2, 0.14, -0.07, 0.02][i]);
+      rect(g, -34, -46, 68, 92, T(120 + i * 45));
+      for (let n = 0; n < 9; n++) rect(g, -25, -34 + n * 8, [50, 44, 50, 30, 48, 50, 38, 46, 22][n], 2.6, T(50));
+      g.restore();
     }
-    const s = 9 * S(p, 0.75, 1);
-    rect(g, 100 - s, 65 - s, s * 2, s * 2, K(255));
+    const m = S(p, 0.8, 1);
+    g.save();
+    g.translate(100, 65);
+    g.rotate(0.02);
+    rect(g, -27, -4.6, 50 * m, 6.4, K(255));
+    if (m) rect(g, -25, -2.8, 46 * m, 2.6, T(30));
+    g.restore();
   },
   /* a scan passes over the pages, one line lights up, and the answer keeps a thread back to it */
   askturing(g, p, t, b) {
