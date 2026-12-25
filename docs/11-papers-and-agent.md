@@ -53,6 +53,8 @@ visitor ─► site (GitHub Pages) ─► agent/ (Cloudflare Worker) ─► Clau
 
 Each question reserves its worst case from the month's money before it starts
 and gives back what it did not use (by itself after 90 seconds, if it was cut off), so a rush cannot overshoot the budget.
+A model call that times out or is cut off never tells us its cost, so it counts
+at its highest price (about $0.12). Calls are not retried automatically.
 That worst case is about $0.58 with Claude Opus 5.6, so the agent stops for the
 month once about $4.40 of the $5 is spent. Questions are not stored by us;
 Anthropic keeps API requests for 30 days with this model. A visitor is counted by a scrambled address (for IPv6, the /64 network) whose

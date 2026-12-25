@@ -80,9 +80,11 @@ export default {
       const began = Date.now();
       let dollars = 0;
       try {
-        const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL, maxRetries: 1, timeout: 25000 });
+        /* no automatic retries: a hidden second call would not be counted */
+        const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL, maxRetries: 0, timeout: 25000 });
         const spent = (d) => ((dollars += d), gate.spend(id, d));
-        const events = ask({ client, model: env.MODEL, pages, ...asked, spent, signal: AbortSignal.timeout(LONGEST_RUN) });
+        const calling = (d) => gate.calling(id, d);
+        const events = ask({ client, model: env.MODEL, pages, ...asked, calling, spent, signal: AbortSignal.timeout(LONGEST_RUN) });
         for await (const e of events) await send(e.type === 'answer' ? { ...e, ms: Date.now() - began, cost: dollars } : e);
       } catch (e) {
         /* the stream ends without an answer, and the page falls back to the written ones */

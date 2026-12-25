@@ -57,6 +57,20 @@ test('a refusal is a plain no, and a cut-off reply is an error', async () => {
   await assert.rejects(run(cut('max_tokens')));
   await assert.rejects(run(cut('schema_enforcement_failed')));
 });
+test('each call is announced at its highest price, and only a call that surely cost nothing is cleared', async () => {
+  const log = async (error) => {
+    const said = [];
+    const create = async () => { said.push('call'); throw error; };
+    const events = ask({ client: { beta: { messages: { create } } }, model: 'claude-opus-5-6', pages, q: 'x',
+      calling: (d) => said.push(d), spent: (d) => said.push(d) });
+    await assert.rejects(events.next(), error);
+    return said;
+  };
+  const most = 0.115; /* 15,000 tokens written to cache and 2,000 of output */
+  const failed = (status) => Object.assign(new Error('failed'), { status });
+  for (const status of [400, 429, 529]) assert.deepEqual(await log(failed(status)), [most, 'call', 0]);
+  for (const status of [undefined, 500, 504]) assert.deepEqual(await log(failed(status)), [most, 'call']);
+});
 test('the conversation only ever grows, and every call gets a result', async () => {
   const { sent } = await run('wrong number, then fixed');
   for (let i = 1; i < sent.length; i++) assert.deepEqual(sent[i].messages.slice(0, sent[i - 1].messages.length), sent[i - 1].messages);

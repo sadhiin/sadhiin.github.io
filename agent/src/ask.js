@@ -15,7 +15,8 @@ const MAX_TOKENS = 2000;
 const LONGEST_INPUT = 15000; /* page list, four of the longest pages, and the earlier turns */
 
 /* The most one question can cost. The gate sets this aside before the question starts. */
-export const worstCase = (model) => (TURNS * (LONGEST_INPUT * MODELS[model].cache + MAX_TOKENS * MODELS[model].write)) / 1e6;
+export const worstCase = (model) => TURNS * worstCall(model);
+const worstCall = (model) => (LONGEST_INPUT * MODELS[model].cache + MAX_TOKENS * MODELS[model].write) / 1e6;
 
 const cost = (m, u) =>
   (u.input_tokens * m.read +
@@ -71,8 +72,9 @@ const tools = (ids) => {
   ];
 };
 
-/* Yields { type: open | retry | answer | none }. `spent(dollars)` is awaited after every model call. */
-export async function* ask({ client, model, pages, q, before = [], spent = () => {}, signal }) {
+/* Yields { type: open | retry | answer | none }. `calling(dollars)` is awaited before every
+   model call with the most it can cost, and `spent(dollars)` after it with the real cost. */
+export async function* ask({ client, model, pages, q, before = [], calling = () => {}, spent = () => {}, signal }) {
   const m = MODELS[model];
   const opened = new Map();
   let failed = 0;
@@ -84,6 +86,7 @@ export async function* ask({ client, model, pages, q, before = [], spent = () =>
   ];
 
   for (let turn = 0; turn < TURNS; turn++) {
+    await calling(worstCall(model));
     const res = await client.beta.messages.create({
       model,
       max_tokens: MAX_TOKENS,
@@ -93,7 +96,11 @@ export async function* ask({ client, model, pages, q, before = [], spent = () =>
       tools: tools(pages.map((p) => p.id)),
       messages,
       ...(m.fallback && { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' }),
-    }, { signal });
+    }, { signal }).catch(async (e) => {
+      /* Turned away or too busy: nothing ran, so nothing is billed. After a timeout or a cut-off we can't know. */
+      if (e.status < 500 || e.status === 529) await spent(0);
+      throw e;
+    });
     await spent(cost(m, res.usage));
 
     if (res.stop_reason === 'refusal') return yield { type: 'none', text: NOT_HERE.not_on_site };

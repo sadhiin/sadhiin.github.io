@@ -24,7 +24,8 @@ export class Gate extends DurableObject {
     if (s.day !== date.slice(0, 10)) Object.assign(s, { day: date.slice(0, 10), total: 0, seen: {}, salt: crypto.randomUUID() });
     if (s.month !== date.slice(0, 7)) Object.assign(s, { month: date.slice(0, 7), dollars: 0 });
     /* Money set aside for running questions. One that was cut off can't give it back, so it runs out by itself. */
-    s.held = Object.fromEntries(Object.entries(s.held || {}).filter(([, h]) => h.until > Date.now()));
+    s.held ||= {};
+    for (const [id, h] of Object.entries(s.held)) if (h.until <= Date.now()) this.close(s, id);
     this.ctx.storage.kv.put('counts', s);
     return s;
   }
@@ -48,18 +49,32 @@ export class Gate extends DurableObject {
     return { id };
   }
 
-  /* Money really spent. Told after every model call, so it counts even if the question is cut off later. */
+  /* A model call is about to start and could cost this much. */
+  calling(id, dollars) {
+    const s = this.now();
+    if (!s.held[id]) throw new Error('this question is already over');
+    s.held[id].calling = dollars;
+    this.ctx.storage.kv.put('counts', s);
+  }
+
+  /* What that call really cost. */
   spend(id, dollars) {
     const s = this.now();
     s.dollars += dollars;
-    if (s.held[id]) s.held[id].dollars = Math.max(0, s.held[id].dollars - dollars);
+    if (s.held[id]) Object.assign(s.held[id], { calling: 0, dollars: Math.max(0, s.held[id].dollars - dollars) });
     this.ctx.storage.kv.put('counts', s);
   }
 
   /* The question is over: let go of what was set aside and not spent. */
   done(id) {
     const s = this.now();
-    delete s.held[id];
+    this.close(s, id);
     this.ctx.storage.kv.put('counts', s);
+  }
+
+  /* A call that never told us its cost may still be billed, so it counts at its highest price. */
+  close(s, id) {
+    s.dollars += s.held[id]?.calling || 0;
+    delete s.held[id];
   }
 }

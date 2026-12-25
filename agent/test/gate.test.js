@@ -50,6 +50,26 @@ test('a question that was cut off lets go of its money, but what it spent still 
   assert.deepEqual(g.now().held, {});
   assert.ok((await g.take('w', limits, 1)).id);
 });
+test('a model call that never told its cost counts at its highest price', async (t) => {
+  mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-25T12:00:00Z') });
+  t.after(() => mock.timers.reset());
+  const g = gate();
+  const a = (await g.take('a', limits, 1)).id;
+  g.calling(a, 0.25);
+  g.spend(a, 0.125);
+  g.done(a);
+  assert.equal(g.now().dollars, 0.125); /* cost known: only that */
+  const b = (await g.take('b', limits, 1)).id;
+  g.calling(b, 0.25);
+  g.done(b);
+  g.done(b);
+  assert.equal(g.now().dollars, 0.375); /* timed out: once, not twice */
+  const c = (await g.take('c', limits, 1)).id;
+  g.calling(c, 0.25);
+  mock.timers.tick(91000);
+  assert.equal(g.now().dollars, 0.625); /* cut off: when the hold runs out */
+  assert.throws(() => g.calling(c, 0.25));
+});
 test('spending never passes the month, and a new month starts again', async (t) => {
   mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-31T12:00:00Z') });
   t.after(() => mock.timers.reset());
