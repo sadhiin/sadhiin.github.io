@@ -46,15 +46,16 @@ visitor ─► site (GitHub Pages) ─► agent/ (Cloudflare Worker) ─► Clau
 |---|---|---|
 | Question length | 300 characters | `agent/src/index.js` |
 | Questions per visitor per day | 12 | `agent/wrangler.jsonc` |
+| Questions one visitor can have running | 2 | `agent/src/gate.js` |
 | Questions for the whole site per day | 200 | `agent/wrangler.jsonc` |
 | Money per month | $5 | `agent/wrangler.jsonc` |
 | Model turns per question | 5 | `agent/src/ask.js` |
 
 Each question reserves its worst case from the month's money before it starts
-and gives back what it did not use, so a rush cannot overshoot the budget.
+and gives back what it did not use (by itself after 90 seconds, if it was cut off), so a rush cannot overshoot the budget.
 That worst case is about $0.58 with Claude Opus 5.6, so the agent stops for the
 month once about $4.40 of the $5 is spent. Questions are not stored by us;
-Anthropic keeps API requests for 30 days with this model. A visitor is counted by a scrambled address whose
+Anthropic keeps API requests for 30 days with this model. A visitor is counted by a scrambled address (for IPv6, the /64 network) whose
 scrambling key is thrown away every day.
 
 ### Approaches considered

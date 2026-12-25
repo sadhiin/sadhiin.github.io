@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev --port 8787",
-    "test": "node --no-warnings --test test/ask.test.js",
+    "test": "node --no-warnings --test test/ask.test.js test/gate.test.js",
     "fake": "node test/fake-claude.mjs",
     "exam": "node test/exam.mjs",
     "deploy": "wrangler deploy"

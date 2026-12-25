@@ -6,6 +6,21 @@ import { ask, worstCase } from './ask.js';
 export { Gate } from './gate.js';
 
 const LONGEST = 300;
+const BIGGEST = 8000; /* bytes */
+const LONGEST_RUN = 55000; /* ms. The page stops waiting at 60 seconds */
+
+/* The body as text, or null once it is too big. Counts what arrives, because the stated size can be missing or wrong. */
+export async function body(req) {
+  const decoder = new TextDecoder();
+  let text = '';
+  let size = 0;
+  for await (const part of req.body || []) {
+    size += part.length;
+    if (size > BIGGEST) return null;
+    text += decoder.decode(part, { stream: true });
+  }
+  return text + decoder.decode();
+}
 
 const isPerson = async (env, token, address) => {
   if (!env.TURNSTILE_SECRET) return true;
@@ -17,10 +32,10 @@ const isPerson = async (env, token, address) => {
   return (await res.json()).success === true;
 };
 
-const question = (body) => {
+const question = (text) => {
   let b;
   try {
-    b = JSON.parse(body);
+    b = JSON.parse(text);
   } catch {
     return null;
   }
@@ -40,8 +55,9 @@ export default {
       return new Response(null, { headers: { ...headers, 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
     }
     if (req.method !== 'POST') return no(405, 'Send a question.');
-    if (!(+req.headers.get('content-length') <= 8000)) return no(413, 'Too long.');
-    const asked = question(await req.text());
+    const text = await body(req);
+    if (text === null) return no(413, 'Too long.');
+    const asked = question(text);
     if (!asked) return no(400, `Send a question of up to ${LONGEST} characters.`);
 
     const address = req.headers.get('cf-connecting-ip') || 'local';
@@ -53,7 +69,7 @@ export default {
 
     const gate = env.GATE.get(env.GATE.idFromName('site'));
     const reserve = worstCase(env.MODEL);
-    const full = await gate.take(address, { visitor: env.PER_VISITOR_A_DAY, day: env.PER_DAY, month: env.DOLLARS_A_MONTH }, reserve);
+    const { id, full } = await gate.take(address, { visitor: env.PER_VISITOR_A_DAY, day: env.PER_DAY, month: env.DOLLARS_A_MONTH }, reserve);
     if (full) return no(429, `Limit reached: ${full}.`);
 
     const { readable, writable } = new TransformStream();
@@ -65,13 +81,14 @@ export default {
       let dollars = 0;
       try {
         const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL, maxRetries: 1, timeout: 25000 });
-        const events = ask({ client, model: env.MODEL, pages, ...asked, spent: (d) => (dollars += d) });
+        const spent = (d) => ((dollars += d), gate.spend(id, d));
+        const events = ask({ client, model: env.MODEL, pages, ...asked, spent, signal: AbortSignal.timeout(LONGEST_RUN) });
         for await (const e of events) await send(e.type === 'answer' ? { ...e, ms: Date.now() - began, cost: dollars } : e);
       } catch (e) {
         /* the stream ends without an answer, and the page falls back to the written ones */
         console.error('ask failed:', e.name, e.status || '', e instanceof Anthropic.APIError ? '' : e.message);
       } finally {
-        await gate.giveBack(reserve - dollars);
+        await gate.done(id);
         await out.close().catch(() => {});
       }
     };

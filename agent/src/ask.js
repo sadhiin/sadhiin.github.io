@@ -71,8 +71,8 @@ const tools = (ids) => {
   ];
 };
 
-/* Yields { type: open | retry | answer | none }. `spent(dollars)` is called after every model call. */
-export async function* ask({ client, model, pages, q, before = [], spent = () => {} }) {
+/* Yields { type: open | retry | answer | none }. `spent(dollars)` is awaited after every model call. */
+export async function* ask({ client, model, pages, q, before = [], spent = () => {}, signal }) {
   const m = MODELS[model];
   const opened = new Map();
   let failed = 0;
@@ -93,8 +93,8 @@ export async function* ask({ client, model, pages, q, before = [], spent = () =>
       tools: tools(pages.map((p) => p.id)),
       messages,
       ...(m.fallback && { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' }),
-    });
-    spent(cost(m, res.usage));
+    }, { signal });
+    await spent(cost(m, res.usage));
 
     if (res.stop_reason === 'refusal') return yield { type: 'none', text: NOT_HERE.not_on_site };
     messages.push({ role: 'assistant', content: res.content });

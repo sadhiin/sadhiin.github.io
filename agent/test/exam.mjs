@@ -48,10 +48,10 @@ const askOne = async ([q, allowed, needs]) => {
   return { q, bad, said: last.text, cost: last.cost, ms: last.ms };
 };
 
-/* four at a time */
+/* two at a time, which is all one visitor may have running */
 const left = [...questions];
 const marks = [];
-await Promise.all(Array.from({ length: 4 }, async () => {
+await Promise.all(Array.from({ length: 2 }, async () => {
   while (left.length) marks.push(await askOne(left.shift()));
 }));
 for (const m of marks) console.log(m.bad ? '✗' : '✓', m.q, '\n   ', m.said || '', m.bad ? `[${m.bad}]` : '');
