@@ -54,7 +54,7 @@ redirect_from:
 * **Applied AI Engineer L2** (Remote)
   * **Askturing.ai** \| *June 2025 - March 2026*
   * Led a cross-functional team delivering an automation-driven audit Q&A platform for 100+ active financial auditors.
-  * Cut LLM token consumption by 41.6% — 208k to 104.5k per query — through adaptive chunking, dynamic context pruning, and query-aware retrieval ranking.
+  * Cut LLM token consumption by about 50% — 208k to 104.5k per query — through adaptive chunking, dynamic context pruning, and query-aware retrieval ranking.
   * Migrated retrieval from OCR to Vision-Language Models with layout-aware embeddings, lifting citation-level accuracy from 62% to 88%.
   * Architected a tenant-isolated batch execution system on Dramatiq and Redis, running 300+ concurrent question jobs without starvation.
   * Built multi-agent retrieval orchestration in LangGraph with parallel RAG pipelines, semantic routing, and web-search fallback.
