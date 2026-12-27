@@ -1,6 +1,6 @@
 ---
-title: "2D Endless Runner Game with OpenGL"
-excerpt: "Developed a 2D Chrome Dino-style endless runner game from scratch using C++ and the OpenGL graphics library (freeglut)."
+title: "Endless runner: a small game in C++ and OpenGL"
+excerpt: "A side-scrolling game after the dinosaur in Chrome, written from scratch in C++ and OpenGL."
 collection: portfolio
 name: "Endless runner"
 art: runner
@@ -15,4 +15,6 @@ tech_stack:
   - "Git"
 ---
 
-Built a complete 2D endless runner game, inspired by the Chrome Dino game, using low-level graphics programming with OpenGL. The project features an infinite horizontally scrolling background, player character controls, collision detection, and dynamic difficulty scaling. I also implemented text rendering for scoring. This project demonstrates a strong understanding of computer graphics principles and C++ development.
+This is the dinosaur game from Chrome, written again from scratch. It’s in C++ and draws everything with OpenGL (freeglut).
+
+The background scrolls without end, and the game gets harder as you go. I also wrote the controls, the collision checks and the text that shows your score.

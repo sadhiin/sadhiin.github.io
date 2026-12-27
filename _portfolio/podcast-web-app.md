@@ -1,6 +1,6 @@
 ---
-title: "Full-Stack Podcast Management Web App"
-excerpt: "Developed a user-friendly web application for discovering, managing, and listening to podcasts, built with a classic LAMP stack."
+title: "Podcast app: find, manage and play podcasts"
+excerpt: "A web app for finding podcasts, making playlists and listening, built with PHP on a LAMP stack."
 collection: portfolio
 name: "Podcast app"
 art: podcast
@@ -18,4 +18,6 @@ tech_stack:
   - "Git"
 ---
 
-Built a full-stack podcast web application from the ground up. The platform provides core features for a modern podcast listener, including subscription management, playlist creation, and an intuitive playback interface. This project demonstrates foundational web development skills, including front-end design, back-end logic, and database management.
+You can subscribe to podcasts, make playlists and listen in the browser.
+
+I built all of it: the pages, the PHP behind them and the database.

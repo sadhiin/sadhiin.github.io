@@ -1,6 +1,6 @@
 ---
-title: "Kidney Tumor & Stone Classification with MLOps"
-excerpt: "Developed an end-to-end deep learning pipeline for classifying kidney tumors and stones from medical images, with a focus on MLOps best practices."
+title: "Kidney scan classifier: finds tumors and stones"
+excerpt: "A medical image classifier for kidney scans, with versioned data and automated training and deployment."
 collection: portfolio
 name: "Kidney scan classifier"
 art: kidney
@@ -18,4 +18,6 @@ tech_stack:
   - "DagsHub"
 ---
 
-Built and productionized an end-to-end deep learning model to classify kidney abnormalities (tumors and stones) from medical imaging data. This project emphasized a robust MLOps workflow, incorporating a full CI/CD pipeline for automated training and deployment. DVC was used for data versioning to ensure reproducibility and streamlined data management.
+The model looks at a kidney scan and says whether it shows a tumor or a stone.
+
+Much of the work was around the model. DVC keeps every version of the data, so a result can be reproduced later. A CI/CD pipeline does the training and the deployment, so neither is a manual job.

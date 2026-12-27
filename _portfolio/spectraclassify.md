@@ -1,6 +1,6 @@
 ---
-title: "SpectraClassify: No-Code Custom Image Classification"
-excerpt: "Created and published a web-based application and PyPI package that allows users to train custom image classification models without writing any code."
+title: "SpectraClassify: train an image classifier without code"
+excerpt: "Upload images in the browser and train a model on them. It’s also a Python package on PyPI."
 collection: portfolio
 name: "SpectraClassify"
 art: spectra
@@ -18,4 +18,6 @@ tech_stack:
   - "GitHub Actions"
 ---
 
-Developed 'SpectraClassify,' a user-friendly, web-based application for training custom image classification models. The tool abstracts the underlying deep learning complexity, enabling users to upload their image datasets and train a model through a simple interface. The project was also packaged and published to PyPI, making it accessible as a reusable library. The backend is powered by a Flask server that handles the TensorFlow training pipeline, with GitHub Actions used for CI/CD.
+You upload your own images, and it trains a model that can tell them apart. You don’t need to write code or know how the training works.
+
+A Flask server runs the training in TensorFlow. I also published it on PyPI, so it can be used as a library, and GitHub Actions handles the CI/CD.
