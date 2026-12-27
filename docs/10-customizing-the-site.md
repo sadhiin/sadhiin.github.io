@@ -56,7 +56,7 @@ as `light-dark(light, dark)`. The pictures and the sheets read the same
 variables, so one change reaches everything. Check that text stays easy to read
 in both modes.
 
-Fonts are Familjen Grotesk, and Literata for posts, served from `assets/fonts/site/`.
+Fonts are STIX Two for titles and posts, and Libre Franklin for everything else, served from `assets/fonts/site/`.
 
 ## Pictures and motion
 

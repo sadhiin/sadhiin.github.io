@@ -1,24 +1,32 @@
 /* The whole look of the site. Plain CSS, no build step.
    A desk in daylight, or at night: light-dark(a, b) is light mode, dark mode.
    The project pictures read these colours too. */
+/* Titles and blog posts: STIX Two, made for science papers. Everything else: Libre Franklin. */
 @font-face {
-  font-family: "Familjen Grotesk";
+  font-family: "STIX Two Text";
   font-weight: 400 700;
   font-display: swap;
-  src: url("/assets/fonts/site/familjen-grotesk.woff2") format("woff2");
+  src: url("/assets/fonts/site/stix-two.woff2") format("woff2");
 }
 @font-face {
-  font-family: Literata;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/assets/fonts/site/literata.woff2") format("woff2");
-}
-@font-face {
-  font-family: Literata;
+  font-family: "STIX Two Text";
   font-style: italic;
-  font-weight: 400;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("/assets/fonts/site/literata-italic.woff2") format("woff2");
+  src: url("/assets/fonts/site/stix-two-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Libre Franklin";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/site/libre-franklin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/site/libre-franklin-italic.woff2") format("woff2");
 }
 /* --bg    the desk                      --paper  a sheet you read from
    --act   things you press, the footer  --key    highlighter. It only ever means "here is the proof"
@@ -35,6 +43,7 @@
   --tint: light-dark(#eef2f7, #101a31);
   --key: #ffe04a;
   --lift: 0 1px 2px #0a152b26, 0 12px 28px #0a152b1f;
+  --title: "STIX Two Text", Georgia, serif;
   --ease: cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 :root[data-theme="light"] {
@@ -57,7 +66,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font:
-    400 1.0625rem/1.5 "Familjen Grotesk",
+    400 1rem/1.55 "Libre Franklin",
     system-ui,
     sans-serif;
   overflow-x: clip;
@@ -82,7 +91,8 @@ ol {
 h1,
 h2,
 h3 {
-  font-weight: 600;
+  font-family: var(--title);
+  font-weight: 500;
   text-wrap: balance;
 }
 p {
@@ -121,13 +131,13 @@ canvas {
 }
 .s {
   color: var(--soft);
-  font-size: 0.9375rem;
-  line-height: 1.45;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 .h {
   font-size: clamp(1.75rem, 2.7vw, 2.375rem);
   line-height: 1.12;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.014em;
 }
 .u {
   background: linear-gradient(currentColor, currentColor) 0 100%/0 2px no-repeat;
@@ -209,9 +219,9 @@ html:not(.js) #theme {
   z-index: 2;
 }
 #hero h1 {
-  font-size: clamp(2.6rem, 4.6vw, 4.4rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.6rem, 4.8vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   max-width: 11em;
 }
 .say > p {
@@ -400,6 +410,8 @@ html:not(.js) #theme {
 }
 #found b {
   display: block;
+  font-family: var(--title);
+  font-weight: 500;
   margin-bottom: 14px;
   font-size: 1.4rem;
   line-height: 1.15;
@@ -491,7 +503,7 @@ html:not(.js) #theme {
   height: 100%;
 }
 .card :is(h2, h3) {
-  font-size: 1.375rem;
+  font-size: 1.5rem;
   line-height: 1.2;
   letter-spacing: -0.014em;
   margin-top: 16px;
@@ -537,7 +549,7 @@ a:active > .pic {
   margin: 0;
   font-size: clamp(1.75rem, 2.7vw, 2.375rem);
   line-height: 1.1;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.014em;
 }
 #lead li:nth-child(1) p {
   margin-top: 12px;
@@ -574,7 +586,7 @@ a:active > .pic {
   aspect-ratio: 200/140;
 }
 .tiles :is(h2, h3) {
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   margin-top: 12px;
 }
 .tiles p {
@@ -702,7 +714,7 @@ details.job:last-of-type {
 .post :is(h2, h3) {
   font-size: clamp(1.375rem, 2vw, 1.75rem);
   line-height: 1.18;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.01em;
 }
 .post p {
   margin-top: 8px;
@@ -719,7 +731,7 @@ details.job:last-of-type {
 .big {
   font-size: clamp(2.25rem, 5vw, 4.5rem);
   line-height: 1.02;
-  letter-spacing: -0.034em;
+  letter-spacing: -0.02em;
   width: fit-content;
   max-width: 14em;
 }
@@ -794,7 +806,7 @@ details.job:last-of-type {
 .txt h2 {
   font-size: 1.625rem;
   line-height: 1.2;
-  letter-spacing: -0.016em;
+  letter-spacing: -0.01em;
   margin: 1.7em 0 0.5em;
 }
 .txt > h2:first-child {
@@ -881,9 +893,7 @@ details.job:last-of-type {
 }
 .art {
   font:
-    400 1.1875rem/1.65 Literata,
-    Georgia,
-    serif;
+    400 1.1875rem/1.6 var(--title);
   max-width: 47rem;
   padding: clamp(24px, 4.4vw, 64px);
   background: var(--paper);
@@ -892,28 +902,16 @@ details.job:last-of-type {
 .art > * + * {
   margin-top: 1.05em;
 }
-.art h2,
-.art h3 {
-  font-family: "Familjen Grotesk", sans-serif;
-  font-weight: 500;
-}
 .art h2 {
   font-size: 1.75rem;
   line-height: 1.16;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.01em;
   margin-top: 2em;
 }
 .art h3 {
   font-size: 1.3125rem;
   line-height: 1.25;
   margin-top: 1.6em;
-}
-.art :is(ul, ol) {
-  padding-left: 1.2em;
-  list-style: disc;
-}
-.art ol {
-  list-style: decimal;
 }
 .art li::marker {
   color: var(--soft);
@@ -1041,7 +1039,7 @@ footer p {
 }
 .prose :is(h2, h3) {
   line-height: 1.2;
-  letter-spacing: -0.016em;
+  letter-spacing: -0.01em;
 }
 .prose h2 {
   font-size: 1.625rem;
@@ -1258,7 +1256,7 @@ footer p {
 .pg > h1.long {
   font-size: clamp(1.75rem, 3.2vw, 2.75rem);
   line-height: 1.1;
-  letter-spacing: -0.024em;
+  letter-spacing: -0.015em;
   max-width: 20em;
 }
 html:not(.js) [data-copy] {
