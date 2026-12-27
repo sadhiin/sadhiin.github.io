@@ -1,6 +1,6 @@
 ---
-title: "Content-Based Fashion Recommendation System"
-excerpt: "Built an end-to-end fashion recommendation system using ResNet-50 for deep feature extraction and KNN for similarity matching."
+title: "Fashion recommender: finds clothes that look alike"
+excerpt: "Give it a photo of a piece of clothing and it suggests others that look similar, using ResNet-50 and nearest neighbours."
 collection: portfolio
 name: "Fashion recommender"
 art: fashion
@@ -19,4 +19,6 @@ tech_stack:
   - "Google Colab"
 ---
 
-Developed a content-based recommendation system for fashion apparel. The system takes an input image of a clothing item, uses a pre-trained ResNet-50 model to extract deep visual features, and then employs a K-Nearest Neighbors (KNN) algorithm to find and suggest similar-looking products from an inventory. The project was prototyped in Google Colab and deployed as an interactive web app using Streamlit.
+You give it a photo of a piece of clothing, and it suggests others that look like it.
+
+A ResNet-50 model that was already trained turns each photo into a list of numbers. K-nearest neighbours then picks the items with the closest numbers. I tried the idea in Google Colab first, then put it online as a small Streamlit app.

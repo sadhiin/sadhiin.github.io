@@ -1,6 +1,6 @@
 ---
-title: "EasyQuery: A Conversational Database Query System"
-excerpt: "Designed and implemented an AI-powered conversational interface to enable natural language querying of SQL databases, abstracting away the complexity of SQL."
+title: "EasyQuery: ask a database questions in plain English"
+excerpt: "It turns a question into SQL, runs it and gives the result in words, for people who don’t write SQL."
 collection: portfolio
 name: "EasyQuery"
 art: easyquery
@@ -20,4 +20,6 @@ tech_stack:
   - "Docker"
 ---
 
-Developed 'EasyQuery,' an AI-powered conversational interface that allows non-technical users to query structured databases using natural language. The system translates user requests into precise SQL queries, executes them dynamically, and presents the retrieved results in a human-readable format. This project focused on robust prompt engineering and system design to handle a wide range of conversational inputs and ensure accurate SQL generation.
+You type a question the way you’d ask a colleague. A language model writes the SQL, the app runs it on your database, and you get the result in words.
+
+I spent my effort on the prompts and the design around them. People ask for the same thing in many different ways, and the SQL still has to be right.

@@ -1,6 +1,6 @@
 ---
-title: "MediChat: A RAG-Powered Medical Chatbot"
-excerpt: "Developed a specialized medical chatbot using Llama-2 and a RAG pipeline to provide accurate, source-based responses to medical queries."
+title: "MediChat: medical answers from a knowledge base"
+excerpt: "A chatbot on Llama-2 7B that looks things up in a medical knowledge base before it answers."
 collection: portfolio
 name: "MediChat"
 art: medichat
@@ -19,4 +19,6 @@ tech_stack:
   - "LangChain"
 ---
 
-Built 'MediChat,' a medical chatbot designed for reliable and context-aware interactions. The system leverages the open-source Llama-2 7B model, augmented with a RAG pipeline to ground its responses in a trusted medical knowledge base. This ensures that all answers are accurate and traceable to a source document. The application is served via a FastAPI backend, providing a user-friendly interface and a RESTful API for integration.
+MediChat looks things up in a medical knowledge base before it answers. Llama-2 7B, an open model, then writes the answer from what it found.
+
+You can use it in the browser, or call it from another program through a REST API. FastAPI runs both.
